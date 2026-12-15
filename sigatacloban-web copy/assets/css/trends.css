@@ -1,0 +1,674 @@
+.trends-header-actions{display:flex;align-items:center;gap:8px}.period-select select{height:32px;padding:0 22px 0 9px;border:1px solid var(--color-border);border-radius:8px;background:#fff;color:var(--color-text-primary);font-size:9px;font-weight:500}.export-csv-button{min-height:32px;border-radius:8px;font-size:8px}.trend-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.trend-charts-grid{margin-top:12px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.9fr);gap:12px}.trend-line-card,.barangay-ranking-card{min-height:205px;padding:14px}.trend-line-wrap{height:150px;margin-top:9px}.ranking-heading h2{margin-top:4px;color:var(--color-text-primary);font-family:'Poppins',sans-serif;font-size:12px;font-weight:500}.ranking-heading .eyebrow{font-size:7px}.barangay-ranking{margin:10px 0 0;padding:0;list-style:none}.barangay-ranking li+li{margin-top:6px}.barangay-ranking button{width:100%;min-height:17px;padding:0;display:grid;grid-template-columns:17px 61px minmax(30px,1fr) 22px;align-items:center;gap:7px;border:0;background:transparent;text-align:left;cursor:pointer}.ranking-number{width:15px;height:15px;display:grid;place-items:center;border-radius:4px;background:var(--color-bg-tint);color:var(--color-text-primary);font-size:7px;font-weight:700}.ranking-name{overflow:hidden;color:var(--color-text-muted);font-size:7px;text-overflow:ellipsis;white-space:nowrap}.ranking-track{height:5px;overflow:hidden;border-radius:8px;background:var(--color-bg-tint)}.ranking-track i{height:100%;display:block;border-radius:8px;background:linear-gradient(90deg,var(--color-brand-accent),var(--color-status-danger))}.barangay-ranking li:first-child .ranking-track i{background:linear-gradient(90deg,var(--color-brand-accent),var(--color-status-danger))}.barangay-ranking button>b{color:var(--color-text-primary);text-align:right;font-size:7px}.barangay-ranking button:hover .ranking-name{color:var(--color-brand-accent)}.trend-skeleton-kpis{display:grid!important;grid-template-columns:repeat(4,1fr);gap:12px}.trend-skeleton-kpis .skeleton{height:76px}.trend-skeleton-panels{display:grid!important;grid-template-columns:1.3fr .9fr;gap:12px}.trend-skeleton-panels .skeleton{height:205px}.seasonal-skeleton{height:195px}
+@media(max-width:1000px){.weather-analysis-grid,.trend-charts-grid{grid-template-columns:1fr}.risk-conditions-card{min-height:190px}.trend-skeleton-panels{grid-template-columns:1fr}.trend-skeleton-panels .skeleton:nth-child(2){display:none}}
+@media(max-width:767px){.phase3-heading h1{font-size:19px}.phase3-heading p{max-width:490px;font-size:9px;line-height:1.5}.weather-hero{padding:13px 14px;gap:12px}.weather-hero-condition{gap:11px}.weather-hero-condition>svg{width:34px}.weather-hero-stats{gap:12px}.weather-hero-stats>div{min-width:42px}.forecast-days{overflow-x:auto;grid-template-columns:repeat(7,minmax(83px,1fr));padding-bottom:4px;scroll-snap-type:x mandatory}.forecast-day{scroll-snap-align:start}.weather-analysis-grid{grid-template-columns:1fr}.trend-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trend-charts-grid{grid-template-columns:1fr}.trend-line-card,.barangay-ranking-card{min-height:190px}.trends-header-actions{flex-wrap:wrap;justify-content:flex-end}.trend-skeleton-kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.phase3-heading h1{font-size:17px}.weather-refresh{padding:0 4px;font-size:7px}.weather-hero{align-items:flex-start;flex-direction:column}.weather-hero-stats{width:100%;justify-content:space-between;gap:5px;padding-top:9px;border-top:1px solid var(--color-text-primary)}.weather-hero-stats>div{min-width:0}.weather-hero-condition>div{display:grid;grid-template-columns:auto auto;column-gap:8px}.weather-hero-condition small,.weather-hero-condition b,.weather-hero-condition span{grid-column:1/-1}.weather-hero-condition strong{grid-column:1;grid-row:2}.weather-hero-condition b{grid-row:3}.weather-hero-condition span{grid-row:4}.weather-forecast-card{padding:11px}.weather-chart-card,.risk-conditions-card{padding:12px}.weather-chart-wrap{height:145px}.condition-chips{gap:4px}.condition-chips span{padding:5px}.trends-header-actions{gap:5px}.period-select select{max-width:145px}.export-csv-button{padding-inline:8px}.trend-kpi{min-height:72px;padding:10px}.trend-line-wrap{height:145px}}
+#app-shell .app-frame .trends-page .barangay-ranking li:not(:last-child)>a{border-bottom:1px solid var(--color-border)}
+#app-shell .app-frame .trends-page .barangay-ranking li>a:focus-visible{background:transparent}
+
+/* === TRENDS UI FIX (scoped) === */
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpis{
+  min-width:0;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trends-header-actions{
+  flex:none;
+  align-items:center;
+  gap:8px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select{
+  position:relative;
+  height:40px;
+  min-height:40px;
+  border:1px solid var(--color-border);
+  border-radius:var(--ui-control-radius);
+  background:var(--color-bg-surface);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select::after{
+  width:7px;
+  height:7px;
+  position:absolute;
+  top:14px;
+  right:13px;
+  transform:rotate(45deg);
+  border-right:1.5px solid var(--color-text-secondary);
+  border-bottom:1.5px solid var(--color-text-secondary);
+  content:"";
+  pointer-events:none;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select select{
+  box-sizing:border-box;
+  width:100%;
+  height:40px;
+  min-height:40px;
+  padding:0 34px 0 12px;
+  appearance:none;
+  border:0;
+  border-radius:inherit;
+  background:transparent;
+  color:var(--color-text-primary);
+  font:500 var(--ui-text-select) var(--font-body);
+  cursor:pointer;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select:focus-within{
+  outline:2px solid var(--color-brand-accent);
+  outline-offset:2px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select select:focus-visible{
+  outline:0;
+  box-shadow:none;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .export-csv-button{
+  box-sizing:border-box;
+  height:40px;
+  min-height:40px;
+  padding:0 12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1px solid var(--color-border);
+  border-radius:var(--ui-control-radius);
+  background:#fff;
+  color:var(--color-text-primary);
+  font-size:var(--ui-text-button);
+  white-space:nowrap;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .export-csv-button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-charts-grid{
+  min-width:0;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);
+  align-items:stretch;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-card{
+  min-width:0;
+  min-height:360px;
+  display:flex;
+  flex-direction:column;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-wrap{
+  position:relative;
+  min-width:0;
+  min-height:280px;
+  height:auto;
+  flex:1;
+  margin-top:9px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-wrap canvas{
+  width:100%!important;
+  height:100%!important;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-wrap:focus-visible{
+  outline:2px solid var(--color-brand-accent);
+  outline-offset:2px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-chart-keyboard-tooltip{
+  position:absolute;
+  z-index:2;
+  top:10px;
+  right:10px;
+  max-width:min(280px,calc(100% - 20px));
+  padding:6px 9px;
+  border:var(--ui-border-width) solid var(--ui-color-border-contrast);
+  border-radius:var(--ui-control-radius);
+  background:var(--ui-color-surface);
+  box-shadow:var(--ui-card-shadow);
+  color:var(--ui-color-text-primary);
+  font-size:var(--ui-text-caption);
+  line-height:1.4;
+  opacity:0;
+  pointer-events:none;
+  visibility:hidden;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-wrap:focus-visible .trend-chart-keyboard-tooltip{
+  opacity:1;
+  visibility:visible;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-zero-message{
+  position:absolute;
+  z-index:1;
+  top:50%;
+  left:50%;
+  max-width:calc(100% - 32px);
+  margin:0;
+  padding:8px 12px;
+  transform:translate(-50%,-50%);
+  color:var(--color-text-muted);
+  font-size:var(--ui-text-body);
+  text-align:center;
+  pointer-events:none;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking{
+  min-width:0;
+  flex:none;
+  margin:var(--space-3) 0 0;
+  padding:0;
+  list-style:none;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking>li{
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking>li>.dashboard-ranked-row{
+  box-sizing:border-box;
+  width:100%;
+  height:var(--dashboard-ranked-row-height,56px);
+  min-height:var(--dashboard-ranked-row-height,56px);
+  margin:0;
+  padding:var(--space-2) 0;
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) auto max-content;
+  grid-template-areas:"leading copy pill value";
+  align-items:center;
+  column-gap:10px;
+  border:0;
+  border-bottom:1px solid var(--color-border);
+  border-radius:0;
+  background:transparent;
+  color:var(--color-text-primary);
+  text-align:left;
+  text-decoration:none;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking>li:last-child>.dashboard-ranked-row{
+  border-bottom:0;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking>li>.dashboard-ranked-row:hover{
+  border-radius:8px;
+  background:var(--color-bg-canvas);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking>li>.dashboard-ranked-row:focus-visible{
+  position:relative;
+  z-index:1;
+  outline:2px solid var(--color-brand-accent);
+  outline-offset:2px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-number.dashboard-ranked-leading{
+  grid-area:leading;
+  width:24px;
+  height:24px;
+  border:var(--ui-border-width) solid var(--color-border);
+  border-radius:6px;
+  background:var(--color-bg-tint);
+  color:var(--color-text-muted);
+  font-size:12px;
+  font-weight:var(--ui-weight-medium);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-copy{
+  grid-area:copy;
+  min-width:0;
+  overflow:visible;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-copy .ranking-name{
+  min-width:0;
+  overflow:hidden;
+  color:var(--color-text-primary);
+  font-size:13px;
+  font-weight:var(--ui-weight-semibold);
+  line-height:1.35;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-copy .ranking-subtext{
+  min-width:0;
+  overflow:hidden;
+  color:var(--color-text-muted);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-regular);
+  line-height:1.4;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill{
+  position:static;
+  grid-area:pill;
+  justify-self:start;
+  width:fit-content;
+  min-width:0;
+  max-width:100%;
+  min-height:26px;
+  margin:0;
+  padding:3px 9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px;
+  border:0;
+  border-radius:999px;
+  font-size:var(--ui-text-chip);
+  font-weight:var(--ui-weight-bold);
+  letter-spacing:normal;
+  line-height:1.2;
+  text-align:left;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill>i{
+  position:static;
+  inset:auto;
+  width:6px;
+  height:6px;
+  margin:0;
+  display:block;
+  flex:0 0 6px;
+  border-radius:50%;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill>span{
+  font-size:inherit;
+  font-weight:inherit;
+  line-height:inherit;
+  text-transform:inherit;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-low{
+  background:#E8F7EE;
+  color:var(--color-status-success);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-moderate{
+  background:#FFF5D6;
+  color:var(--color-status-warning);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-high{
+  background:rgba(249,115,22,.16);
+  color:var(--color-status-warning-strong);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-veryhigh{
+  background:#FCE8E6;
+  color:var(--color-status-danger);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-unknown{
+  background:var(--color-bg-tint);
+  color:var(--color-text-muted);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-low>i{
+  background:var(--color-risk-low);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-moderate>i{
+  background:var(--color-risk-moderate);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-high>i{
+  background:var(--color-risk-high);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-veryhigh>i{
+  background:var(--color-risk-very-high);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .dashboard-ranked-value{
+  grid-area:value;
+  min-width:0;
+  justify-self:end;
+  margin:0;
+  color:var(--color-text-primary);
+  font-size:14px;
+  font-weight:var(--ui-weight-semibold);
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+  white-space:nowrap;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .risk-score.risk-low{
+  color:var(--color-status-success);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .risk-score.risk-moderate{
+  color:var(--color-status-warning);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .risk-score.risk-high{
+  color:var(--color-status-warning-strong);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .risk-score.risk-veryhigh{
+  color:var(--color-status-danger);
+}
+@media(max-width:1099px){
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpis{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-charts-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media(max-width:767px){
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpis{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trends-header-actions{
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking>li>.dashboard-ranked-row{
+    height:auto;
+    min-height:64px;
+    padding:8px 0;
+    grid-template-columns:24px minmax(0,1fr) auto max-content;
+    grid-template-areas:"leading copy copy copy" "leading . pill value";
+    column-gap:10px;
+    row-gap:4px;
+  }
+}
+@media(max-width:480px){
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpis{
+    grid-template-columns:minmax(0,1fr);
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-card{
+    min-height:320px;
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-wrap{
+    min-height:260px;
+  }
+}
+
+body[data-page="trends"] #app-shell .app-frame .trends-page{
+  --trends-radius-card:16px;
+  --trends-radius-button:10px;
+  --trends-card-padding:24px;
+  --trends-section-gap:24px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --dashboard-ranked-row-height:56px;
+  --trends-primary:#BC3908;
+  --trends-notice-bg:#FFF5DB;
+  --trends-notice-border:#E8C66A;
+  --trends-notice-text:#674600;
+  --trends-border:#EADFD8;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .phase3-heading{
+  min-height:0;
+  margin:0 0 var(--trends-section-gap);
+  align-items:center;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trends-header-actions{
+  gap:var(--space-2);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select,
+body[data-page="trends"] #app-shell .app-frame .trends-page .export-csv-button{
+  height:var(--ui-control-height);
+  min-height:var(--ui-control-height);
+  box-sizing:border-box;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .phase3-heading{
+  min-height:0;
+  margin:0 0 var(--trends-section-gap);
+  align-items:center;
+  gap:var(--trends-section-gap);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .phase3-heading p{
+  max-width:620px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trends-header-actions{
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:8px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select{
+  height:var(--ui-control-height);
+  min-height:var(--ui-control-height);
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:0 0 0 11px;
+  border:1px solid var(--trends-border);
+  border-radius:var(--trends-radius-button);
+  background:#fff;
+  color:var(--color-text-secondary);
+  font-size:var(--ui-text-button);
+  font-weight:var(--ui-weight-medium);
+  white-space:nowrap;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select select{
+  width:auto;
+  min-width:46px;
+  padding:0 30px 0 4px;
+  color:var(--color-text-primary);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .period-select::after{
+  right:12px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .export-csv-button{
+  border:1px solid var(--trends-primary);
+  border-radius:var(--trends-radius-button);
+  background:var(--trends-primary);
+  color:#fff;
+  font-size:var(--ui-text-button);
+  font-weight:var(--ui-weight-semibold);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .export-csv-button:hover:not(:disabled){
+  border-color:var(--color-brand-accent-hover);
+  background:var(--color-brand-accent-hover);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .export-csv-button:focus-visible{
+  outline:2px solid var(--trends-primary);
+  outline-offset:2px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpis,
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-charts-grid{
+  row-gap:var(--trends-section-gap);
+  column-gap:var(--space-4);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpis{
+  grid-auto-rows:1fr;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpis>.trend-kpi.stat-card{
+  min-width:0;
+  padding:var(--ui-kpi-padding);
+  gap:var(--ui-gap-kpi);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpi>strong{
+  font-variant-numeric:tabular-nums;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpi-footer{
+  color:var(--color-text-muted);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-charts-grid{
+  margin-top:var(--ui-card-gap);
+  align-items:stretch;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-card,
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking-card{
+  box-sizing:border-box;
+  min-height:390px;
+  padding:var(--trends-card-padding);
+  border-color:var(--trends-border);
+  border-radius:var(--trends-radius-card);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-card{
+  gap:var(--space-2);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .chart-card-heading,
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-heading{
+  min-height:var(--ui-control-height);
+  margin-bottom:var(--space-3);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--ui-gap-inline);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .chart-card-heading h2,
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-heading h2{
+  margin:4px 0 0;
+  color:var(--color-text-primary);
+  font-family:var(--font-heading);
+  font-size:16px;
+  font-weight:var(--ui-weight-semibold);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-card .chart-card-heading h2{
+  margin:var(--space-1) 0 0;
+  color:var(--ui-color-text-muted);
+  font-family:var(--ui-font-family-body);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-regular);
+  line-height:1.4;
+  text-transform:none;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .chart-card-heading .eyebrow,
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-heading .eyebrow{
+  color:var(--color-text-muted);
+  font-size:var(--ui-text-eyebrow);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-card .chart-card-heading .eyebrow{
+  color:var(--ui-color-text-primary);
+  font-family:var(--ui-font-family-heading);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-bold);
+  letter-spacing:var(--ui-eyebrow-letter-spacing,.08em);
+  line-height:1.35;
+  text-transform:uppercase;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-wrap{
+  height:220px;
+  min-height:220px;
+  margin-top:var(--space-2);
+  flex:1 1 auto;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-chart-keyboard-tooltip[data-active="true"]{
+  opacity:1;
+  visibility:visible;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-chart-legend{
+  min-height:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:var(--space-2);
+  color:var(--color-text-muted);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-regular);
+  line-height:1.5;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-chart-legend>span{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-2);
+  color:var(--color-text-muted);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-regular);
+  line-height:1.5;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-chart-legend>span>span{
+  color:var(--color-text-muted);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-regular);
+  line-height:1.5;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-legend-incidents{
+  width:var(--space-2);
+  height:var(--space-2);
+  border-radius:var(--ui-chip-radius);
+  background:var(--color-brand-accent);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-legend-average{
+  width:var(--space-4);
+  height:0;
+  border-top:var(--ui-border-width) dashed var(--color-chart-secondary);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-heading{
+  align-items:flex-start;
+  margin-bottom:0;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-heading h2{
+  margin:var(--space-1) 0 0;
+  color:var(--color-text-muted);
+  font-family:var(--ui-font-family-body);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-regular);
+  line-height:1.4;
+  text-transform:none;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-heading .eyebrow{
+  color:var(--color-text-primary);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-bold);
+  line-height:1.35;
+  letter-spacing:normal;
+  text-transform:uppercase;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-ranking-link{
+  min-width:36px;
+  min-height:36px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+  color:var(--color-brand-accent);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-bold);
+  text-decoration:none;
+  white-space:nowrap;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-ranking-link:hover{
+  text-decoration:underline;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-ranking-link:focus-visible{
+  border-radius:4px;
+  outline:2px solid var(--trends-primary);
+  outline-offset:3px;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking{
+  flex:none;
+  margin-top:var(--space-3);
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking-card{
+  display:flex;
+  flex-direction:column;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .trend-chart-error{
+  position:absolute;
+  z-index:3;
+  inset:50% 16px auto;
+  margin:0;
+  padding:10px 12px;
+  transform:translateY(-50%);
+  border:1px solid var(--trends-notice-border);
+  border-radius:var(--trends-radius-button);
+  background:var(--trends-notice-bg);
+  color:var(--trends-notice-text);
+  text-align:center;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-moderate{
+  background:#FFF5D6;
+  color:#775A00;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-high{
+  background:#FCE8D8;
+  color:#9A4A00;
+}
+body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking .dashboard-severity-pill.risk-veryhigh{
+  background:#FCE8E6;
+  color:#941B0C;
+}
+@media(max-width:1099px){
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-kpis{
+    gap:16px;
+  }
+}
+@media(max-width:767px){
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trends-header-actions{
+    justify-content:flex-start;
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-card,
+  body[data-page="trends"] #app-shell .app-frame .trends-page .barangay-ranking-card{
+    min-height:360px;
+    padding:18px;
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .chart-card-heading{
+    align-items:flex-start;
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trend-line-wrap{
+    min-height:250px;
+  }
+}
+@media(max-width:480px){
+  body[data-page="trends"] #app-shell .app-frame .trends-page .trends-header-actions{
+    justify-content:flex-start;
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .period-select{
+    max-width:100%;
+  }
+  body[data-page="trends"] #app-shell .app-frame .trends-page .chart-card-heading,
+  body[data-page="trends"] #app-shell .app-frame .trends-page .ranking-heading{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}

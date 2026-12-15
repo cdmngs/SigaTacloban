@@ -1,0 +1,420 @@
+import { getCoverage } from "../api/coverage.js?v=2026-11-29-11";
+import { createStation, deactivateStation, updateStation } from "../api/stations.js?v=2026-11-29-11";
+import { fetchRiskAreas } from "../api/risk.js?v=2026-11-29-11";
+import { fetchBarangays } from "../api/barangays.js?v=2026-11-29-11";
+import { fetchIncidents } from "../api/incidents.js?v=2026-11-29-11";
+import { createMap } from "../maps/map-view.js?v=2026-11-29-11";
+import { createLocationPicker } from "../maps/picker.js?v=2026-11-29-11";
+import { addMapLayers } from "../maps/layers.js?v=2026-11-29-11";
+import { createMapModeControl } from "../ui/map-mode-control.js?v=2026-11-29-11";
+import { openConfirm, openModal } from "../ui/overlays.js?v=2026-11-29-11";
+import { escapeHtml } from "../utils/dom.js?v=2026-11-29-11";
+import { iconSvg } from "../ui/icons.js?v=2026-11-29-11";
+import { attachBarangaySearch } from "../ui/barangay-search.js?v=2026-11-29-11";
+import { searchBarangays } from "../utils/barangay-sort.js?v=2026-11-29-11";
+import { rolePermissions } from "../core/permissions.js?v=2026-11-29-11";
+
+const styles = ["phase4-pages.css", "coverage.css"];
+const esc = escapeHtml;
+
+function ensureStyles() {
+  for (const file of styles) {
+    const id = `phase4-${file}`;
+    if (document.getElementById(id)) continue;
+    const link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = `assets/css/${file}?v=2026-11-29-11`;
+    document.head.append(link);
+  }
+}
+
+function displayNumber(value, digits = 1) {
+  const number = Number(value);
+  return Number.isFinite(number)
+    ? new Intl.NumberFormat("en-PH", { maximumFractionDigits: digits }).format(number)
+    : "—";
+}
+
+function isActive(station) {
+  return station.operational === true || station.is_operational === true || station.active === true;
+}
+
+export function canManageStations(user) {
+  return rolePermissions[user?.role]?.capabilities.stationPlanning === true;
+}
+
+function itemByAreaId(items) {
+  return new Map(items.map((item) => [String(item.barangay_id), item]));
+}
+
+function showToast(main, message, type = "error") {
+  main.dispatchEvent(new CustomEvent("app:toast", {
+    bubbles: true,
+    detail: { message, type },
+  }));
+}
+
+function openStationEditor({ main, user, station, barangays, refresh }) {
+  const editing = Boolean(station);
+  const content = document.createElement("form");
+  content.className = "station-editor-content";
+  content.innerHTML = `
+    <div class="station-editor-grid">
+      <label>Station name <input name="name" maxlength="160" required value="${esc(station?.name ?? "")}" autocomplete="organization"></label>
+      <label>Station code <input name="station_code" maxlength="48" value="${esc(station?.stationCode ?? "")}"></label>
+      <label class="station-editor-wide">Address <input name="address" maxlength="255" value="${esc(station?.address ?? "")}" autocomplete="street-address"></label>
+      <label class="station-editor-wide">Barangay
+        <select name="barangay_id">
+          <option value="">Not specified</option>
+          ${barangays.map((area) => `<option value="${esc(area.id)}"${String(area.id) === String(station?.barangayId ?? "") ? " selected" : ""}>${esc(area.name)}</option>`).join("")}
+        </select>
+      </label>
+    </div>
+    <div class="station-editor-location-heading"><b>Station location</b><small>Select the map or enter coordinates.</small></div>
+    <div class="station-editor-map" role="region" aria-label="Pick station location"><p class="station-map-loading" role="status">Loading location picker…</p></div>
+    <div class="station-editor-coordinates">
+      <label>Latitude <input name="latitude" inputmode="decimal" type="number" step="any" min="-90" max="90" required value="${station?.lat == null ? "" : esc(station.lat)}"></label>
+      <label>Longitude <input name="longitude" inputmode="decimal" type="number" step="any" min="-180" max="180" required value="${station?.lng == null ? "" : esc(station.lng)}"></label>
+    </div>
+    <div class="station-editor-error" role="alert" hidden></div>`;
+  const footer = document.createElement("footer");
+  footer.className = "dialog-actions modal-fixed-footer station-editor-actions";
+  footer.innerHTML = '<button type="button" class="button button-secondary overlay-cancel">Cancel</button><button type="button" class="button button-primary station-editor-save">Save station</button>';
+  let busy = false;
+  let createdMap = null;
+  let picker = null;
+  const close = openModal({
+    title: editing ? "Edit fire station" : "Add fire station",
+    subtitle: "Manage an active station and its location.",
+    content,
+    footer,
+    initialFocus: 'input[name="name"]',
+    canClose: () => !busy,
+    onClose: () => {
+      picker?.destroy();
+      createdMap?.destroy();
+    },
+  });
+  document.querySelector(".modal-panel:last-child")?.classList.add("station-editor-modal");
+  const error = content.querySelector(".station-editor-error");
+  const saveButton = footer.querySelector(".station-editor-save");
+  const latitudeInput = content.elements.latitude;
+  const longitudeInput = content.elements.longitude;
+  const setError = (message) => {
+    error.textContent = message;
+    error.hidden = !message;
+  };
+  const setBusy = (value) => {
+    busy = value;
+    saveButton.disabled = value;
+    saveButton.textContent = value ? "Saving…" : "Save station";
+    footer.querySelector(".overlay-cancel").disabled = value;
+  };
+  saveButton.addEventListener("click", () => content.requestSubmit());
+
+  void (async () => {
+    try {
+      createdMap = await createMap(content.querySelector(".station-editor-map"), { zoom: 13 });
+      content.querySelector(".station-map-loading")?.remove();
+      picker = await createLocationPicker(createdMap.map, {
+        initialPoint: station?.lat != null && station?.lng != null ? [station.lat, station.lng] : null,
+        onChange: (point) => {
+          if (!point) return;
+          latitudeInput.value = Number(point[0]).toFixed(7);
+          longitudeInput.value = Number(point[1]).toFixed(7);
+        },
+      });
+      if (!content.isConnected) {
+        picker.destroy();
+        createdMap.destroy();
+        return;
+      }
+      if (station?.lat != null && station?.lng != null) {
+        createdMap.map.setView([Number(station.lat), Number(station.lng)], 14);
+      }
+      requestAnimationFrame(() => createdMap?.map.invalidateSize({ animate: false, pan: false }));
+    } catch (mapError) {
+      const mapStatus = content.querySelector(".station-map-loading");
+      if (mapStatus) {
+        mapStatus.textContent =
+          `Location picker unavailable: ${mapError.message || "map could not be loaded"}. You can still enter coordinates.`;
+        mapStatus.classList.add("is-error");
+      }
+    }
+  })();
+
+  const updateMapPoint = () => {
+    const latitude = Number(latitudeInput.value);
+    const longitude = Number(longitudeInput.value);
+    if (latitudeInput.value && longitudeInput.value
+      && Number.isFinite(latitude) && Number.isFinite(longitude)
+      && latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180) {
+      picker?.setPoint([latitude, longitude]);
+    }
+  };
+  latitudeInput.addEventListener("input", updateMapPoint);
+  longitudeInput.addEventListener("input", updateMapPoint);
+  content.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    const formData = new FormData(content);
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      station_code: String(formData.get("station_code") ?? "").trim() || null,
+      address: String(formData.get("address") ?? "").trim() || null,
+      barangay_id: formData.get("barangay_id") ? Number(formData.get("barangay_id")) : null,
+      latitude: Number(formData.get("latitude")),
+      longitude: Number(formData.get("longitude")),
+    };
+    if (!payload.name || !Number.isFinite(payload.latitude) || !Number.isFinite(payload.longitude)) {
+      setError("Enter a station name and valid latitude and longitude.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      if (editing) await updateStation(station.id, payload);
+      else await createStation(payload);
+      close();
+      showToast(main, editing ? "Station updated." : "Station added.", "success");
+      await refresh();
+      main.querySelector(".add-station-header")?.focus();
+    } catch (saveError) {
+      setError(saveError.message || "The station could not be saved.");
+      setBusy(false);
+    }
+  });
+}
+
+function openStationDeactivation({ main, user, station, refresh }) {
+  openConfirm({
+    title: "Deactivate station?",
+    subtitle: "The station and its history will be retained.",
+    message: `Deactivate "${station.name}"? It will no longer be used in coverage estimates.`,
+    confirmLabel: "Deactivate",
+    onConfirm: async () => {
+      try {
+        await deactivateStation(station.id);
+        showToast(main, "Station deactivated. Coverage estimates have been updated.", "success");
+        await refresh();
+      } catch (error) {
+        showToast(main, error.message || "The station could not be deactivated.");
+      }
+    },
+  });
+}
+
+function renderStationRows(stations, canManage) {
+  if (!stations.length) {
+    return `<tr><td colspan="${canManage ? 6 : 5}"><div class="station-directory-empty"><p>No stations yet. Add the first station.</p></div></td></tr>`;
+  }
+  return stations.map((station, index) => `
+    <tr data-station-index="${index}"${Number.isFinite(Number(station.lat)) && Number.isFinite(Number(station.lng)) ? ' tabindex="0" aria-label="Focus map on station"' : ""}>
+      <td><b>${esc(station.name)}</b><small>${esc(station.stationCode || "No code")}</small></td>
+      <td>${esc(station.address || "—")}</td>
+      <td>${esc(station.barangay || "—")}</td>
+      <td><span class="station-status ${isActive(station) ? "is-active" : "is-inactive"}">${isActive(station) ? "Active" : "Inactive"}</span></td>
+      <td>${station.lat == null || station.lng == null ? "—" : `${displayNumber(station.lat, 5)}, ${displayNumber(station.lng, 5)}`}</td>
+      ${canManage ? `<td class="station-row-actions"><button type="button" class="button button-secondary button-sm" data-station-edit="${index}">Edit</button>${isActive(station) ? `<button type="button" class="button button-secondary button-sm" data-station-deactivate="${index}">Deactivate</button>` : ""}</td>` : ""}
+    </tr>`).join("");
+}
+
+function renderUnderserved(items, areas, configuration) {
+  if (!items.length) return '<div class="coverage-empty-state"><p>No underserved barangays were returned.</p></div>';
+  const riskByName = new Map(areas.map((area) => [String(area.name).toLowerCase(), area]));
+  return items.map((item) => {
+    const area = riskByName.get(String(item.barangay).toLowerCase());
+    const response = displayNumber(item.estimated_response_minutes, 2);
+    const distance = displayNumber(item.distance_m, 0);
+    return `<button type="button" data-area="${esc(item.barangay_id)}" aria-label="Focus map on ${esc(item.barangay)}">
+      <span class="underserved-top"><b>${esc(item.barangay)}</b><strong>${response} min</strong></span>
+      ${area?.level ? `<span class="risk-chip risk-${esc(String(area.level).toLowerCase())}">${esc(area.level)} risk</span>` : ""}
+      <small>Estimated, straight-line · ${distance} m from ${esc(item.nearest_station?.name || "nearest active station")} · target ${displayNumber(configuration.target_minutes, 1)} min</small>
+    </button>`;
+  }).join("");
+}
+
+export async function mount(main, user) {
+  ensureStyles();
+  main.innerHTML = '<div class="phase4-page phase4-loading"><div class="skeleton phase4-title-skeleton"></div><div class="coverage-skeleton"><div class="skeleton"></div><div class="skeleton"></div></div></div>';
+  const retry = () => mount(main, user);
+  let destroyMap;
+  try {
+    const [coverage, areas, incidents, barangays] = await Promise.all([
+      getCoverage(), fetchRiskAreas(), fetchIncidents(), fetchBarangays(),
+    ]);
+    const stations = Array.isArray(coverage.stations) ? coverage.stations : [];
+    const activeStations = stations.filter(isActive);
+    const items = Array.isArray(coverage.items) ? coverage.items : [];
+    const underserved = Array.isArray(coverage.underserved) ? coverage.underserved : [];
+    const configuration = coverage.configuration ?? { minute_bands: [], speed_m_per_min: null, target_minutes: null };
+    const summary = coverage.summary ?? {};
+    const minuteBands = Array.isArray(configuration.minute_bands) ? configuration.minute_bands : [];
+    const canManage = canManageStations(user);
+    const coveredPercentage = summary.coverage_percent == null ? "—" : `${displayNumber(summary.coverage_percent)}%`;
+    const areaItems = itemByAreaId(items);
+    const areasWithCoverage = areas.map((area) => {
+      const result = areaItems.get(String(area.id));
+      return {
+        ...area,
+        coverageDetails: result ? {
+          nearestStation: result.nearest_station,
+          estimatedResponseMinutes: result.estimated_response_minutes,
+        } : null,
+      };
+    });
+    const emptyMessage = coverage.empty_reason || "No coverage estimates are available.";
+    const emptyState = coverage.available
+      ? ""
+      : `<div class="coverage-no-estimate" role="status">${esc(emptyMessage)}</div>`;
+    const ringsDisabled = activeStations.length === 0;
+    main.innerHTML = `<div class="phase4-page coverage-page">
+      <header class="phase4-heading"><div><span class="eyebrow">OPERATIONAL READINESS</span><h1>Station coverage</h1><p>Estimated, straight-line coverage from active fire stations to barangay polygon centroids.</p></div><div class="coverage-header-actions">${canManage ? `<button class="button button-secondary add-station-header" type="button">${iconSvg("plus", 14)}Add station</button>` : ""}<a class="button button-primary" href="reports.html">${iconSvg("file", 14)}Generate report</a></div></header>
+      ${emptyState}
+      <section class="coverage-kpis" aria-label="Estimated, straight-line coverage summary">
+        <article class="card coverage-kpi trend-kpi trend-neutral"><small>Active stations</small><strong>${activeStations.length}</strong><span>${stations.length} total station records</span></article>
+        <article class="card coverage-kpi trend-kpi trend-neutral"><small>Covered barangays · estimated, straight-line</small><strong>${coveredPercentage}</strong><span>${summary.covered_count == null ? "Unavailable without active stations" : `${summary.covered_count} of ${summary.evaluated_barangays} evaluated barangays`}</span></article>
+        <article class="card coverage-kpi trend-kpi trend-neutral"><small>Underserved · estimated, straight-line</small><strong>${summary.underserved_count == null ? "—" : summary.underserved_count}</strong><span>${summary.underserved_count == null ? "Unavailable without active stations" : `Target: ${displayNumber(configuration.target_minutes, 1)} estimated minutes`}</span></article>
+        <article class="card coverage-kpi trend-kpi trend-neutral"><small>Response assumption</small><strong>${configuration.speed_m_per_min == null ? "—" : `${displayNumber(configuration.speed_m_per_min, 0)} m/min`}</strong><span>Estimated, straight-line only</span></article>
+      </section>
+      <section class="card coverage-toolbar" aria-label="Map controls">
+        <div class="coverage-search-wrap"><label class="coverage-search">${iconSvg("search", 16)}<span class="sr-only">Search barangay</span><input aria-label="Search barangay" placeholder="Search barangay..." autocomplete="off"><button type="button" aria-label="Locate matching barangay" title="Locate matching barangay">${iconSvg("pin", 16)}</button></label><div class="coverage-search-results" role="listbox" aria-label="Search suggestions" hidden></div></div>
+        <div class="coverage-mode-slot"><span class="coverage-toolbar-label">View</span></div>
+        <div class="coverage-layer-toggles" aria-label="Map layers"><b class="coverage-toolbar-label">Layers</b><div class="coverage-layer-options">${[
+          ["riskZones", "Risk zones", true],
+          ["incidents", "Incidents", true],
+          ["hotspots", "Hotspots", false],
+          ["fireStations", "Stations", activeStations.length > 0],
+          ["coverageRings", "Response areas", activeStations.length > 0],
+        ].map(([layer, label, checked]) => `<label class="coverage-layer-toggle"><input type="checkbox" data-layer="${layer}"${checked ? " checked" : ""}${["fireStations", "coverageRings"].includes(layer) && activeStations.length === 0 ? " disabled" : ""}><span>${label}</span></label>`).join("")}</div></div>
+      </section>
+      <div class="coverage-layout"><section class="card incident-map-card coverage-map-card" aria-label="Estimated straight-line station coverage map"><div class="coverage-map-view incident-side-map"></div><div class="coverage-map-legend" aria-label="Map legend"><div><b>Risk</b><span class="risk-low"><i></i>Low</span><span class="risk-moderate"><i></i>Moderate</span><span class="risk-high"><i></i>High</span><span class="risk-veryhigh"><i></i>Very high</span></div><div class="coverage-rings-legend"><b>Response rings</b>${minuteBands.map((minute) => `<label class="coverage-ring-band" data-minute="${esc(minute)}"><input type="checkbox" value="${esc(minute)}" checked${ringsDisabled ? " disabled" : ""}><i></i><span>${esc(minute)} min</span></label>`).join("")}<button class="coverage-info" type="button" aria-label="Straight-line response ring estimate" title="Straight-line radii at 280 m/min; not road-network travel times.">${iconSvg("info", 14)}</button></div></div></section>
+        <aside class="coverage-side-column"><section class="card coverage-score-card"><div class="coverage-card-heading"><div><span class="eyebrow">ESTIMATED, STRAIGHT-LINE COVERAGE</span><button class="coverage-info" type="button" aria-label="How is estimated coverage computed?" title="Uses straight-line distance from each barangay's area-weighted polygon centroid to its nearest active station, divided by the server-configured speed.">${iconSvg("info", 14)}</button></div><span class="coverage-score-state${coverage.available ? " is-available" : ""}">${coverage.available ? "Estimated" : "Unavailable"}</span></div><div class="coverage-score"><strong class="score-value">${coveredPercentage}</strong></div><div class="coverage-progress"><i style="width:${coverage.available ? Math.max(0, Math.min(100, Number(summary.coverage_percent) || 0)) : 0}%"></i></div><small class="coverage-trend">${summary.evaluated_barangays == null ? esc(emptyMessage) : `${summary.covered_count} covered of ${summary.evaluated_barangays} evaluated barangays · straight-line estimates`}</small></section>
+        <section class="card underserved-card"><div class="coverage-card-heading"><div><span class="eyebrow">REQUIRES PLANNING ATTENTION</span><h2>Underserved barangays</h2></div><span class="coverage-count">${summary.underserved_count == null ? "—" : summary.underserved_count}</span></div><div class="underserved-list">${coverage.available ? renderUnderserved(underserved, areas, configuration) : `<div class="coverage-empty-state"><p>${esc(emptyMessage)}</p></div>`}</div></section></aside></div>
+      <section class="card coverage-stations-card"><header><div><span class="eyebrow">STATION DIRECTORY</span><h2>Fire stations</h2></div><div class="station-directory-heading">${stations.length} records ${canManage ? `<button class="button button-secondary button-sm add-station-inline" type="button">${iconSvg("plus", 13)}Add station</button>` : ""}</div></header><div class="coverage-stations-scroll"><table><thead><tr><th>Station</th><th>Address</th><th>Barangay</th><th>Status</th><th>Coordinates</th>${canManage ? "<th>Actions</th>" : ""}</tr></thead><tbody>${renderStationRows(stations, canManage)}</tbody></table></div></section>
+    </div>`;
+
+    const mapHost = main.querySelector(".coverage-map-view");
+    const created = await createMap(mapHost, { interactive: true, zoom: 12.1 });
+    destroyMap = created.destroy;
+    let mode = "risk";
+    let selectedAreaId = null;
+    let rings = minuteBands.slice();
+    let coverageRingsEnabled = activeStations.length > 0;
+    const layerSet = await addMapLayers(created.map, {
+      areas: areasWithCoverage,
+      incidents,
+      stations: activeStations,
+      hotspots: [],
+      visibility: { riskZones: true, incidents: true, hotspots: false, fireStations: activeStations.length > 0 },
+      selectedAreaId,
+      coverageRingMinutes: rings,
+      coverageMinuteBands: minuteBands,
+      coverageSpeedMPerMin: configuration.speed_m_per_min,
+    });
+    const selectArea = (id) => {
+      selectedAreaId = id == null ? null : String(id);
+      layerSet.setSelectedArea(selectedAreaId);
+      const area = areas.find((item) => String(item.id) === selectedAreaId);
+      if (Array.isArray(area?.center)) created.map.setView(area.center, 14);
+      main.querySelectorAll("[data-area]").forEach((button) => (
+        button.classList.toggle("active", button.dataset.area === selectedAreaId)
+      ));
+    };
+    const modeControl = createMapModeControl({
+      value: mode,
+      label: "Map visualization",
+      className: "coverage-mode",
+      onChange: (value) => { mode = value; layerSet.setMode(value); },
+    });
+    main.querySelector(".coverage-mode-slot").append(modeControl.element);
+    const polygonBounds = created.L.geoJSON(areasWithCoverage.filter((area) => area.geometry).map((area) => area.geometry)).getBounds();
+    const mapCenters = areas.filter((area) => Array.isArray(area.center)
+      && area.center.length === 2
+      && area.center.every((value) => Number.isFinite(Number(value))))
+      .map((area) => area.center);
+    created.setResetViewAction(() => {
+      if (polygonBounds.isValid()) created.map.fitBounds(polygonBounds.pad(0.04), { padding: [24, 24], maxZoom: 12 });
+      else if (mapCenters.length > 1) created.map.fitBounds(created.L.latLngBounds(mapCenters), { padding: [24, 24], maxZoom: 12 });
+      else if (mapCenters.length === 1) created.map.setView(mapCenters[0], 12);
+      else created.resetToInitialView();
+    });
+    if (polygonBounds.isValid()) created.map.fitBounds(polygonBounds.pad(0.04), { padding: [24, 24], maxZoom: 12 });
+    else if (mapCenters.length > 1) created.map.fitBounds(created.L.latLngBounds(mapCenters), { padding: [24, 24], maxZoom: 12 });
+    else if (mapCenters.length === 1) created.map.setView(mapCenters[0], 12);
+    requestAnimationFrame(() => created.map.invalidateSize({ animate: false, pan: false }));
+
+    const searchInput = main.querySelector(".coverage-search input");
+    const suggestions = main.querySelector(".coverage-search-results");
+    const locate = (barangay) => {
+      const area = areas.find((item) => String(item.id) === String(barangay.id));
+      if (!area) {
+        showToast(main, "The selected barangay has no map location available.");
+        return;
+      }
+      selectArea(area.id);
+      searchInput.value = barangay.name;
+      suggestions.hidden = true;
+    };
+    attachBarangaySearch({ input: searchInput, results: suggestions, barangays, onSelect: locate });
+    main.querySelector(".coverage-search button").addEventListener("click", () => {
+      const barangay = searchBarangays(barangays, searchInput.value, { limit: 1 })[0];
+      if (barangay) locate(barangay);
+      else showToast(main, "No matching barangay.");
+    });
+    main.querySelectorAll(".coverage-layer-toggle input").forEach((input) => input.addEventListener("change", () => {
+      if (input.dataset.layer === "coverageRings") {
+        coverageRingsEnabled = input.checked;
+        layerSet.setCoverageRings(coverageRingsEnabled ? rings : []);
+      } else {
+        layerSet.setVisibility(input.dataset.layer, input.checked);
+      }
+    }));
+    main.querySelectorAll(".coverage-rings-legend input").forEach((input) => input.addEventListener("change", () => {
+      const value = Number(input.value);
+      main.querySelectorAll(`.coverage-rings-legend input[value="${value}"]`).forEach((copy) => { copy.checked = input.checked; });
+      rings = [...main.querySelectorAll(".coverage-rings-legend input:checked")].map((item) => Number(item.value));
+      layerSet.setCoverageRings(coverageRingsEnabled ? rings : []);
+    }));
+    main.querySelectorAll("[data-area]").forEach((button) => button.addEventListener("click", () => selectArea(button.dataset.area)));
+    main.querySelectorAll("[data-station-index]").forEach((row) => {
+      const focusStation = () => {
+        const station = stations[Number(row.dataset.stationIndex)];
+        const lat = Number(station?.lat);
+        const lng = Number(station?.lng);
+        if (Number.isFinite(lat) && Number.isFinite(lng)) created.map.setView([lat, lng], 14);
+      };
+      row.addEventListener("click", (event) => {
+        if (!event.target.closest("button")) focusStation();
+      });
+      row.addEventListener("keydown", (event) => {
+        if (event.target === row && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          focusStation();
+        }
+      });
+    });
+    const refresh = async () => {
+      destroyMap?.();
+      await mount(main, user);
+    };
+    const showEditor = (station = null) => openStationEditor({ main, user, station, barangays, refresh });
+    main.querySelector(".add-station-header")?.addEventListener("click", () => showEditor());
+    main.querySelector(".add-station-inline")?.addEventListener("click", () => showEditor());
+    main.querySelectorAll("[data-station-edit]").forEach((button) => button.addEventListener("click", () => {
+      const station = stations[Number(button.dataset.stationEdit)];
+      if (station) showEditor(station);
+    }));
+    main.querySelectorAll("[data-station-deactivate]").forEach((button) => button.addEventListener("click", () => {
+      const station = stations[Number(button.dataset.stationDeactivate)];
+      if (station) openStationDeactivation({ main, user, station, refresh });
+    }));
+  } catch (error) {
+    destroyMap?.();
+    console.error("Station coverage data could not be loaded.", error);
+    const permissionDenied = error.status === 403;
+    main.innerHTML = `<div class="phase4-page coverage-page"><div class="query-error coverage-load-error" role="alert"><div><b>${permissionDenied ? "You do not have permission to view station coverage." : "Station coverage data could not be loaded."}</b><p>${esc(error.message || "Check your connection, then try again.")}</p></div>${permissionDenied ? "" : '<button class="button button-primary coverage-retry" type="button">Retry</button>'}</div></div>`;
+    main.querySelector(".coverage-retry")?.addEventListener("click", retry);
+  }
+}

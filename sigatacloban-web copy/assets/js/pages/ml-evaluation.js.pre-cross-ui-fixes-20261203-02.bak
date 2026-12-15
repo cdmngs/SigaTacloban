@@ -1,0 +1,574 @@
+import { requestJson } from "../api/client.js?v=2026-12-02-12";
+import { loadChartJs, chartBaseOptions, chartColors, describeChart } from "../charts/theme.js?v=2026-12-02-12";
+import { openModal, openConfirm } from "../ui/overlays.js?v=2026-12-02-12";
+import { iconSvg } from "../ui/icons.js?v=2026-12-02-12";
+import { createEmptyState } from "../ui/empty-state.js?v=2026-12-02-12";
+import { escapeHtml } from "../utils/dom.js?v=2026-12-02-12";
+
+const styles = ["phase3-pages.css", "ml-evaluation.css"];
+
+function ensureStyles() {
+  for (const file of styles) {
+    const id = `phase3-${file}`;
+    if (document.getElementById(id)) continue;
+    const link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = `assets/css/${file}?v=2026-12-02-14`;
+    document.head.append(link);
+  }
+}
+
+const targetLabels = {
+  barangay_risk: "Barangay risk",
+  severity: "Severity",
+  response_time: "Response time",
+  weather_analysis: "Weather analysis",
+};
+
+function fmt(value, digits = 2) {
+  if (value == null || value === "" || (typeof value === "string" && value.toLowerCase().startsWith("not computable"))) return "—";
+  const number = Number(value);
+  return Number.isFinite(number) ? number.toFixed(digits) : "—";
+}
+
+function tableValue(value) {
+  return value === "—" ? '<span class="mleval-dash">—</span>' : escapeHtml(String(value));
+}
+
+function readinessProgress(target) {
+  const gate = target.gate || {};
+  let current = 0;
+  let required = 0;
+  if (gate.positive_barangay_period_events) {
+    current = target.current.positive_barangay_period_events;
+    required = gate.positive_barangay_period_events;
+  } else if (gate.rows_per_modelled_class) {
+    required = gate.rows_per_modelled_class;
+    const values = Object.values(target.current || {}).map(Number).filter(Number.isFinite);
+    current = values.length ? Math.min(...values) : 0;
+  } else if (gate.non_mock_rows) {
+    current = target.current.non_mock_rows;
+    required = gate.non_mock_rows;
+  } else if (gate.incidents_with_coordinates_and_dates) {
+    current = target.current.incidents_with_coordinates_and_dates;
+    required = gate.incidents_with_coordinates_and_dates;
+  }
+  const percent = required ? Math.min(100, (current / required) * 100) : 0;
+  return { current, required, percent };
+}
+
+function statusKind(status) {
+  const normalized = String(status || "").trim().toLowerCase();
+  if (normalized === "completed" || normalized === "passed" || normalized === "approved") return "success";
+  if (normalized === "failed") return "danger";
+  if (normalized === "running") return "warning";
+  return "neutral";
+}
+
+function statusPill(status) {
+  const label = String(status || "Unknown");
+  return `<span class="ui-neutral-pill mleval-status-pill is-${statusKind(label)}"><i aria-hidden="true"></i>${escapeHtml(label.charAt(0).toUpperCase() + label.slice(1).toLowerCase())}</span>`;
+}
+
+function formatPageDate(value, includeTime = false) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "—";
+  const dateParts = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Manila",
+  }).formatToParts(date);
+  const datePart = (type) => dateParts.find((part) => part.type === type)?.value || "";
+  const dateText = `${datePart("day")} ${datePart("month")} ${datePart("year")}`;
+  if (!includeTime) return dateText;
+  const timeText = new Intl.DateTimeFormat("en-PH", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Manila",
+  }).format(date);
+  return `${dateText}, ${timeText}`;
+}
+
+function formatMode(value) {
+  if (!value) return "—";
+  return String(value).charAt(0).toUpperCase() + String(value).slice(1).toLowerCase();
+}
+
+function emptyStateMarkup(title, detail, icon = "info") {
+  return `<div class="mleval-empty-state">${createEmptyState(title, detail, icon).outerHTML}</div>`;
+}
+
+function readinessCard(key, target) {
+  const progress = readinessProgress(target);
+  return `<article class="surface-card ml-readiness-card">
+    <div class="ml-readiness-heading mleval-readiness-heading"><span class="eyebrow">${escapeHtml(targetLabels[key])}</span>${statusPill(target.passed ? "Passed" : "Locked")}</div>
+    <div class="ml-readiness-progress mleval-readiness-progress">
+      <strong>${progress.current} / ${progress.required}</strong>
+      <div class="dna-track" role="progressbar" aria-label="${escapeHtml(targetLabels[key])} readiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}"><i class="${target.passed ? "is-passed" : ""}" style="width:${progress.percent}%"></i></div>
+    </div>
+    <p class="ranking-subtext mleval-readiness-reason">${escapeHtml(target.reason || "Readiness requirement unavailable.")}</p>
+  </article>`;
+}
+
+async function fetchReadiness() {
+  return requestJson("/ml/readiness");
+}
+
+async function fetchRuns() {
+  return requestJson("/ml/runs");
+}
+
+async function fetchVersions() {
+  return requestJson("/ml/versions");
+}
+
+async function runExperiment(payload) {
+  if (payload.target === "weather_analysis") {
+    return requestJson("/ml/weather-analysis/run", { method: "POST", body: "{}" });
+  }
+  return requestJson("/ml/runs", { method: "POST", body: JSON.stringify(payload) });
+}
+
+async function approveVersion(id) {
+  return requestJson(`/ml/versions/${encodeURIComponent(id)}/approve`, { method: "POST", body: "{}" });
+}
+
+async function retireVersion(id) {
+  return requestJson(`/ml/versions/${encodeURIComponent(id)}/retire`, { method: "POST", body: "{}" });
+}
+
+function showError(main, retry, error) {
+  const message = error?.payload?.error?.message
+    || (error?.status === 503 ? "ML tables are not migrated; run scripts/migrate.py" : "ML workbench data could not be loaded.");
+  main.innerHTML = `<div class="phase3-page ml-page"><div class="query-error" role="alert"><b>${escapeHtml(message)}</b><button type="button" class="button button-primary">Retry</button></div></div>`;
+  main.querySelector("button").addEventListener("click", retry);
+}
+
+function summaryRow(run) {
+  const rowCounts = run.row_counts || {};
+  const rows = rowCounts.rows ?? rowCounts.incidents ?? "—";
+  return `<div class="ml-run-summary" aria-label="Run summary">
+    <div class="trend-kpi"><small>Target</small><strong>${escapeHtml(targetLabels[run.target] || run.target)}</strong></div>
+    <div class="trend-kpi"><small>Mode</small><strong>${escapeHtml(formatMode(run.mode))}</strong></div>
+    <div class="trend-kpi"><small>Rows used</small><strong>${escapeHtml(String(rows))}</strong></div>
+    <div class="trend-kpi"><small>Data window</small><strong>${escapeHtml(run.params?.window ? `${run.params.window} days` : "—")}</strong></div>
+  </div>`;
+}
+
+function metricLabel(key) {
+  const knownLabels = {
+    roc_auc: "ROC AUC",
+    average_precision: "Average precision",
+    brier_score: "Brier score",
+    top_5_percent_precision: "Top 5% precision",
+    top_5_percent_recall: "Top 5% recall",
+    balanced_accuracy: "Balanced accuracy",
+    macro_f1: "Macro F1",
+    mae: "MAE",
+    rmse: "RMSE",
+    temp_max: "Maximum temperature",
+    humidity_mean: "Mean humidity",
+    precipitation_sum: "Precipitation",
+    wind_max: "Maximum wind",
+    conditions_count: "Conditions met",
+  };
+  if (knownLabels[key]) return knownLabels[key];
+  const words = String(key).replace(/_/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function metricReason(value) {
+  if (typeof value === "string" && /^not computable\b/i.test(value)) {
+    return value.replace(/^not computable\s*:?\s*/i, "").trim() || "The metric could not be computed.";
+  }
+  if (value && typeof value === "object" && typeof value.reason === "string") {
+    return value.reason.trim();
+  }
+  return "";
+}
+
+function numericValue(value) {
+  if (value == null || value === "" || metricReason(value)) return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function formatConfidenceInterval(value) {
+  if (!Array.isArray(value) || value.length < 2) return "—";
+  const lower = numericValue(value[0]);
+  const upper = numericValue(value[1]);
+  return lower == null || upper == null ? "—" : `${fmt(lower)} to ${fmt(upper)}`;
+}
+
+function metricStatusBanner(reason) {
+  if (!reason) return "";
+  const cleanReason = reason.replace(/[.!?]+$/, "");
+  return `<div class="mleval-metrics-status" role="status">${iconSvg("info", 14)}<span>Metrics not computable: ${escapeHtml(cleanReason)}.</span></div>`;
+}
+
+function baselineMetricValue(baseline, key) {
+  let value = null;
+  for (const set of Object.values(baseline)) {
+    if (set && typeof set === "object" && key in set) value = set[key];
+  }
+  return value;
+}
+
+function metricDifference(run, metrics, key, modelValue, baselineValue) {
+  const model = numericValue(modelValue);
+  const baseline = numericValue(baselineValue);
+  if (model == null || baseline == null) return "—";
+  const isErrorMetric = run.target === "response_time" && ["mae", "rmse"].includes(key);
+  const difference = isErrorMetric ? baseline - model : model - baseline;
+  const interval = key === "mae" ? metrics.mae_ci95_baseline_minus_model : metrics[`${key}_ci95`];
+  const formattedInterval = formatConfidenceInterval(interval);
+  return formattedInterval === "—"
+    ? fmt(difference)
+    : `${fmt(difference)} (${formattedInterval})`;
+}
+
+function metricsTable(run) {
+  const metrics = run.metrics?.summary || run.metrics || {};
+  if (run.target === "weather_analysis") {
+    const entries = ["temp_max", "humidity_mean", "precipitation_sum", "wind_max", "conditions_count"];
+    const rows = entries.map((key) => {
+      const item = metrics[key];
+      if (!item) return "";
+      const ci = formatConfidenceInterval(item.ci95);
+      const name = item.name || metricLabel(key);
+      return `<tr><td><b>${escapeHtml(name)}</b><small>${escapeHtml(key)}</small></td><td class="numeric-cell">${tableValue(fmt(item.incident_mean))}</td><td class="numeric-cell">${tableValue(fmt(item.control_mean))}</td><td class="numeric-cell">${tableValue(fmt(item.difference))}</td><td class="numeric-cell">${tableValue(ci)}</td><td class="numeric-cell">${tableValue(fmt(item.permutation_p_value))}</td><td>${statusPill(item.verdict || "No detectable difference")}</td></tr>`;
+    }).join("");
+    const reason = entries.map((key) => {
+      const item = metrics[key];
+      return item && (metricReason(item.incident_mean) || metricReason(item.control_mean) || metricReason(item.difference));
+    }).find(Boolean);
+    return `${metricStatusBanner(reason)}<div class="incident-table-scroll mleval-table-scroll"><table class="incident-table ml-metrics-table mleval-metrics-table mleval-weather-measures-table"><caption>Weather analysis measures</caption><thead><tr><th scope="col">Measure</th><th scope="col" class="numeric-cell">Incident mean</th><th scope="col" class="numeric-cell">Control mean</th><th scope="col" class="numeric-cell">Difference</th><th scope="col" class="numeric-cell">95% CI</th><th scope="col" class="numeric-cell">p-value</th><th scope="col">Verdict</th></tr></thead><tbody>${rows || '<tr><td colspan="7"><span class="mleval-dash">—</span></td></tr>'}</tbody></table></div>`;
+  }
+  const baseline = run.baseline_metrics || {};
+  const entries = Object.entries(metrics).filter(([key]) => key !== "confusion_matrix"
+    && key !== "per_class_counts"
+    && !key.startsWith("test_")
+    && !key.endsWith("_ci95_baseline_minus_model")
+    && !key.endsWith("_ci95"));
+  const reason = entries.map(([, value]) => metricReason(value)).find(Boolean);
+  const rows = entries.map(([key, value]) => {
+    const baselineValue = baselineMetricValue(baseline, key);
+    const reasonForRow = metricReason(value) || metricReason(baselineValue);
+    const model = numericValue(value);
+    const baselineNumber = numericValue(baselineValue);
+    const verdict = reasonForRow || model == null || baselineNumber == null
+      ? "Not computable"
+      : (run.beats_baseline ?? run.metrics?.beats_baseline ?? run.model_card?.beats_baseline) === true
+        ? "Beats baseline"
+        : "No better than baseline";
+    const detail = reasonForRow || (verdict === "Not computable"
+      ? "Baseline comparison is not available."
+      : "Compared with the baseline.");
+    return `<tr><td><b>${escapeHtml(metricLabel(key))}</b><small>${escapeHtml(key)}</small></td><td class="numeric-cell">${tableValue(model == null ? "—" : fmt(model))}</td><td class="numeric-cell">${tableValue(baselineNumber == null ? "—" : fmt(baselineNumber))}</td><td class="numeric-cell">${tableValue(metricDifference(run, metrics, key, value, baselineValue))}</td><td><div class="mleval-verdict">${statusPill(verdict)}<small>${escapeHtml(detail)}</small></div></td></tr>`;
+  }).join("");
+  return `${metricStatusBanner(reason)}<div class="incident-table-scroll mleval-table-scroll"><table class="incident-table ml-metrics-table mleval-metrics-table mleval-standard-metrics-table"><caption>Experiment metrics</caption><thead><tr><th scope="col">Metric</th><th scope="col" class="numeric-cell">Model</th><th scope="col" class="numeric-cell">Baseline</th><th scope="col" class="numeric-cell">Difference (95% CI)</th><th scope="col">Verdict</th></tr></thead><tbody>${rows || '<tr><td colspan="5"><span class="mleval-dash">—</span></td></tr>'}</tbody></table></div>`;
+}
+
+function featureImportance(run) {
+  const items = run.feature_importance || {};
+  const entries = Object.entries(items);
+  if (!entries.length) return emptyStateMarkup("No feature importance", "Not available for this run.", "chart");
+  const max = Math.max(...entries.map(([, value]) => Number(value) || 0), 1);
+  return `<div class="ml-feature-list">${entries.map(([label, value]) => {
+    const percent = Math.round((Number(value) / max) * 100);
+    return `<div class="ml-component-row"><span class="ranking-name">${escapeHtml(label)}</span><span class="dna-track"><i style="width:${percent}%"></i></span><b>${percent}%</b></div>`;
+  }).join("")}</div>`;
+}
+
+async function weatherChart(run) {
+  const canvas = document.querySelector(".ml-weather-chart");
+  if (!canvas) return;
+  const summary = run.metrics?.summary;
+  if (!summary) return;
+  const names = ["Temperature", "Humidity", "Rain", "Wind"];
+  const keys = ["temp_max", "humidity_mean", "precipitation_sum", "wind_max"];
+  const incident = keys.map((key) => summary[key]?.incident_mean ?? 0);
+  const control = keys.map((key) => summary[key]?.control_mean ?? 0);
+  const Chart = await loadChartJs();
+  canvas.chartInstance?.destroy?.();
+  const chart = new Chart(canvas, {
+    type: "bar",
+    data: { labels: names, datasets: [{ label: "Incident days", data: incident, backgroundColor: chartColors.brandAccent, borderRadius: 4 }, { label: "Control days", data: control, backgroundColor: chartColors.grid, borderRadius: 4 }] },
+    options: { ...chartBaseOptions, responsive: true, maintainAspectRatio: false, scales: { x: { ...chartBaseOptions.scales.x, grid: { display: false } }, y: { ...chartBaseOptions.scales.y, beginAtZero: true, ticks: { ...chartBaseOptions.scales.y.ticks, precision: 0 } } } },
+  });
+  canvas.chartInstance = chart;
+  describeChart(canvas, "Incident-day versus control-day means", names.map((name, index) => `${name}: incident ${incident[index]}, control ${control[index]}`).join("; "));
+}
+
+function confusionMatrix(run) {
+  const matrix = run.metrics?.confusion_matrix;
+  if (!Array.isArray(matrix)) {
+    return emptyStateMarkup("No confusion matrix", "Not available until a metric can be computed.", "chart");
+  }
+  return `<div class="ml-confusion" role="table" aria-label="Confusion matrix">${matrix.map((row, actual) => row.map((value, predicted) => `<span class="${actual === predicted ? "matrix-correct" : "matrix-error"}" role="cell"><b>${value}</b><small>Actual ${actual + 1} / Predicted ${predicted + 1}</small></span>`).join("")).join("")}</div>`;
+}
+
+function perIncidentTable(run) {
+  const rows = run.metrics?.per_incident || [];
+  if (!rows.length) return '<p class="ranking-subtext">No per-incident weather rows are available.</p>';
+  let page = 1;
+  let pageSize = 10;
+  const paint = (container) => {
+    const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+    page = Math.min(page, pages);
+    const slice = rows.slice((page - 1) * pageSize, page * pageSize);
+    container.innerHTML = `<div class="incident-table-scroll mleval-table-scroll"><table class="incident-table mleval-metrics-table mleval-per-incident-table"><caption>Weather-linked incident rows</caption><thead><tr><th scope="col">Incident</th><th scope="col">Barangay</th><th scope="col">Date</th><th scope="col" class="numeric-cell">Temp °C</th><th scope="col" class="numeric-cell">Humidity %</th><th scope="col" class="numeric-cell">Rain mm</th><th scope="col" class="numeric-cell">Wind km/h</th><th scope="col">Conditions</th></tr></thead><tbody>${slice.map((row) => `<tr><td><b>${escapeHtml(row.incident_id || "—")}</b></td><td>${escapeHtml(row.barangay || "—")}</td><td>${escapeHtml(formatPageDate(row.date))}</td><td class="numeric-cell">${tableValue(fmt(row.temp_max))}</td><td class="numeric-cell">${tableValue(fmt(row.humidity_mean))}</td><td class="numeric-cell">${tableValue(fmt(row.precipitation_sum))}</td><td class="numeric-cell">${tableValue(fmt(row.wind_max))}</td><td>${tableValue(Array.isArray(row.conditions_met) ? row.conditions_met.join(", ") || "None" : "—")}</td></tr>`).join("")}</tbody></table></div><footer class="incident-pagination"><small>Showing ${(page - 1) * pageSize + 1}-${Math.min(page * pageSize, rows.length)} of ${rows.length}</small><label>Rows <select class="incident-page-size ui-form-control" aria-label="Rows per page">${[10,25,50].map((size) => `<option value="${size}" ${size === pageSize ? "selected" : ""}>${size}</option>`).join("")}</select></label><div><button type="button" class="button button-secondary button-sm" data-page="${Math.max(1, page - 1)}" ${page <= 1 ? "disabled" : ""}>‹</button><span>Page ${page} of ${pages}</span><button type="button" class="button button-secondary button-sm" data-page="${Math.min(pages, page + 1)}" ${page >= pages ? "disabled" : ""}>›</button></div></footer>`;
+    container.querySelector(".incident-page-size")?.addEventListener("change", (event) => { pageSize = Number(event.target.value); page = 1; paint(container); });
+    container.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => { page = Number(button.dataset.page); paint(container); }));
+  };
+  const container = document.createElement("div");
+  container.className = "ml-weather-table";
+  paint(container);
+  return container;
+}
+
+function renderRunResults(main, run) {
+  if (!run) {
+    main.querySelector(".ml-results-content").innerHTML = emptyStateMarkup("No run selected", "Choose a run from history or start an experiment.", "chart");
+    return;
+  }
+  const content = main.querySelector(".ml-results-content");
+  content.innerHTML = `${summaryRow(run)}${metricsTable(run)}
+    <div class="mleval-analysis-grid">
+      <section class="surface-card mleval-analysis-card" aria-labelledby="mleval-feature-title">
+        <header class="chart-card-heading"><div><span class="eyebrow">FEATURE IMPORTANCE</span><h3 id="mleval-feature-title">Feature importance</h3></div></header>
+        ${featureImportance(run)}
+      </section>
+      <section class="surface-card mleval-analysis-card" aria-labelledby="mleval-matrix-title">
+        <header class="chart-card-heading"><div><span class="eyebrow">CONFUSION MATRIX</span><h3 id="mleval-matrix-title">Classification results</h3></div></header>
+        ${confusionMatrix(run)}
+      </section>
+    </div>
+    ${run.target === "weather_analysis" ? `<section class="ml-weather-section"><span class="eyebrow">INCIDENT VS CONTROL</span><p class="ranking-subtext">n=${run.row_counts?.incidents ?? run.row_counts?.incident_days ?? 20}; low statistical power</p><div class="ml-weather-chart-wrap"><canvas class="ml-weather-chart" role="img" aria-label="Incident-day versus control-day means"></canvas></div></section>` : ""}
+    ${run.target === "weather_analysis" ? perIncidentTable(run).outerHTML : ""}`;
+  if (run.target === "weather_analysis") void weatherChart(run);
+}
+
+function modelCardModal(version) {
+  const card = version.model_card || {};
+  const content = document.createElement("div");
+  content.className = "ml-model-card";
+  content.innerHTML = `<dl>
+    <dt>Purpose</dt><dd>${escapeHtml(card.purpose || "Experimental model evaluation")}</dd>
+    <dt>Target</dt><dd>${escapeHtml(card.target || "—")}</dd>
+    <dt>Data used</dt><dd>${escapeHtml(JSON.stringify(card.row_counts || {}))}</dd>
+    <dt>Features used</dt><dd>${escapeHtml((card.features_used || []).join(", ") || "—")}</dd>
+    <dt>Features excluded</dt><dd>${escapeHtml((card.features_excluded || []).join(", ") || "None")}</dd>
+    <dt>Split</dt><dd>${escapeHtml(card.split || "—")}</dd>
+    <dt>Metrics versus baseline</dt><dd>${escapeHtml(JSON.stringify(card.metrics || {}))}<br>${escapeHtml(JSON.stringify(card.baseline_metrics || {}))}</dd>
+    <dt>Limitations</dt><dd>${escapeHtml((card.known_limitations || []).join("; ") || "—")}</dd>
+    <dt>Evaluation date</dt><dd>${escapeHtml(formatPageDate(card.evaluation_date))}</dd>
+  </dl>`;
+  openModal({ title: `Model card · ${version.version}`, content, initialFocus: ".modal-panel" });
+}
+
+function renderVersions(main, user, versions) {
+  const content = main.querySelector(".ml-versions-content");
+  if (!versions.length) {
+    content.innerHTML = emptyStateMarkup("No model versions yet", "Full runs unlock when data readiness passes.", "layers");
+    return;
+  }
+  content.innerHTML = `<div class="incident-table-scroll mleval-table-scroll"><table class="incident-table mleval-metrics-table mleval-version-table"><caption>Model versions</caption><thead><tr><th scope="col">Version</th><th scope="col">Target</th><th scope="col">Mode</th><th scope="col">Status</th><th scope="col">Run date</th><th scope="col">Baseline</th><th scope="col">Actions</th></tr></thead><tbody>${versions.map((version) => {
+    const beats = version.model_card?.beats_baseline === true;
+    return `<tr><td><b>${escapeHtml(version.version)}</b></td><td>${escapeHtml(targetLabels[version.target] || "—")}</td><td>${escapeHtml(formatMode(version.mode))}</td><td>${statusPill(version.status)}</td><td>${escapeHtml(formatPageDate(version.approved_at || version.created_at, true))}</td><td>${statusPill(beats ? "Beats baseline" : "No better than baseline")}</td><td><div class="ml-version-actions"><button type="button" class="button button-secondary button-sm" data-view-card="${escapeHtml(version.id)}">View model card</button>${user.role === "admin" && version.status === "draft" && beats ? `<button type="button" class="button button-primary button-sm" data-approve="${escapeHtml(version.id)}">Approve</button>` : ""}${user.role === "admin" && version.status !== "retired" ? `<button type="button" class="button button-secondary button-sm" data-retire="${escapeHtml(version.id)}">Retire</button>` : ""}</div></td></tr>`;
+  }).join("")}</tbody></table></div>`;
+  content.querySelectorAll("[data-view-card]").forEach((button) => button.addEventListener("click", () => modelCardModal(versions.find((item) => item.id === button.dataset.viewCard))));
+  content.querySelectorAll("[data-approve]").forEach((button) => button.addEventListener("click", () => openConfirm({
+    title: "Approve model version?",
+    message: "Approved output will appear in the Risk Map and What-If as experimental model output",
+    confirmLabel: "Approve",
+    onConfirm: async () => {
+      try { await approveVersion(button.dataset.approve); await load(main, user); }
+      catch (error) { document.dispatchEvent(new CustomEvent("app:toast", { detail: { message: error.message, type: "error" } })); }
+    },
+  })));
+  content.querySelectorAll("[data-retire]").forEach((button) => button.addEventListener("click", () => openConfirm({
+    title: "Retire model version?",
+    message: "This model version will no longer be usable as an approved output.",
+    confirmLabel: "Retire",
+    onConfirm: async () => {
+      try { await retireVersion(button.dataset.retire); await load(main, user); }
+      catch (error) { document.dispatchEvent(new CustomEvent("app:toast", { detail: { message: error.message, type: "error" } })); }
+    },
+  })));
+}
+
+function runHistoryMarkup(runs) {
+  if (!runs.length) {
+    return emptyStateMarkup("No runs yet", "Run an experiment to see it here.", "activity");
+  }
+  const rows = runs.slice(0, 20).map((run) => {
+    const target = targetLabels[run.target] || formatMode(run.target);
+    const mode = formatMode(run.mode);
+    const status = formatMode(run.status);
+    const date = formatPageDate(run.created_at, true);
+    const accessibleName = `Target: ${target}. Mode: ${mode}. Status: ${status}. Date: ${date}.`;
+    return `<li><button type="button" class="mleval-history-row" data-run-id="${escapeHtml(run.id)}" data-label="Run" aria-label="${escapeHtml(accessibleName)}" aria-pressed="false">
+      <span data-label="Target">${escapeHtml(target)}</span>
+      <span data-label="Mode">${escapeHtml(mode)}</span>
+      <span data-label="Status">${statusPill(run.status)}</span>
+      <time data-label="Date">${escapeHtml(date)}</time>
+    </button></li>`;
+  }).join("");
+  return `<div class="mleval-history-head" aria-hidden="true"><span>Target</span><span>Mode</span><span>Status</span><span>Date</span></div><ul class="mleval-history-list">${rows}</ul>`;
+}
+
+function setSelectedRun(main, runId) {
+  main.querySelectorAll("[data-run-id]").forEach((button) => {
+    const selected = String(button.dataset.runId) === String(runId);
+    button.setAttribute("aria-pressed", String(selected));
+    button.classList.toggle("is-selected", selected);
+  });
+}
+
+function readinessStatsMarkup(readiness) {
+  const bins = readiness.barangay_incident_bins || {};
+  const incidents = Number(readiness.row_count) || 0;
+  const barangaysWithIncidents = (Number(bins["1"]) || 0) + (Number(bins["2+"]) || 0);
+  const barangayTotal = Object.values(bins).reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const dateRange = `${formatPageDate(readiness.date_range?.start)} to ${formatPageDate(readiness.date_range?.end)}`;
+  return `<div class="mleval-readiness-stats" aria-label="Dataset summary">
+    <div><span>Incidents</span><strong>${incidents} ${incidents === 1 ? "incident" : "incidents"}</strong></div>
+    <div><span>Date range</span><strong>${escapeHtml(dateRange)}</strong></div>
+    <div><span>Barangays covered</span><strong>${barangaysWithIncidents} of ${barangayTotal} barangays have incidents</strong></div>
+  </div>`;
+}
+
+async function pollRun(main, runId) {
+  let running = true;
+  while (running) {
+    const run = await requestJson(`/ml/runs/${encodeURIComponent(runId)}`);
+    const status = main.querySelector(".ml-run-status");
+    if (status) status.innerHTML = `${statusPill(run.status)}<span class="ranking-subtext" aria-live="polite">Polling run progress: ${run.progress ?? 50}%</span>`;
+    if (run.status === "completed" || run.status === "failed") {
+      running = false;
+      await load(main, window.__mlWorkbenchUser);
+    } else {
+      await new Promise((resolve) => window.setTimeout(resolve, 2000));
+    }
+  }
+}
+
+async function load(main, user) {
+  window.__mlWorkbenchUser = user;
+  ensureStyles();
+  main.innerHTML = `<div class="phase3-page ml-page phase3-loading"><div class="skeleton phase3-title-skeleton"></div><div class="model-skeleton-grid">${Array.from({ length: 4 }, () => '<div class="skeleton"></div>').join("")}</div><div class="model-skeleton-panels"><div class="skeleton"></div><div class="skeleton"></div></div></div>`;
+  try {
+    const [readiness, runsPayload, versionsPayload] = await Promise.all([fetchReadiness(), fetchRuns(), fetchVersions()]);
+    render(main, user, readiness, runsPayload.items || [], versionsPayload.items || []);
+  } catch (error) {
+    showError(main, () => load(main, user), error);
+  }
+}
+
+function render(main, user, readiness, runs, versions) {
+  const targets = readiness.targets || {};
+  main.innerHTML = `<div class="phase3-page ml-page mleval-page">
+    <header class="phase3-heading"><div><span class="eyebrow">MODEL WORKBENCH</span><h1>ML evaluation</h1><p>Experimental tools to test what historical and weather data can and cannot predict.</p></div></header>
+    <section class="surface-card ml-readiness-section" aria-labelledby="ml-readiness-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">DATA READINESS</span><h2 id="ml-readiness-title">Target readiness</h2></div></header>
+      ${readiness.provenance?.mock_status_unverified ? `<div class="ml-provenance-notice mleval-provenance-notice" role="note">${iconSvg("alert", 14)}<p>Some incident fields may be mock data. Cause, response time and coordinates are excluded from training.</p></div>` : ""}
+      ${readinessStatsMarkup(readiness)}
+      <div class="ml-readiness-grid">${Object.entries(targets).map(([key, target]) => readinessCard(key, target)).join("")}</div>
+    </section>
+    <section class="surface-card ml-run-section" aria-labelledby="ml-run-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">RUN AN EXPERIMENT</span><h2 id="ml-run-title">Experiment controls</h2></div></header>
+      <div class="ml-run-controls mleval-run-controls">
+        <label class="ui-form-label mleval-control-field"><span>Target</span><select class="ui-form-control ml-target"><option value="barangay_risk">Barangay risk</option><option value="severity">Severity</option><option value="response_time">Response time</option><option value="weather_analysis">Weather analysis</option></select></label>
+        <fieldset class="ml-mode-field mleval-control-field"><legend>Mode</legend><div class="segmented-control" role="radiogroup" aria-label="Experiment mode"><button type="button" role="radio" aria-checked="true" class="active" data-mode="exploratory">Exploratory</button><button type="button" role="radio" aria-checked="false" data-mode="full">Full</button></div></fieldset>
+        <label class="ui-form-label ml-window-field mleval-control-field"><span>Window</span><select class="ui-form-control ml-window"><option value="30">30 days</option><option value="90">90 days</option></select></label>
+        <button type="button" class="button button-primary ml-run-button mleval-run-button">Run</button>
+      </div>
+      <p class="ranking-subtext ml-exploratory-notice mleval-exploratory-notice" role="status">${iconSvg("info", 14)}<span>Exploratory results use too little data for reliable conclusions and cannot be published.</span></p>
+      <p class="ranking-subtext ml-full-reason" role="status" hidden></p>
+      <div class="ml-run-status" aria-live="polite"></div>
+    </section>
+    <section class="surface-card ml-results-section" aria-labelledby="ml-results-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">RUN RESULTS</span><h2 id="ml-results-title">Latest or selected run</h2></div></header>
+      <div class="ml-results-content">${emptyStateMarkup("No run selected", "Choose a run from history or start an experiment.", "chart")}</div>
+    </section>
+    <section class="surface-card ml-versions-section" aria-labelledby="ml-versions-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">MODEL VERSIONS</span><h2 id="ml-versions-title">Available versions</h2></div></header>
+      <div class="ml-versions-content"></div>
+    </section>
+    <section class="surface-card ml-run-history mleval-history-section" aria-labelledby="mleval-history-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">RUN HISTORY</span><h2 id="mleval-history-title">Recent runs</h2></div></header>
+      ${runHistoryMarkup(runs)}
+    </section>
+  </div>`;
+
+  renderVersions(main, user, versions);
+
+  const targetSelect = main.querySelector(".ml-target");
+  const windowField = main.querySelector(".ml-window-field");
+  const runButton = main.querySelector(".ml-run-button");
+  const fullReason = main.querySelector(".ml-full-reason");
+  let mode = "exploratory";
+  const updateControls = () => {
+    windowField.hidden = targetSelect.value !== "barangay_risk";
+    const target = targets[targetSelect.value];
+    const full = mode === "full";
+    runButton.disabled = full && target && !target.passed;
+    runButton.title = full && target && !target.passed ? target.reason : "";
+    fullReason.hidden = !(full && target && !target.passed);
+    fullReason.textContent = full && target && !target.passed ? target.reason : "";
+  };
+  targetSelect.addEventListener("change", updateControls);
+  main.querySelectorAll("[data-mode]").forEach((button) => button.addEventListener("click", () => {
+    mode = button.dataset.mode;
+    main.querySelectorAll("[data-mode]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-checked", String(item === button));
+    });
+    updateControls();
+  }));
+  runButton.addEventListener("click", async () => {
+    runButton.disabled = true;
+    runButton.textContent = "Running...";
+    try {
+      const payload = { target: targetSelect.value, mode, params: { window: Number(main.querySelector(".ml-window").value), random_seed: 42 } };
+      const result = await runExperiment(payload);
+      const status = main.querySelector(".ml-run-status");
+      status.innerHTML = `${statusPill("Running")}<span class="ranking-subtext" aria-live="polite">Run started.</span>`;
+      void pollRun(main, result.id);
+    } catch (error) {
+      main.querySelector(".ml-run-status").innerHTML = `${statusPill("Failed")}<span class="ranking-subtext" role="alert">${escapeHtml(error.message || "The run could not start.")}</span>`;
+      runButton.disabled = false;
+      runButton.textContent = "Run";
+    }
+  });
+  main.querySelectorAll("[data-run-id]").forEach((button) => button.addEventListener("click", async () => {
+    try {
+      const run = await requestJson(`/ml/runs/${encodeURIComponent(button.dataset.runId)}`);
+      renderRunResults(main, run);
+      setSelectedRun(main, run.id);
+    } catch (error) {
+      main.querySelector(".ml-results-content").innerHTML = `<p class="ranking-subtext" role="alert">${escapeHtml(error.message)}</p>`;
+    }
+  }));
+  updateControls();
+  if (runs.length) {
+    const latest = runs[0];
+    void requestJson(`/ml/runs/${encodeURIComponent(latest.id)}`).then((run) => {
+      renderRunResults(main, run);
+      setSelectedRun(main, run.id);
+    }).catch(() => {});
+  }
+}
+
+export async function mount(main, user) {
+  if (!["admin", "analyst"].includes(user?.role)) {
+    showError(main, () => load(main, user));
+    return;
+  }
+  await load(main, user);
+}

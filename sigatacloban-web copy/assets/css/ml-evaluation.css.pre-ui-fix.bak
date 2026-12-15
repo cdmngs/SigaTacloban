@@ -1,0 +1,2019 @@
+.ml-page{display:flex;flex-direction:column;gap:var(--ui-card-gap)}
+.ml-page>.phase3-heading{margin:0}
+.ml-readiness-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ui-card-gap)}
+.ml-readiness-card{min-width:0;display:flex;flex-direction:column;gap:var(--space-3)}
+.ml-readiness-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.ml-readiness-heading .ui-neutral-pill{flex:none}
+.ml-readiness-progress{display:flex;flex-direction:column;gap:var(--space-2);color:var(--ui-color-text-primary);font-size:var(--ui-text-body);font-weight:var(--ui-weight-semibold)}
+.ml-readiness-progress .dna-track{height:var(--space-2);background:var(--color-border)}
+.ml-readiness-progress .dna-track i{height:100%;display:block;background:var(--color-brand-accent)}
+.ml-readiness-card p{margin:0}
+.ml-readiness-caption{margin:var(--space-3) 0}
+.ml-run-controls{margin-top:var(--space-3);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.35fr) auto;align-items:end;gap:var(--ui-card-gap)}
+.ml-mode-field{min-width:0;margin:0;padding:0;border:0}
+.ml-mode-field legend{margin-bottom:5px;color:var(--ui-color-text-muted);font-size:var(--ui-text-form);font-weight:var(--ui-weight-semibold)}
+.ml-window-field[hidden]{display:none}
+.ml-run-button{height:var(--ui-control-height)}
+.ml-exploratory-notice,.ml-full-reason{margin:var(--space-3) 0 0}
+.ml-full-reason{color:var(--color-status-danger)}
+.ml-run-status{min-height:0;margin-top:var(--space-2);display:flex;align-items:center;gap:var(--space-2)}
+.ml-run-summary{margin-top:var(--space-3);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ui-card-gap)}
+.ml-run-summary .stat-card{min-width:0}
+.ml-run-summary .stat-copy{min-width:0}
+.ml-run-summary .stat-copy>div{min-width:0}
+.ml-run-summary .stat-copy strong{overflow-wrap:anywhere}
+.ml-verdict-row{margin:var(--space-3) 0;display:flex;align-items:center;gap:var(--space-2)}
+.ml-metrics-table{width:100%}
+.ml-metrics-table td small{display:block;margin-top:var(--space-1);color:var(--ui-color-text-muted)}
+.ml-feature-section,.ml-matrix-section,.ml-weather-section{margin-top:var(--space-4)}
+.ml-feature-list{margin-top:var(--space-2);display:flex;flex-direction:column}
+.ml-component-row{min-width:0;margin:0;padding-block:var(--space-2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 48px;align-items:center;gap:var(--space-3);border-bottom:var(--ui-border-width) solid var(--color-border)}
+.ml-component-row:last-child{border-bottom:0}
+.ml-component-row .dna-track{height:var(--space-2);background:var(--color-border)}
+.ml-component-row .dna-track i{height:100%;display:block;background:var(--color-brand-accent)}
+.ml-component-row>b{color:var(--ui-color-text-primary);font-size:12px;font-weight:600;text-align:right}
+.ml-confusion{max-width:420px;margin-top:var(--space-2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+.ml-confusion>span{min-height:52px;padding:var(--space-2);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--ui-control-radius)}
+.ml-confusion small{color:var(--ui-color-text-muted);font-size:var(--ui-text-caption)}
+.ml-confusion .matrix-correct{background:color-mix(in srgb,var(--color-brand-accent) 10%,var(--ui-color-surface));color:var(--color-brand-primary)}
+.ml-confusion .matrix-error{background:var(--color-bg-tint);color:var(--ui-color-text-primary)}
+.ml-weather-chart-wrap{height:220px;margin-top:var(--space-3)}
+.ml-weather-table{margin-top:var(--space-3)}
+.ml-weather-table tbody tr{height:48px}
+.ml-run-history{margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--color-border)}
+.ml-run-history ul{margin:var(--space-2) 0 0;padding:0;list-style:none}
+.ml-run-history li{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);border-bottom:1px solid var(--color-border)}
+.ml-run-history li:last-child{border-bottom:0}
+.ml-run-history li small{color:var(--ui-color-text-muted)}
+.ml-version-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2)}
+.ml-model-card dl{margin:0;display:grid;grid-template-columns:minmax(120px,.35fr) minmax(0,1fr);gap:var(--space-2) var(--space-3)}
+.ml-model-card dt{color:var(--ui-color-text-muted);font-weight:600}
+.ml-model-card dd{margin:0;color:var(--ui-color-text-primary);overflow-wrap:anywhere}
+@media(max-width:899px){
+  .ml-readiness-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ml-run-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ml-run-button{justify-self:start}
+  .ml-run-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:599px){
+  .ml-readiness-grid{grid-template-columns:minmax(0,1fr)}
+  .ml-run-controls{grid-template-columns:minmax(0,1fr)}
+  .ml-run-summary{grid-template-columns:minmax(0,1fr)}
+  .ml-component-row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 48px}
+  .ml-model-card dl{grid-template-columns:minmax(0,1fr)}
+  .ml-run-history li{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:var(--space-2)}
+}
+
+/* ===== ML Evaluation layout ===== */
+/* ===== ML Evaluation page ===== */
+.mleval-page{min-width:0}
+.mleval-page .ml-readiness-caption{display:none}
+.mleval-page .mleval-readiness-stats{
+  margin:var(--space-3) 0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--ui-card-gap);
+}
+.mleval-page .mleval-readiness-stats .stat-card{min-width:0}
+.mleval-page .mleval-readiness-stats .stat-copy{min-width:0}
+.mleval-page .mleval-readiness-stats .stat-copy>div{min-width:0}
+.mleval-page .mleval-readiness-stats strong{overflow-wrap:anywhere}
+.mleval-page .ml-readiness-card{height:100%}
+.mleval-page .mleval-readiness-heading .mleval-status-pill{flex:none}
+.mleval-page .mleval-readiness-progress{gap:var(--space-2)}
+.mleval-page .mleval-readiness-progress>strong{
+  color:var(--ui-color-text-primary);
+  font-family:var(--ui-font-family-heading);
+  font-size:var(--ui-text-stat-number);
+  font-weight:var(--ui-weight-semibold);
+  font-variant-numeric:tabular-nums;
+}
+.mleval-page .mleval-readiness-progress .dna-track{
+  height:4px;
+  overflow:hidden;
+  border-radius:var(--ui-chip-radius);
+  background:var(--color-border);
+}
+.mleval-page .mleval-readiness-progress .dna-track i{
+  border-radius:inherit;
+  background:var(--color-brand-accent);
+  transition:width .2s ease;
+}
+.mleval-page .mleval-readiness-progress .dna-track i.is-passed{background:var(--color-status-success)}
+.mleval-page .mleval-readiness-reason{
+  margin:0;
+  color:var(--ui-color-text-muted);
+  line-height:1.5;
+}
+.mleval-page .mleval-readiness-reason>p{
+  margin:0;
+}
+.mleval-page .mleval-readiness-reason>p+p{
+  margin-top:var(--space-1);
+}
+.mleval-page .mleval-status-pill{
+  min-height:24px;
+  gap:var(--space-1);
+  border:var(--ui-border-width) solid transparent;
+  font-weight:var(--ui-weight-semibold);
+}
+.mleval-page .mleval-status-pill>i{
+  width:6px;
+  height:6px;
+  flex:none;
+  border-radius:50%;
+  background:currentColor;
+}
+.mleval-page .mleval-status-pill.is-accent{
+  background:color-mix(in srgb,var(--color-brand-accent) 12%,white);
+  color:var(--color-brand-accent);
+}
+.mleval-page .mleval-status-pill.is-neutral{
+  background:var(--ui-color-canvas);
+  color:var(--ui-color-text-muted);
+}
+.mleval-page .mleval-training-runs-card{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-3);
+}
+.mleval-page .mleval-training-runs-card>.ranking-subtext{
+  margin:0;
+}
+.mleval-page .mleval-run-controls{
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr) auto;
+  align-items:end;
+}
+.mleval-page .mleval-control-field{min-width:0;gap:var(--space-1)}
+.mleval-page .mleval-control-field legend{
+  min-height:var(--ui-text-form);
+  margin-bottom:var(--space-1);
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-form);
+  font-weight:var(--ui-weight-semibold);
+}
+.mleval-page .mleval-control-field[hidden]{display:none}
+.mleval-page .mleval-run-button{min-width:var(--ui-control-height);height:var(--ui-control-height)}
+.mleval-page .mleval-run-button:disabled{
+  border-color:var(--color-border);
+  background:var(--color-bg-tint);
+  box-shadow:none;
+  color:var(--ui-color-text-muted);
+  cursor:not-allowed;
+}
+.mleval-page .mleval-exploratory-notice{
+  display:flex;
+  align-items:flex-start;
+  gap:var(--space-2);
+  color:var(--ui-color-text-muted);
+  line-height:1.5;
+}
+.mleval-page .mleval-exploratory-notice svg{flex:none;margin-top:1px;color:var(--ui-color-text-muted)}
+.mleval-page .ml-results-content,
+.mleval-page .ml-versions-content{min-width:0}
+.mleval-page .mleval-metrics-status{
+  margin:var(--space-3) 0;
+  padding:var(--space-2) var(--space-3);
+  display:flex;
+  align-items:flex-start;
+  gap:var(--space-2);
+  border:var(--ui-border-width) solid var(--color-border);
+  border-radius:var(--ui-control-radius);
+  background:var(--color-bg-tint);
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-caption);
+  line-height:1.5;
+}
+.mleval-page .mleval-metrics-status svg{flex:none;margin-top:1px}
+.mleval-page .mleval-table-scroll{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+}
+.mleval-page .mleval-metrics-table{min-width:0}
+.mleval-page .mleval-metrics-table th.numeric-cell,
+.mleval-page .mleval-metrics-table td.numeric-cell{text-align:right;font-variant-numeric:tabular-nums}
+.mleval-page .mleval-standard-metrics-table th:nth-child(1){width:25%}
+.mleval-page .mleval-standard-metrics-table th:nth-child(2),
+.mleval-page .mleval-standard-metrics-table th:nth-child(3){width:12%}
+.mleval-page .mleval-standard-metrics-table th:nth-child(4){width:25%}
+.mleval-page .mleval-standard-metrics-table th:nth-child(5){width:26%}
+.mleval-page .mleval-model-evaluation{
+  display:flex;
+  flex-direction:column;
+  gap:var(--ui-card-gap);
+}
+.mleval-page .mleval-model-evaluation>section{
+  min-width:0;
+}
+.mleval-page .mleval-evaluation-notice-card{
+  padding:var(--ui-card-padding);
+}
+.mleval-page .mleval-evaluation-table-card,
+.mleval-page .mleval-report-images-card,
+.mleval-page .mleval-backtest-card,
+.mleval-page .mleval-limitations-card{
+  padding:var(--ui-card-padding);
+}
+.mleval-page .mleval-feature-set-legend{
+  margin-top:var(--space-3);
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-2) var(--space-4);
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-caption);
+}
+.mleval-page .mleval-feature-set-legend span{
+  display:flex;
+  align-items:center;
+  gap:var(--space-1);
+}
+.mleval-page .mleval-feature-set-legend b{
+  color:var(--ui-color-text-primary);
+  font-weight:var(--ui-weight-semibold);
+}
+.mleval-page .mleval-table-subheading{
+  margin:var(--space-4) 0 var(--space-3);
+}
+.mleval-page .mleval-model-evaluation section{
+  min-width:0;
+}
+.mleval-page .mleval-model-evaluation h3{
+  margin:0 0 var(--space-3);
+  color:var(--ui-color-text-primary);
+  font-size:var(--ui-text-card-title);
+}
+.mleval-page .mleval-report-images{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--ui-card-gap);
+}
+.mleval-page .mleval-report-images figure{
+  min-width:0;
+  margin:0;
+  padding:var(--space-3);
+  border:var(--ui-border-width) solid var(--color-border);
+  border-radius:var(--ui-card-radius);
+  background:var(--ui-color-surface);
+}
+.mleval-page .mleval-report-images img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  object-fit:contain;
+}
+.mleval-page .mleval-report-images figcaption{
+  margin-top:var(--space-2);
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-caption);
+  text-align:center;
+}
+.mleval-page .ml-model-card-metrics{
+  width:100%;
+  min-width:0;
+}
+.mleval-page .mleval-limitations-list{
+  margin:var(--space-3) 0 0;
+  padding-left:var(--space-4);
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-2);
+  color:var(--ui-color-text-primary);
+  font-size:var(--ui-text-body);
+  line-height:1.5;
+}
+@media(max-width:899px){
+  .mleval-page .mleval-report-images{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:599px){
+  .mleval-page .mleval-report-images{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+.mleval-page .mleval-dash{color:var(--ui-color-text-muted)}
+.mleval-page .mleval-verdict{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1)}
+.mleval-page .mleval-verdict>.ui-neutral-pill{
+  width:138px;
+  justify-content:center;
+  white-space:nowrap;
+}
+.mleval-page .mleval-analysis-grid{
+  margin-top:var(--space-4);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:var(--ui-card-gap);
+}
+.mleval-page .mleval-analysis-card{min-width:0;display:flex;flex-direction:column;gap:var(--space-3)}
+.mleval-page .mleval-analysis-card .chart-card-heading h3{
+  margin-top:var(--space-1);
+  color:var(--ui-color-text-primary);
+  font-family:var(--ui-font-family-heading);
+  font-size:var(--ui-text-card-title);
+  font-weight:var(--ui-weight-medium);
+}
+.mleval-page .mleval-analysis-card .mleval-empty-state{flex:1}
+.mleval-page .mleval-empty-state{
+  min-width:0;
+  min-height:120px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+}
+.mleval-page .mleval-empty-state .shared-empty-state{width:100%;min-height:inherit;padding:var(--space-3)}
+.mleval-page .mleval-feature-layout{
+  margin-top:var(--space-4);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  gap:var(--ui-card-gap);
+}
+.mleval-page .mleval-feature-layout.is-paired{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.mleval-page .mleval-feature-card,
+.mleval-page .mleval-feature-image-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-3);
+}
+.mleval-page .mleval-feature-row{
+  grid-template-columns:minmax(0,1.35fr) minmax(120px,2fr) minmax(120px,.8fr);
+}
+.mleval-page .mleval-feature-label{
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--ui-color-text-primary);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  font-size:var(--ui-text-caption);
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.mleval-page .mleval-feature-row>b{
+  min-width:0;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.mleval-page .mleval-feature-caption{
+  margin:var(--space-3) 0 0;
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-caption);
+  line-height:1.5;
+}
+.mleval-page .mleval-feature-image{
+  flex:1;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:var(--space-2);
+}
+.mleval-page .mleval-feature-image img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+}
+.mleval-page .mleval-feature-image figcaption{
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-caption);
+  text-align:center;
+}
+.mleval-page .ml-component-row{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(36px,48px)}
+.mleval-page .mleval-history-section{min-width:0}
+.mleval-page .mleval-history-head,
+.mleval-page .mleval-history-row{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.4fr) minmax(96px,.7fr);
+  align-items:center;
+  gap:var(--ui-card-gap);
+}
+.mleval-page .mleval-history-head{
+  padding:var(--space-2);
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-table);
+  font-weight:var(--ui-weight-bold);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.mleval-page .mleval-history-list{margin:0;padding:0;list-style:none}
+.mleval-page .mleval-history-list li{min-width:0;border-bottom:var(--ui-border-width) solid var(--color-border)}
+.mleval-page .mleval-history-list li:last-child{border-bottom:0}
+.mleval-page .mleval-history-row{
+  width:100%;
+  min-height:var(--ui-tap-target);
+  padding:var(--space-2);
+  border:0;
+  border-left:3px solid transparent;
+  background:transparent;
+  color:var(--ui-color-text-primary);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:background .12s;
+}
+.mleval-page .mleval-history-row:hover{background:var(--color-bg-tint)}
+.mleval-page .mleval-history-row:focus-visible{outline:2px solid var(--color-brand-accent);outline-offset:-2px}
+.mleval-page .mleval-history-row.is-selected{
+  border-left-color:var(--color-brand-accent);
+  background:color-mix(in srgb,var(--color-brand-accent) 7%,white);
+}
+.mleval-page .mleval-history-row>span:first-child{font-weight:var(--ui-weight-semibold)}
+.mleval-page .mleval-history-row time{color:var(--ui-color-text-muted);font-size:var(--ui-text-table-secondary)}
+.mleval-page .mleval-history-view{
+  justify-self:start;
+}
+.mleval-page .mleval-version-table{
+  min-width:0;
+  table-layout:fixed;
+}
+.mleval-page .mleval-version-table th:nth-child(1),
+.mleval-page .mleval-version-table td:nth-child(1){width:24%}
+.mleval-page .mleval-version-table th:nth-child(2),
+.mleval-page .mleval-version-table td:nth-child(2){width:13%}
+.mleval-page .mleval-version-table th:nth-child(3),
+.mleval-page .mleval-version-table td:nth-child(3){width:10%}
+.mleval-page .mleval-version-table th:nth-child(4),
+.mleval-page .mleval-version-table td:nth-child(4){width:11%}
+.mleval-page .mleval-version-table th:nth-child(5),
+.mleval-page .mleval-version-table td:nth-child(5){width:15%}
+.mleval-page .mleval-version-table th:nth-child(6),
+.mleval-page .mleval-version-table td:nth-child(6){width:14%}
+.mleval-page .mleval-version-table th:nth-child(7),
+.mleval-page .mleval-version-table td:nth-child(7){width:13%}
+.mleval-page .mleval-version-name{
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.mleval-page .mleval-version-ack{
+  display:block;
+  margin-top:var(--space-1);
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-table-secondary);
+  line-height:1.35;
+}
+.mleval-page .ml-version-actions{
+  flex-wrap:nowrap;
+}
+.mleval-page .ml-version-actions>.button{
+  white-space:nowrap;
+}
+.mleval-page .mleval-model-card-content{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-3);
+}
+.mleval-page .mleval-model-card-notice{
+  margin:0;
+}
+.mleval-page .mleval-model-card-content dl{
+  margin:0;
+  display:grid;
+  grid-template-columns:minmax(140px,.35fr) minmax(0,1fr);
+  gap:0;
+}
+.mleval-page .mleval-model-card-content dt,
+.mleval-page .mleval-model-card-content dd{
+  margin:0;
+  padding:var(--space-3) 0;
+  border-bottom:var(--ui-border-width) solid var(--color-border);
+}
+.mleval-page .mleval-model-card-content dt{
+  padding-right:var(--space-3);
+  color:var(--ui-color-text-muted);
+  font-weight:var(--ui-weight-semibold);
+}
+.mleval-page .mleval-model-card-content dd{
+  min-width:0;
+  color:var(--ui-color-text-primary);
+  overflow-wrap:anywhere;
+}
+.mleval-page .mleval-feature-chips,
+.mleval-page .mleval-model-card-limitations{
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-2);
+  list-style:none;
+}
+.mleval-page .mleval-feature-chips{
+  flex-direction:row;
+  flex-wrap:wrap;
+}
+.mleval-page .mleval-feature-chips code{
+  padding:var(--space-1) var(--space-2);
+  border:var(--ui-border-width) solid var(--color-border);
+  border-radius:var(--ui-control-radius);
+  background:var(--ui-color-canvas);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  font-size:var(--ui-text-caption);
+  overflow-wrap:anywhere;
+}
+.mleval-page .mleval-model-card-limitations{
+  padding-left:var(--space-4);
+  list-style:disc;
+}
+.mleval-page .mleval-weather-measures-table,
+.mleval-page .mleval-per-incident-table{min-width:920px}
+@media(max-width:899px){
+  .mleval-page .mleval-readiness-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mleval-page .mleval-run-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mleval-page .mleval-run-button{width:100%}
+  .mleval-page .mleval-feature-layout.is-paired{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media(max-width:599px){
+  .mleval-page .mleval-readiness-stats{grid-template-columns:minmax(0,1fr)}
+  .mleval-page .mleval-run-controls{grid-template-columns:minmax(0,1fr)}
+  .mleval-page .mleval-run-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mleval-page .mleval-run-button{width:100%}
+  .mleval-page .mleval-analysis-grid{grid-template-columns:minmax(0,1fr)}
+  .mleval-page .mleval-feature-row{
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--space-2);
+  }
+  .mleval-page .mleval-feature-row>b{
+    justify-self:end;
+  }
+  .mleval-page .mleval-history-head{display:none}
+  .mleval-page .mleval-history-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+  .mleval-page .mleval-history-row>[data-label]{
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:var(--space-1);
+    overflow-wrap:anywhere;
+  }
+  .mleval-page .mleval-history-row>[data-label]::before{
+    content:attr(data-label) ":";
+    flex:none;
+    color:var(--ui-color-text-muted);
+    font-size:var(--ui-text-table-secondary);
+    font-weight:var(--ui-weight-medium);
+  }
+  .mleval-page .mleval-history-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-history-view{
+    justify-self:start;
+  }
+  .mleval-page .mleval-model-card-content dl{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-model-card-content dt{
+    padding-bottom:var(--space-1);
+    border-bottom:0;
+  }
+  .mleval-page .mleval-model-card-content dd{
+    padding-top:0;
+  }
+}
+
+/* ===== ML Evaluation run-history alignment ===== */
+.mleval-page .mleval-history-row>[data-label],
+.mleval-page .mleval-history-row>time{align-self:center;vertical-align:middle}
+.mleval-page .mleval-history-row>[data-label="Status"]{justify-self:start;text-align:left}
+.mleval-page .mleval-history-row.is-selected .mleval-status-pill{
+  border-color:color-mix(in srgb,var(--color-brand-accent) 24%,var(--color-border));
+  background:#fff;
+  box-shadow:0 1px 2px color-mix(in srgb,var(--color-brand-primary) 8%,transparent);
+}
+
+.mleval-page .mleval-history-error{
+  display:block;
+  margin-top:var(--space-1);
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-table-secondary);
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.mleval-page .mleval-history-row{
+  grid-template-columns:minmax(0,1.15fr) minmax(70px,.55fr) minmax(90px,.7fr) minmax(110px,.9fr) minmax(96px,.6fr);
+  align-items:center;
+}
+.mleval-page .mleval-version-table{
+  table-layout:fixed;
+  min-width:0;
+  width:100%;
+}
+.mleval-page .mleval-version-table th,
+.mleval-page .mleval-version-table td{
+  overflow-wrap:anywhere;
+  white-space:normal;
+  vertical-align:middle;
+}
+.mleval-page .mleval-version-table th:nth-child(7),
+.mleval-page .mleval-version-table td:nth-child(7){
+  width:15%;
+}
+.mleval-page .mleval-version-table .ml-version-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-1);
+}
+.mleval-page .mleval-version-table .ml-version-actions .button{
+  min-width:0;
+  flex:1 1 auto;
+  white-space:nowrap;
+}
+.mleval-page .mleval-version-name{
+  max-width:100%;
+}
+.mleval-page .mleval-model-card-content dl{
+  grid-template-columns:minmax(140px,.35fr) minmax(0,1fr);
+}
+.mleval-page .mleval-model-card-content dt,
+.mleval-page .mleval-model-card-content dd{
+  border-bottom:var(--ui-border-width) solid var(--color-border);
+}
+.mleval-page .mleval-model-card-content dd:last-child,
+.mleval-page .mleval-model-card-content dt:last-of-type{
+  border-bottom:0;
+}
+.mleval-page .mleval-model-card-notice{
+  width:100%;
+}
+@media(max-width:899px){
+  .mleval-page .mleval-history-row{
+    grid-template-columns:minmax(0,1fr) minmax(70px,.45fr) minmax(90px,.55fr);
+  }
+  .mleval-page .mleval-history-row time,
+  .mleval-page .mleval-history-row .mleval-history-view{
+    grid-column:1/-1;
+  }
+  .mleval-page .mleval-version-table{
+    min-width:840px;
+  }
+  .mleval-page .mleval-history-head{
+    display:none;
+  }
+}
+@media(max-width:599px){
+  .mleval-page .mleval-history-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-history-row time,
+  .mleval-page .mleval-history-row .mleval-history-view{
+    grid-column:auto;
+  }
+  .mleval-page .mleval-version-table{
+    min-width:720px;
+  }
+  .mleval-page .mleval-model-card-content dl{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-model-card-content dt{
+    padding-bottom:var(--space-1);
+  }
+  .mleval-page .mleval-model-card-content dd{
+    padding-top:0;
+  }
+}
+
+
+.mleval-page .mleval-model-versions-link{
+  display:inline-flex;
+  margin-top:var(--space-2);
+}
+.mleval-page .mleval-provenance-notice{
+  margin-top:var(--space-3);
+}
+.mleval-page .mleval-readiness-stats{
+  gap:var(--ui-card-gap);
+}
+.mleval-page .ml-readiness-grid{
+  gap:var(--ui-card-gap);
+}
+.mleval-page .mleval-readiness-reason{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-1);
+}
+.mleval-page .mleval-training-runs-card{
+  gap:var(--space-3);
+}
+.mleval-page .mleval-training-runs-note{
+  margin:0;
+  line-height:1.5;
+}
+@media(max-width:1100px){
+  .mleval-page .ml-readiness-grid,
+  .mleval-page .mleval-readiness-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:599px){
+  .mleval-page .ml-readiness-grid,
+  .mleval-page .mleval-readiness-stats{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-model-versions-link{
+    margin-top:var(--space-1);
+  }
+}
+
+  .mleval-page .mleval-evaluation-table-card,
+  .mleval-page .mleval-report-images-card,
+  .mleval-page .mleval-backtest-card,
+  .mleval-page .mleval-limitations-card{
+    min-width:0;
+    padding:var(--ui-card-padding);
+    overflow:hidden;
+  }
+  .mleval-page .mleval-evaluation-table-card .mleval-table-scroll{
+    border:var(--ui-border-width) solid var(--color-border);
+    border-radius:var(--ui-control-radius);
+    overflow-x:auto;
+    overflow-y:hidden;
+  }
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table{
+    min-width:720px;
+    table-layout:fixed;
+    border-collapse:collapse;
+  }
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table th,
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table td{
+    overflow-wrap:anywhere;
+  }
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table th:nth-child(1),
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table td:nth-child(1){
+    width:24%;
+  }
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table th:nth-child(2),
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table td:nth-child(2){
+    width:12%;
+  }
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table th:nth-child(n+3),
+  .mleval-page .mleval-evaluation-table-card .mleval-metrics-table td:nth-child(n+3){
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .mleval-page .mleval-feature-set-legend{
+    padding:var(--space-3);
+    border:var(--ui-border-width) solid var(--color-border);
+    border-radius:var(--ui-control-radius);
+    background:var(--ui-color-canvas);
+  }
+  .mleval-page .mleval-report-images{
+    min-width:0;
+    width:100%;
+    max-width:100%;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .mleval-page .mleval-report-images figure{
+    max-width:100%;
+    min-width:0;
+    overflow:hidden;
+  }
+  .mleval-page .mleval-report-images img{
+    width:100%;
+    max-width:100%;
+    height:auto;
+  }
+  .mleval-page .mleval-backtest-overall{
+    margin-bottom:var(--space-3);
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--ui-card-gap);
+  }
+  .mleval-page .mleval-backtest-overall>span{
+    min-width:0;
+    padding:var(--ui-kpi-padding);
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-1);
+    border:var(--ui-border-width) solid var(--color-border);
+    border-radius:var(--ui-card-radius);
+    background:var(--ui-color-surface);
+  }
+  .mleval-page .mleval-backtest-overall small{
+    color:var(--ui-color-text-muted);
+    font-size:var(--ui-text-caption);
+  }
+  .mleval-page .mleval-backtest-overall strong{
+    color:var(--ui-color-text-primary);
+    font-family:var(--ui-font-family-heading);
+    font-size:var(--ui-text-stat-number);
+    font-weight:var(--ui-weight-semibold);
+    font-variant-numeric:tabular-nums;
+  }
+  .mleval-page .mleval-backtest-month-label{
+    display:flex;
+    align-items:center;
+    gap:var(--space-2);
+    color:var(--ui-color-text-primary);
+    font-size:var(--ui-text-form);
+    font-weight:var(--ui-weight-semibold);
+  }
+  .mleval-page .mleval-backtest-month-select{
+    width:auto;
+    min-width:140px;
+  }
+  .mleval-page .mleval-backtest-month{
+    margin-top:var(--space-3);
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--ui-card-gap);
+  }
+  .mleval-page .mleval-backtest-month>div{
+    min-width:0;
+    padding:var(--space-3);
+    border:var(--ui-border-width) solid var(--color-border);
+    border-radius:var(--ui-control-radius);
+    background:var(--ui-color-canvas);
+  }
+  .mleval-page .mleval-backtest-month ol,
+  .mleval-page .mleval-backtest-month ul{
+    margin:var(--space-2) 0 0;
+    padding-left:var(--space-4);
+  }
+  .mleval-page .mleval-backtest-month li{
+    min-height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:var(--space-2);
+    color:var(--ui-color-text-primary);
+    font-size:var(--ui-text-table);
+  }
+  .mleval-page .mleval-backtest-month li strong{
+    font-variant-numeric:tabular-nums;
+  }
+  .mleval-page .mleval-backtest-month small{
+    display:block;
+    margin-top:var(--space-2);
+    color:var(--ui-color-text-muted);
+    font-size:var(--ui-text-caption);
+  }
+  .mleval-page .mleval-limitations-list{
+    border-top:var(--ui-border-width) solid var(--color-border);
+    padding-top:var(--space-3);
+  }
+  .mleval-page .mleval-feature-caption{
+    color:var(--ui-color-text-muted);
+    font-size:var(--ui-text-caption);
+    line-height:1.5;
+  }
+  .mleval-page .mleval-feature-row{
+    min-width:0;
+  }
+  .mleval-page .mleval-feature-label{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .mleval-page .mleval-feature-row>b{
+    min-width:120px;
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .mleval-page .mleval-standard-metrics-table th:nth-child(1){width:28%}
+  .mleval-page .mleval-standard-metrics-table th:nth-child(2),
+  .mleval-page .mleval-standard-metrics-table th:nth-child(3){width:12%}
+  .mleval-page .mleval-standard-metrics-table th:nth-child(4){width:28%}
+  .mleval-page .mleval-standard-metrics-table th:nth-child(5){width:20%}
+  @media(max-width:899px){
+    .mleval-page .mleval-report-images{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .mleval-page .mleval-evaluation-table-card .mleval-metrics-table{
+      min-width:680px;
+    }
+    .mleval-page .mleval-backtest-month{
+      grid-template-columns:minmax(0,1fr);
+    }
+  }
+  @media(max-width:599px){
+    .mleval-page .mleval-report-images{
+      grid-template-columns:minmax(0,1fr);
+    }
+    .mleval-page .mleval-backtest-overall{
+      grid-template-columns:minmax(0,1fr);
+    }
+    .mleval-page .mleval-backtest-month-label{
+      align-items:flex-start;
+      flex-direction:column;
+    }
+    .mleval-page .mleval-backtest-month-select{
+      width:100%;
+    }
+    .mleval-page .mleval-feature-row{
+      grid-template-columns:minmax(0,1fr);
+    }
+    .mleval-page .mleval-feature-row>b{
+      min-width:0;
+      justify-self:end;
+    }
+  }
+
+/* ===== ML Evaluation final responsive guard ===== */
+.mleval-page{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:clip;
+}
+.mleval-page .surface-card,
+.mleval-page .mleval-table-scroll,
+.mleval-page .mleval-report-images,
+.mleval-page .mleval-feature-layout,
+.mleval-page .mleval-history-content,
+.mleval-page .ml-versions-content{
+  max-width:100%;
+  min-width:0;
+}
+.mleval-page .mleval-table-scroll{
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+}
+.mleval-page .mleval-feature-row{
+  align-items:center;
+}
+.mleval-page .mleval-feature-row>b{
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.mleval-page .mleval-history-row{
+  max-width:100%;
+  min-width:0;
+}
+.mleval-page .mleval-history-row>*{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.mleval-page .mleval-version-table{
+  width:100%;
+  max-width:100%;
+}
+.mleval-page .ml-version-actions{
+  min-width:0;
+  flex-wrap:wrap;
+}
+.mleval-page .mleval-model-card-content{
+  max-width:100%;
+  min-width:0;
+}
+@media(max-width:899px){
+  .mleval-page .mleval-history-row{
+    grid-template-columns:minmax(0,1fr) minmax(70px,.45fr) minmax(90px,.55fr);
+  }
+  .mleval-page .mleval-history-row time,
+  .mleval-page .mleval-history-view{
+    grid-column:1/-1;
+  }
+  .mleval-page .mleval-version-table{
+    min-width:720px;
+  }
+}
+@media(max-width:599px){
+  .mleval-page .mleval-history-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-history-row time,
+  .mleval-page .mleval-history-view{
+    grid-column:auto;
+  }
+  .mleval-page .mleval-feature-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-feature-row>b{
+    justify-self:end;
+  }
+  .mleval-page .mleval-model-card-content dl{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-report-images{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .mleval-page .mleval-backtest-overall,
+  .mleval-page .mleval-backtest-month{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+/* Model workbench visual refresh */
+#app-shell .app-frame .mleval-page{
+  --mleval-surface:#fffdf9;
+  --mleval-border:0.5px solid var(--color-border);
+  gap:12px;
+  color:var(--color-text-primary);
+}
+#app-shell .app-frame .mleval-page .surface-card{
+  min-width:0;
+  padding:16px;
+  border:var(--mleval-border);
+  border-radius:14px;
+  background:var(--mleval-surface);
+  box-shadow:none;
+}
+#app-shell .app-frame .mleval-page .phase3-heading{
+  min-height:0;
+  margin:0;
+  align-items:center;
+}
+#app-shell .app-frame .mleval-page .phase3-heading .eyebrow{
+  color:var(--color-text-muted);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:normal;
+  text-transform:none;
+}
+#app-shell .app-frame .mleval-page .phase3-heading h1{
+  margin:2px 0 0;
+  font-family:inherit;
+  font-size:20px;
+  font-weight:500;
+  line-height:1.3;
+}
+#app-shell .app-frame .mleval-page .phase3-heading p{
+  margin:4px 0 0;
+  color:var(--color-text-muted);
+  font-size:12px;
+  line-height:1.45;
+}
+#app-shell .app-frame .mleval-page .mleval-model-versions-link{
+  min-height:36px;
+  margin:0;
+  padding:8px 12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:var(--mleval-border);
+  border-radius:8px;
+  background:var(--mleval-surface);
+  color:var(--color-text-primary);
+  font-size:12px;
+  font-weight:500;
+  text-decoration:none;
+  white-space:nowrap;
+}
+#app-shell .app-frame .mleval-page :is(a,button,summary,select,input):focus-visible,
+#app-shell .app-frame .mleval-page [tabindex="0"]:focus-visible{
+  outline:2px solid var(--color-brand-accent);
+  outline-offset:2px;
+}
+#app-shell .app-frame .mleval-page .mleval-section-heading{
+  min-width:0;
+  margin:0 0 12px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-section-heading h2{
+  margin:0;
+  color:var(--color-text-primary);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.35;
+  text-transform:none;
+  letter-spacing:normal;
+}
+#app-shell .app-frame .mleval-page .mleval-section-heading p{
+  margin:3px 0 0;
+  color:var(--color-text-muted);
+  font-size:12px;
+  line-height:1.45;
+}
+#app-shell .app-frame .mleval-page .mleval-section-heading h3,
+#app-shell .app-frame .mleval-page .mleval-section-heading .eyebrow{
+  text-transform:none;
+  letter-spacing:normal;
+}
+#app-shell .app-frame .mleval-page .ml-readiness-section,
+#app-shell .app-frame .mleval-page .ml-results-section,
+#app-shell .app-frame .mleval-page .ml-versions-section,
+#app-shell .app-frame .mleval-page .ml-run-history,
+#app-shell .app-frame .mleval-page .ml-run-section,
+#app-shell .app-frame .mleval-page .mleval-model-evaluation-section,
+#app-shell .app-frame .mleval-page .mleval-report-images-card,
+#app-shell .app-frame .mleval-page .mleval-backtest-card,
+#app-shell .app-frame .mleval-page .mleval-limitations-card,
+#app-shell .app-frame .mleval-page .mleval-feature-card,
+#app-shell .app-frame .mleval-page .mleval-permutation-card{
+  display:block;
+}
+#app-shell .app-frame .mleval-page .mleval-provenance-notice,
+#app-shell .app-frame .mleval-page .mleval-evaluation-notice,
+#app-shell .app-frame .mleval-page .mleval-backtest-notice{
+  min-height:0;
+  margin:0 0 12px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:0;
+  border-radius:10px;
+  background:color-mix(in srgb,var(--color-status-warning) 10%,var(--mleval-surface));
+  color:var(--color-status-warning);
+  font-size:12px;
+  line-height:1.45;
+}
+#app-shell .app-frame .mleval-page .mleval-provenance-notice .ui-notice__content,
+#app-shell .app-frame .mleval-page .mleval-evaluation-notice .ui-notice__content,
+#app-shell .app-frame .mleval-page .mleval-backtest-notice .ui-notice__content{
+  margin:0;
+  color:var(--color-text-primary);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-provenance-notice .ui-notice__icon,
+#app-shell .app-frame .mleval-page .mleval-evaluation-notice .ui-notice__icon,
+#app-shell .app-frame .mleval-page .mleval-backtest-notice .ui-notice__icon{
+  flex:none;
+  color:var(--color-status-warning);
+}
+#app-shell .app-frame .mleval-page .mleval-evaluation-notice{
+  background:var(--color-bg-tint);
+  color:var(--color-text-muted);
+}
+#app-shell .app-frame .mleval-page .mleval-evaluation-notice .ui-notice__icon{
+  color:var(--color-text-muted);
+}
+#app-shell .app-frame .mleval-page .mleval-readiness-stats,
+#app-shell .app-frame .mleval-page .ml-run-summary{
+  margin:0 0 12px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+#app-shell .app-frame .mleval-page .ml-run-summary{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+#app-shell .app-frame .mleval-page .mleval-summary-tile,
+#app-shell .app-frame .mleval-page .ml-run-summary .mleval-summary-tile,
+#app-shell .app-frame .mleval-page .mleval-backtest-overall .mleval-summary-tile{
+  min-width:0;
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  border:0;
+  border-radius:10px;
+  background:var(--color-bg-tint);
+}
+#app-shell .app-frame .mleval-page .mleval-summary-tile small,
+#app-shell .app-frame .mleval-page .ml-run-summary .mleval-summary-tile small{
+  color:var(--color-text-muted);
+  font-size:12px;
+  line-height:1.35;
+}
+#app-shell .app-frame .mleval-page .mleval-summary-tile strong,
+#app-shell .app-frame .mleval-page .ml-run-summary .mleval-summary-tile strong{
+  color:var(--color-text-primary);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+#app-shell .app-frame .mleval-page .mleval-summary-tile>span{
+  color:var(--color-text-muted);
+  font-size:12px;
+  line-height:1.4;
+}
+#app-shell .app-frame .mleval-page .ml-readiness-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+#app-shell .app-frame .mleval-page .ml-readiness-card{
+  min-width:0;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  border:var(--mleval-border);
+  border-radius:12px;
+  background:var(--mleval-surface);
+}
+#app-shell .app-frame .mleval-page .mleval-readiness-heading{
+  min-width:0;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+#app-shell .app-frame .mleval-page .mleval-readiness-gate-name{
+  min-width:0;
+  color:var(--color-text-primary);
+  font-size:13px;
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-status-pill{
+  width:max-content;
+  min-width:0;
+  min-height:22px;
+  padding:2px 9px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:0;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:500;
+  line-height:1.2;
+  text-align:left;
+  text-transform:none;
+  white-space:nowrap;
+}
+#app-shell .app-frame .mleval-page .mleval-status-pill>i{
+  width:6px;
+  height:6px;
+  flex:none;
+  border-radius:50%;
+  background:currentColor;
+}
+#app-shell .app-frame .mleval-page .mleval-status-pill.is-success{
+  background:color-mix(in srgb,var(--color-status-success) 13%,var(--mleval-surface));
+  color:var(--color-status-success);
+}
+#app-shell .app-frame .mleval-page .mleval-status-pill.is-danger{
+  background:color-mix(in srgb,var(--color-status-danger) 12%,var(--mleval-surface));
+  color:var(--color-status-danger);
+}
+#app-shell .app-frame .mleval-page .mleval-status-pill.is-warning{
+  background:color-mix(in srgb,var(--color-status-warning) 15%,var(--mleval-surface));
+  color:var(--color-status-warning);
+}
+#app-shell .app-frame .mleval-page .mleval-status-pill.is-neutral{
+  background:var(--color-bg-tint);
+  color:var(--color-text-muted);
+}
+#app-shell .app-frame .mleval-page .mleval-readiness-progress{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+#app-shell .app-frame .mleval-page .mleval-readiness-progress>strong{
+  font-size:16px;
+  font-weight:500;
+  line-height:1.25;
+}
+#app-shell .app-frame .mleval-page .mleval-readiness-progress>strong span{
+  color:var(--color-text-muted);
+  font-weight:400;
+}
+#app-shell .app-frame .mleval-page .ml-readiness-card .dna-track{
+  height:4px;
+  border-radius:999px;
+  background:var(--color-bg-tint);
+}
+#app-shell .app-frame .mleval-page .ml-readiness-card .dna-track i{
+  border-radius:inherit;
+  background:var(--color-border);
+}
+#app-shell .app-frame .mleval-page .ml-readiness-card .dna-track i.is-passed{
+  background:var(--color-status-success);
+}
+#app-shell .app-frame .mleval-page .mleval-readiness-reason{
+  margin:0;
+  color:var(--color-text-muted);
+  font-size:12px;
+  line-height:1.45;
+}
+#app-shell .app-frame .mleval-page .mleval-training-runs-note{
+  margin:0;
+  color:var(--color-text-muted);
+  font-size:13px;
+  line-height:1.55;
+}
+#app-shell .app-frame .mleval-page .ui-inline-code{
+  padding:2px 6px;
+  border-radius:6px;
+  background:var(--color-bg-tint);
+  color:var(--color-text-primary);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .ml-results-content{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-analysis-group{
+  min-width:0;
+  padding-top:12px;
+  border-top:0.5px solid var(--color-border);
+}
+#app-shell .app-frame .mleval-page .mleval-analysis-group>h3{
+  margin:0 0 8px;
+  color:var(--color-text-primary);
+  font-size:13px;
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-analysis-group>.ranking-subtext{
+  margin:0 0 8px;
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .ml-results-content>.mleval-readiness-stats,
+#app-shell .app-frame .mleval-page .ml-results-content>.ml-run-summary{
+  margin:0;
+}
+#app-shell .app-frame .mleval-page .mleval-verdict .mleval-status-pill{
+  margin:0;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:12px;
+  align-items:stretch;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-layout[hidden]{
+  display:none;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-card,
+#app-shell .app-frame .mleval-page .mleval-permutation-card{
+  min-width:0;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-content,
+#app-shell .app-frame .mleval-page .mleval-permutation-content{
+  min-width:0;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-row{
+  min-height:36px;
+  padding:7px 0;
+  display:grid;
+  grid-template-columns:150px minmax(60px,1fr) 92px;
+  gap:10px;
+  border-bottom:0.5px solid var(--color-border);
+}
+#app-shell .app-frame .mleval-page .mleval-feature-row:last-child{
+  border-bottom:0;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-label{
+  min-width:0;
+  overflow:hidden;
+  color:var(--color-text-primary);
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:11px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-row .ui-diverging-bar{
+  height:6px;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-row>b{
+  min-width:92px;
+  color:var(--color-text-primary);
+  font-size:11px;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+  white-space:nowrap;
+}
+#app-shell .app-frame .mleval-page .ui-diverging-bar__fill.is-positive{
+  background:var(--color-brand-accent);
+}
+#app-shell .app-frame .mleval-page .ui-diverging-bar__fill.is-negative{
+  background:var(--color-status-danger);
+}
+#app-shell .app-frame .mleval-page .mleval-feature-caption{
+  margin:10px 0 0;
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-permutation-figure{
+  margin:0;
+}
+#app-shell .app-frame .mleval-page .mleval-permutation-frame{
+  position:relative;
+  min-height:180px;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border-radius:10px;
+  background:var(--color-bg-tint);
+}
+#app-shell .app-frame .mleval-page .mleval-permutation-frame img{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0;
+}
+#app-shell .app-frame .mleval-page .mleval-permutation-frame.is-loaded img{
+  opacity:1;
+}
+#app-shell .app-frame .mleval-page .mleval-image-skeleton{
+  position:absolute;
+  inset:12px;
+  border-radius:8px;
+  background:linear-gradient(100deg,var(--color-bg-tint) 25%,#fff 45%,var(--color-bg-tint) 65%);
+  background-size:200% 100%;
+  animation:mleval-skeleton 1.4s ease-in-out infinite;
+}
+#app-shell .app-frame .mleval-page .mleval-permutation-frame.is-loaded .mleval-image-skeleton,
+#app-shell .app-frame .mleval-page .mleval-permutation-frame.is-failed .mleval-image-skeleton{
+  display:none;
+}
+#app-shell .app-frame .mleval-page .mleval-image-unavailable{
+  display:none;
+  position:absolute;
+  inset:0;
+  align-items:center;
+  justify-content:center;
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-permutation-frame.is-failed .mleval-image-unavailable{
+  display:flex;
+}
+#app-shell .app-frame .mleval-page .mleval-permutation-figure figcaption{
+  margin-top:8px;
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+@keyframes mleval-skeleton{
+  to{background-position-x:-200%}
+}
+#app-shell .app-frame .mleval-page .mleval-model-evaluation{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-table-subheading{
+  margin:14px 0 8px;
+  color:var(--color-text-primary);
+  font-size:13px;
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-table-subheading:first-of-type{
+  margin-top:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-set-legend{
+  margin:8px 0 0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  color:var(--color-text-muted);
+  font-size:12px;
+  line-height:1.5;
+}
+#app-shell .app-frame .mleval-page .mleval-feature-set-legend b{
+  color:var(--color-text-primary);
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-best-value{
+  font-weight:600;
+}
+#app-shell .app-frame .mleval-page .mleval-evaluation-table{
+  width:100%;
+  min-width:780px;
+  table-layout:fixed;
+}
+#app-shell .app-frame .mleval-page .mleval-evaluation-table th:nth-child(1),
+#app-shell .app-frame .mleval-page .mleval-evaluation-table td:nth-child(1){width:17%}
+#app-shell .app-frame .mleval-page .mleval-evaluation-table th:nth-child(2),
+#app-shell .app-frame .mleval-page .mleval-evaluation-table td:nth-child(2){width:24%}
+#app-shell .app-frame .mleval-page .mleval-evaluation-table th:nth-child(n+3),
+#app-shell .app-frame .mleval-page .mleval-evaluation-table td:nth-child(n+3){width:auto}
+#app-shell .app-frame .mleval-page .mleval-cv-table{
+  min-width:680px;
+}
+#app-shell .app-frame .mleval-page .mleval-cv-table th:nth-child(1),
+#app-shell .app-frame .mleval-page .mleval-cv-table td:nth-child(1){width:20%}
+#app-shell .app-frame .mleval-page .mleval-cv-table th:nth-child(2),
+#app-shell .app-frame .mleval-page .mleval-cv-table td:nth-child(2){width:25%}
+#app-shell .app-frame .mleval-page .mleval-report-images{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+#app-shell .app-frame .mleval-page .mleval-report-images figure,
+#app-shell .app-frame .mleval-page .mleval-report-image-link{
+  min-width:0;
+  min-height:150px;
+  margin:0;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  border-radius:10px;
+  background:var(--color-bg-tint);
+}
+#app-shell .app-frame .mleval-page .mleval-report-images figure img{
+  width:100%;
+  height:128px;
+  object-fit:contain;
+}
+#app-shell .app-frame .mleval-page .mleval-report-images figcaption,
+#app-shell .app-frame .mleval-page .mleval-report-image-link{
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-report-image-link{
+  color:var(--color-brand-accent);
+  text-decoration:none;
+}
+#app-shell .app-frame .mleval-page .mleval-report-image-link span{
+  color:var(--color-text-primary);
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-report-image-link small{
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-overall{
+  margin:0 0 12px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-month-label{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  color:var(--color-text-muted);
+  font-size:12px;
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-month-select{
+  width:min(240px,100%);
+  min-height:36px;
+  border-radius:8px;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-month{
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-list{
+  min-width:0;
+  padding:10px 12px;
+  border:0;
+  border-radius:10px;
+  background:var(--color-bg-tint);
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-list h3{
+  margin:0;
+  color:var(--color-text-primary);
+  font-size:13px;
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-list ol,
+#app-shell .app-frame .mleval-page .mleval-backtest-list ul{
+  margin:6px 0 0;
+  padding:0;
+  list-style:none;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-list li{
+  min-height:34px;
+  padding:6px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:0.5px solid var(--color-border);
+  color:var(--color-text-primary);
+  font-size:13px;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-list li:last-child{
+  border-bottom:0;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-list li strong{
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-list small{
+  display:block;
+  margin-top:8px;
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-backtest-list p{
+  margin:8px 0 0;
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-limitations-list{
+  margin:0;
+  padding:12px 0 0 18px;
+  display:grid;
+  gap:12px;
+  border-top:0.5px solid var(--color-border);
+  color:var(--color-text-primary);
+  font-size:13px;
+  line-height:1.5;
+}
+#app-shell .app-frame .mleval-page .mleval-history-content{
+  min-width:0;
+}
+#app-shell .app-frame .mleval-page .mleval-history-head,
+#app-shell .app-frame .mleval-page .mleval-history-row{
+  display:grid;
+  grid-template-columns:minmax(110px,1.2fr) minmax(80px,.7fr) minmax(100px,.8fr) minmax(150px,1.1fr) minmax(100px,.7fr);
+  align-items:center;
+  gap:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-history-head{
+  min-height:36px;
+  padding:8px 12px;
+  border-radius:8px 8px 0 0;
+  background:var(--color-bg-tint);
+  color:var(--color-text-muted);
+  font-size:12px;
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-history-list{
+  min-width:0;
+}
+#app-shell .app-frame .mleval-page .mleval-history-row{
+  min-height:52px;
+  padding:8px 12px;
+  border-bottom:0.5px solid var(--color-border);
+  border-left:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--color-text-primary);
+  cursor:pointer;
+}
+#app-shell .app-frame .mleval-page .mleval-history-row:last-child{
+  border-bottom:0;
+}
+#app-shell .app-frame .mleval-page .mleval-history-row:hover{
+  background:color-mix(in srgb,var(--color-brand-accent) 4%,var(--mleval-surface));
+}
+#app-shell .app-frame .mleval-page .mleval-history-row.is-selected{
+  background:color-mix(in srgb,var(--color-brand-accent) 7%,var(--mleval-surface));
+  box-shadow:none;
+}
+#app-shell .app-frame .mleval-page .mleval-history-row .mleval-status-pill{
+  justify-self:start;
+}
+#app-shell .app-frame .mleval-page .mleval-history-view{
+  min-width:36px;
+  min-height:36px;
+  padding:6px 0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  color:var(--color-brand-accent);
+  font-size:12px;
+  font-weight:500;
+  text-decoration:none;
+  white-space:nowrap;
+}
+#app-shell .app-frame .mleval-page .mleval-history-pagination{
+  min-height:52px;
+  margin:10px 0 0;
+  padding:12px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-top:0.5px solid var(--color-border);
+}
+#app-shell .app-frame .mleval-page .mleval-history-pagination>small{
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-history-pagination label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-history-pagination .incident-page-size{
+  min-height:36px;
+  border-radius:8px;
+}
+#app-shell .app-frame .mleval-page .incident-pagination .incident-page-size{
+  min-height:36px;
+  border-radius:8px;
+}
+#app-shell .app-frame .mleval-page .incident-pagination .mleval-page-button{
+  width:36px;
+  height:36px;
+}
+#app-shell .app-frame .mleval-page .mleval-history-pagination>div{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--color-text-muted);
+  font-size:12px;
+}
+#app-shell .app-frame .mleval-page .mleval-page-button{
+  width:36px;
+  height:36px;
+  min-width:36px;
+  min-height:36px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:var(--mleval-border);
+  border-radius:8px;
+  background:var(--mleval-surface);
+  color:var(--color-text-primary);
+}
+#app-shell .app-frame .mleval-page .mleval-page-button:disabled{
+  color:#8b7b73;
+  background:var(--color-bg-tint);
+  cursor:not-allowed;
+}
+#app-shell .app-frame .mleval-page .mleval-version-table{
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+}
+#app-shell .app-frame .mleval-page .mleval-version-table td{
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#app-shell .app-frame .mleval-page .mleval-version-table th:last-child,
+#app-shell .app-frame .mleval-page .mleval-version-table td:last-child{
+  width:170px;
+  min-width:170px;
+  text-align:right;
+  white-space:nowrap;
+}
+#app-shell .app-frame .mleval-page .mleval-version-actions{
+  width:170px;
+  min-width:170px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:nowrap;
+  gap:8px;
+}
+#app-shell .app-frame .mleval-page .mleval-view-model-card{
+  min-width:0;
+  min-height:36px;
+  padding:7px 9px;
+  flex:1 1 auto;
+  border:var(--mleval-border);
+  border-radius:8px;
+  background:var(--mleval-surface);
+  color:var(--color-text-primary);
+  font-size:12px;
+  font-weight:500;
+  white-space:nowrap;
+}
+#app-shell .app-frame .mleval-page .mleval-more-actions{
+  position:relative;
+  flex:none;
+}
+#app-shell .app-frame .mleval-page .mleval-more-actions>summary{
+  width:36px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:var(--mleval-border);
+  border-radius:8px;
+  background:var(--mleval-surface);
+  color:var(--color-text-muted);
+  cursor:pointer;
+  list-style:none;
+}
+#app-shell .app-frame .mleval-page .mleval-more-actions>summary::-webkit-details-marker{
+  display:none;
+}
+#app-shell .app-frame .mleval-page .mleval-more-menu{
+  position:absolute;
+  z-index:10;
+  top:calc(100% + 4px);
+  right:0;
+  min-width:140px;
+  padding:4px;
+  border:var(--mleval-border);
+  border-radius:8px;
+  background:var(--mleval-surface);
+}
+#app-shell .app-frame .mleval-page .mleval-more-menu button{
+  width:100%;
+  min-height:36px;
+  padding:7px 9px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:var(--color-text-primary);
+  font-size:12px;
+  text-align:left;
+  cursor:pointer;
+}
+#app-shell .app-frame .mleval-page .mleval-more-menu button:hover{
+  background:var(--color-bg-tint);
+}
+#app-shell .app-frame .mleval-page .mleval-table-scroll{
+  max-width:100%;
+  border:0;
+  border-radius:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+}
+#app-shell .app-frame .mleval-page .incident-table{
+  width:100%;
+  min-width:640px;
+  border-collapse:collapse;
+  table-layout:auto;
+}
+#app-shell .app-frame .mleval-page .incident-table caption{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  clip-path:inset(50%);
+}
+#app-shell .app-frame .mleval-page .incident-table th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  height:auto;
+  padding:8px 12px;
+  border-top:0.5px solid var(--color-border);
+  border-bottom:0.5px solid var(--color-border);
+  background:var(--color-bg-tint);
+  color:var(--color-text-muted);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:normal;
+  line-height:1.35;
+  text-align:left;
+  text-transform:none;
+  white-space:nowrap;
+}
+#app-shell .app-frame .mleval-page .incident-table td{
+  height:auto;
+  padding:10px 12px;
+  border-top:0;
+  border-bottom:0.5px solid var(--color-border);
+  color:var(--color-text-primary);
+  font-size:13px;
+  line-height:1.4;
+  vertical-align:middle;
+  white-space:nowrap;
+}
+#app-shell .app-frame .mleval-page .incident-table th,
+#app-shell .app-frame .mleval-page .incident-table td{
+  width:auto;
+}
+#app-shell .app-frame .mleval-page .incident-table tbody tr{
+  height:auto;
+  cursor:default;
+  transition:none;
+}
+#app-shell .app-frame .mleval-page .incident-table tbody tr:hover{
+  background:transparent;
+}
+#app-shell .app-frame .mleval-page .incident-table tbody tr:last-child td{
+  border-bottom:0;
+}
+#app-shell .app-frame .mleval-page .incident-table th:first-child,
+#app-shell .app-frame .mleval-page .incident-table td:first-child{
+  position:sticky;
+  left:0;
+  z-index:3;
+  background:var(--mleval-surface);
+}
+#app-shell .app-frame .mleval-page .incident-table th:first-child{
+  z-index:4;
+  background:var(--color-bg-tint);
+}
+#app-shell .app-frame .mleval-page .incident-table th.numeric-cell,
+#app-shell .app-frame .mleval-page .incident-table td.numeric-cell{
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+#app-shell .app-frame .mleval-page .mleval-evaluation-table th,
+#app-shell .app-frame .mleval-page .mleval-evaluation-table td{
+  width:auto;
+}
+#app-shell .app-frame .mleval-page .mleval-evaluation-table tbody tr.is-baseline td{
+  background:var(--color-bg-tint);
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-evaluation-table tbody tr.is-baseline td:first-child{
+  background:var(--color-bg-tint);
+}
+#app-shell .app-frame .mleval-page .mleval-history-row .mleval-history-error{
+  color:var(--color-text-muted);
+}
+#app-shell .app-frame .mleval-page .mleval-version-name{
+  display:block;
+  font-weight:500;
+}
+#app-shell .app-frame .mleval-page .mleval-version-ack{
+  display:block;
+  margin-top:3px;
+  color:var(--color-text-muted);
+  font-size:12px;
+  white-space:normal;
+}
+#app-shell .app-frame .mleval-page .mleval-model-card-content .incident-table{
+  min-width:480px;
+}
+#app-shell .app-frame .mleval-page .mleval-history-row [role="cell"]{
+  min-width:0;
+  align-self:center;
+  overflow-wrap:anywhere;
+}
+@media(max-width:1100px){
+  #app-shell .app-frame .mleval-page .ml-readiness-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:899px){
+  #app-shell .app-frame .mleval-page .mleval-readiness-stats,
+  #app-shell .app-frame .mleval-page .ml-run-summary{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #app-shell .app-frame .mleval-page .mleval-backtest-month{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #app-shell .app-frame .mleval-page .mleval-history-head{
+    display:none;
+  }
+  #app-shell .app-frame .mleval-page .mleval-history-row{
+    grid-template-columns:minmax(0,1fr) minmax(80px,.7fr) minmax(100px,.8fr);
+    gap:6px 12px;
+  }
+  #app-shell .app-frame .mleval-page .mleval-history-row [data-label="Date"],
+  #app-shell .app-frame .mleval-page .mleval-history-row [data-label="Actions"]{
+    grid-column:1/-1;
+  }
+  #app-shell .app-frame .mleval-page .mleval-history-row [data-label="Actions"]{
+    display:flex;
+    justify-content:flex-end;
+  }
+  #app-shell .app-frame .mleval-page .mleval-version-table{
+    min-width:900px;
+  }
+  #app-shell .app-frame .mleval-page .mleval-evaluation-table,
+  #app-shell .app-frame .mleval-page .mleval-cv-table{
+    min-width:740px;
+  }
+}
+@media(max-width:599px){
+  #app-shell .app-frame .mleval-page .phase3-heading{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  #app-shell .app-frame .mleval-page .mleval-readiness-stats,
+  #app-shell .app-frame .mleval-page .ml-readiness-grid,
+  #app-shell .app-frame .mleval-page .ml-run-summary,
+  #app-shell .app-frame .mleval-page .mleval-backtest-overall,
+  #app-shell .app-frame .mleval-page .mleval-backtest-month,
+  #app-shell .app-frame .mleval-page .mleval-report-images{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #app-shell .app-frame .mleval-page .mleval-feature-layout{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #app-shell .app-frame .mleval-page .mleval-history-pagination{
+    flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  #app-shell .app-frame .mleval-page .mleval-history-pagination>small{
+    width:100%;
+  }
+  #app-shell .app-frame .mleval-page .mleval-history-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #app-shell .app-frame .mleval-page .mleval-history-row [role="cell"]{
+    grid-column:1;
+  }
+  #app-shell .app-frame .mleval-page .mleval-feature-row{
+    grid-template-columns:minmax(80px,1fr) minmax(30px,.6fr) 92px;
+    gap:6px;
+  }
+  #app-shell .app-frame .mleval-page .mleval-feature-row>b{
+    min-width:92px;
+    font-size:10px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #app-shell .app-frame .mleval-page .mleval-image-skeleton{
+    animation:none;
+  }
+}

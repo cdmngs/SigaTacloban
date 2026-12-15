@@ -1,0 +1,10 @@
+.ui-inline-code{
+  padding:0 var(--space-1);
+  border:var(--ui-border-width) solid var(--color-border);
+  border-radius:var(--ui-control-radius);
+  background:var(--ui-color-canvas);
+  color:var(--ui-color-text-primary);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  font-size:var(--ui-text-caption);
+  overflow-wrap:anywhere;
+}

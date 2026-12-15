@@ -1,0 +1,2 @@
+difference,ci95_low,ci95_high,ci95_excludes_zero,valid_resamples,attempts
+-0.009708301163671492,-0.029483604557210448,0.012610219575669613,False,1000,1000

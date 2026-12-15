@@ -1,0 +1,186 @@
+.map-isolation-wrapper,.sigatacloban-map{position:relative;z-index:var(--z-map);isolation:isolate;width:100%;height:100%;min-height:260px}
+.sigatacloban-map{overflow:hidden}
+.map-mode-control{width:100%;height:36px;min-width:0;padding:3px;display:flex;align-items:stretch;gap:2px;border:1px solid var(--color-border);border-radius:var(--radius-map-control);background:var(--color-bg-tint)}
+.map-mode-control button{min-width:0;flex:1;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:var(--radius-map-control);background:transparent;color:var(--color-text-muted);font-size:8px;white-space:nowrap;cursor:pointer}
+.map-mode-control button.active{background:var(--color-brand-primary);color:#fff}
+.map-mode-control button:focus-visible{outline-offset:1px}
+.map-mode-control button svg{width:13px;height:13px;flex:none}
+.map-side-panel{height:100%;width:300px;flex:0 0 300px;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-right:1px solid var(--color-border);background:#fff}
+.map-side-panel-toggle{display:none}
+.map-side-panel-content{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.map-side-panel-footer{padding:11px 14px;border-top:1px solid var(--color-border);color:var(--color-text-muted);font-size:8px;line-height:1.45}
+.map-side-panel-content[hidden],.map-side-panel-footer[hidden]{display:none}
+.map-side-panel-chevron{display:inline-block;transition:transform .15s ease}
+.map-side-panel-toggle[aria-expanded=true] .map-side-panel-chevron{transform:rotate(180deg)}
+.risk-score-marker,.hotspot-marker,.station-marker,.incident-marker,.draft-station-marker{border:0!important;background:transparent!important}
+.risk-score-marker{display:grid;place-items:center}
+.risk-score-marker span{width:38px;height:38px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.65);border-radius:50%;background:var(--marker-risk);color:#fff;box-shadow:0 3px 12px rgba(34,9,1,.25);font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;transition:box-shadow .15s}
+.risk-score-marker.is-selected span{box-shadow:0 0 0 5px rgba(34,9,1,.12),0 4px 16px rgba(34,9,1,.22)}
+.risk-zone-path{transition:fill-opacity .16s,stroke-width .16s}
+.hotspot-marker{display:grid;place-items:center}
+.hotspot-marker span{width:78px;height:78px;display:block;border-radius:50%;background:radial-gradient(circle,rgba(214,40,40,.35) 0,rgba(247,127,0,.2) 34%,rgba(244,196,48,.12) 60%,transparent 74%);filter:blur(4px)}
+.station-marker,.draft-station-marker{display:grid;place-items:center}
+.station-marker>span{width:23px;height:26px;display:grid;place-items:center;clip-path:polygon(50% 0,95% 17%,90% 68%,50% 100%,10% 68%,5% 17%);background:var(--color-brand-primary);filter:drop-shadow(0 2px 3px rgba(34,9,1,.3))}
+.station-marker svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.incident-popup,.station-popup{min-width:140px;display:flex;flex-direction:column;gap:5px}
+.incident-popup b,.station-popup b{color:var(--color-text-primary);font-size:10px}
+.incident-popup span,.incident-popup small,.station-popup span,.station-popup small{color:var(--color-text-muted);font-size:9px}
+.incident-marker>span{width:24px;height:24px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--incident-marker-color,#941B0C);box-shadow:0 2px 6px rgba(34,9,1,.28)}
+.incident-marker svg{width:14px;height:14px;fill:#fff}
+.incident-marker-low{--incident-marker-color:var(--color-risk-low)}
+.incident-marker-moderate{--incident-marker-color:var(--color-risk-moderate)}
+.incident-marker-moderate svg{fill:var(--color-text-primary)}
+.incident-marker-high{--incident-marker-color:var(--color-risk-high)}
+.incident-marker-veryhigh{--incident-marker-color:var(--color-risk-very-high)}
+.incident-marker-unknown{--incident-marker-color:var(--color-status-danger)}
+.incident-popup .incident-popup-severity{width:max-content;padding:3px 7px;border-radius:12px;background:var(--color-bg-tint);color:var(--color-text-primary);font-weight:600}
+.incident-popup .incident-popup-severity-low{background:#e8f4ec;color:#1f653d}
+.incident-popup .incident-popup-severity-moderate{background:#fff5d5;color:#775a00}
+.incident-popup .incident-popup-severity-high{background:#fff0df;color:#9a4a00}
+.incident-popup .incident-popup-severity-veryhigh{background:#fae8e5;color:#941b0c}
+.incident-popup a{width:max-content;color:var(--color-brand-accent);font-size:9px;font-weight:600;text-decoration:none}
+.incident-popup a:hover{text-decoration:underline}
+.map-picker-status{padding:4px 0;color:var(--color-text-muted);font-size:9px}
+.map-picker-status[aria-live]{min-height:18px}
+.leaflet-container{font-family:'Inter',sans-serif}
+.leaflet-popup-content-wrapper{border-radius:8px}
+
+/* ===== Shared map controls ===== */
+.map-control-stack{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#app-shell .app-frame .map-control-stack .map-zoom-button{box-sizing:border-box;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;display:grid;place-items:center;border:1px solid var(--color-border);border-radius:50%;background:var(--color-bg-surface);color:var(--ui-color-text-primary);box-shadow:var(--ui-card-shadow);font:600 16px/1 var(--ui-font-family-body);cursor:pointer}
+#app-shell .app-frame .map-control-stack .map-zoom-button:hover:not(:disabled){background:var(--color-orange-900)}
+#app-shell .app-frame .map-control-stack .map-zoom-button:focus-visible{position:relative;z-index:1;outline:2px solid var(--color-brand-accent);outline-offset:2px}
+#app-shell .app-frame .map-control-stack .map-zoom-button:disabled{background:var(--color-bg-tint);color:var(--ui-color-text-muted);cursor:not-allowed}
+.sigatacloban-map-static:focus-visible{outline:2px solid var(--color-brand-accent);outline-offset:-2px}
+@media(max-width:767px){
+  .map-side-panel{width:100%;height:auto;max-height:42dvh;flex:0 0 auto;overflow-y:auto;border-right:0;border-bottom:1px solid var(--color-border)}
+  .map-side-panel-toggle{min-height:39px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border:0;background:#fff;color:var(--color-text-primary);text-align:left;font-size:11px;font-weight:600;cursor:pointer}
+  .map-side-panel-content{flex:none;padding:0 13px 12px}
+  .map-side-panel-footer{flex:none;padding:8px 13px;font-size:7px}
+}
+/* Shared Risk Map and Coverage view tabs. */
+#app-shell .app-frame .page-content.page-map .risk-map-layout .map-mode-slot .risk-map-mode-control{
+  box-sizing:border-box;
+  width:100%;
+  height:40px;
+  min-height:40px;
+  margin:0;
+  padding:4px;
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  border:.5px solid var(--color-border);
+  border-radius:12px;
+  background:#f3ece5;
+  box-shadow:none;
+  overflow:hidden;
+}
+#app-shell .app-frame .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control{
+  width:100%;
+  height:40px;
+  min-height:40px;
+  margin:0;
+  padding:3px;
+  display:flex;
+  align-items:stretch;
+  gap:var(--space-1);
+  border:var(--ui-border-width) solid var(--ui-color-border-contrast);
+  border-radius:var(--ui-control-radius);
+  background:var(--ui-color-surface);
+  box-shadow:none;
+  overflow:hidden;
+}
+#app-shell .app-frame .page-content.page-map .risk-map-layout .risk-map-mode-control button,
+#app-shell .app-frame .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control button{
+  height:32px;
+  min-height:32px;
+  min-width:0;
+  flex:1;
+  padding:0 4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:0;
+  border-radius:calc(var(--ui-control-radius) - 2px);
+  background:transparent;
+  color:var(--ui-color-text-muted);
+  font-size:var(--ui-text-body);
+}
+#app-shell .app-frame .page-content.page-map .risk-map-layout .risk-map-mode-control button.active,
+#app-shell .app-frame .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control button.active{
+  background:var(--ui-color-text-primary);
+  color:#fff;
+}
+#app-shell .app-frame .page-content.page-map .risk-map-layout .risk-map-mode-control button:not(.active):hover,
+#app-shell .app-frame .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control button:not(.active):hover{
+  color:var(--ui-color-text-primary);
+}
+#app-shell .app-frame .page-content.page-map .risk-map-layout .risk-map-mode-control button svg,
+#app-shell .app-frame .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control button svg{
+  width:13px;
+  height:13px;
+  flex:none;
+  stroke-width:2;
+}
+
+/* Coverage-specific control presentation; the risk map keeps the shared defaults. */
+#app-shell .app-frame .coverage-page .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control{
+  box-sizing:border-box;
+  height:42px;
+  min-height:42px;
+  padding:3px;
+  gap:2px;
+  border:.5px solid transparent;
+  border-radius:9px;
+  background:#f3ece5;
+  overflow:visible;
+}
+#app-shell .app-frame .coverage-page .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control button{
+  height:36px;
+  min-height:36px;
+  padding:0 8px;
+  border-radius:7px;
+  color:#786d64;
+  font-size:12px;
+  font-weight:500;
+  white-space:nowrap;
+}
+#app-shell .app-frame .coverage-page .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control button.active{
+  background:#2b211b;
+  color:#fbf7f2;
+}
+#app-shell .app-frame .coverage-page .coverage-toolbar .coverage-mode-slot .coverage-mode.risk-map-mode-control button:not(.active):hover{
+  color:#30231d;
+}
+#app-shell .app-frame .coverage-page .map-control-stack{
+  align-items:stretch;
+  gap:0;
+  overflow:hidden;
+  border:.5px solid #e5dad1;
+  border-radius:8px;
+  background:#fbf7f2;
+  box-shadow:none;
+}
+#app-shell .app-frame .coverage-page .map-control-stack .map-zoom-button{
+  width:36px;
+  min-width:36px;
+  height:36px;
+  min-height:36px;
+  border:0;
+  border-radius:0;
+  background:#fbf7f2;
+  color:#30231d;
+  box-shadow:none;
+  font:500 20px/1 var(--ui-font-family-body);
+}
+#app-shell .app-frame .coverage-page .map-control-stack .map-zoom-button+ .map-zoom-button{
+  border-top:.5px solid #e5dad1;
+}
+#app-shell .app-frame .coverage-page .map-control-stack .map-zoom-button:hover:not(:disabled){
+  background:#f3ece5;
+}
+#app-shell .app-frame .coverage-page .map-control-stack .map-zoom-button:disabled{
+  background:#f3ece5;
+  color:#958980;
+}

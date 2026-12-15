@@ -1,0 +1,397 @@
+import { requestJson } from "../api/client.js?v=2026-12-02-12";
+import { loadChartJs, chartBaseOptions, chartColors, describeChart } from "../charts/theme.js?v=2026-12-02-12";
+import { openModal, openConfirm } from "../ui/overlays.js?v=2026-12-02-12";
+import { iconSvg } from "../ui/icons.js?v=2026-12-02-12";
+import { escapeHtml } from "../utils/dom.js?v=2026-12-02-12";
+
+const styles = ["phase3-pages.css", "ml-evaluation.css"];
+
+function ensureStyles() {
+  for (const file of styles) {
+    const id = `phase3-${file}`;
+    if (document.getElementById(id)) continue;
+    const link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = `assets/css/${file}?v=2026-12-02-12`;
+    document.head.append(link);
+  }
+}
+
+const targetLabels = {
+  barangay_risk: "Barangay risk",
+  severity: "Severity",
+  response_time: "Response time",
+  weather_analysis: "Weather analysis",
+};
+
+function fmt(value, digits = 2) {
+  if (value == null || value === "" || value === "not computable") return String(value);
+  if (typeof value === "string" && value.startsWith("not computable")) return value;
+  const number = Number(value);
+  return Number.isFinite(number) ? number.toFixed(digits) : "Not computable";
+}
+
+function readinessProgress(target) {
+  const gate = target.gate || {};
+  let current = 0;
+  let required = 0;
+  if (gate.positive_barangay_period_events) {
+    current = target.current.positive_barangay_period_events;
+    required = gate.positive_barangay_period_events;
+  } else if (gate.rows_per_modelled_class) {
+    required = gate.rows_per_modelled_class;
+    current = Math.min(...Object.values(target.current || {}).map(Number));
+  } else if (gate.non_mock_rows) {
+    current = target.current.non_mock_rows;
+    required = gate.non_mock_rows;
+  } else if (gate.incidents_with_coordinates_and_dates) {
+    current = target.current.incidents_with_coordinates_and_dates;
+    required = gate.incidents_with_coordinates_and_dates;
+  }
+  const percent = required ? Math.min(100, (current / required) * 100) : 0;
+  return { current, required, percent };
+}
+
+function readinessCard(key, target) {
+  const progress = readinessProgress(target);
+  return `<article class="surface-card ml-readiness-card">
+    <div class="ml-readiness-heading"><span class="eyebrow">${escapeHtml(targetLabels[key])}</span><span class="ui-neutral-pill">${target.passed ? "Passed" : "Locked"}</span></div>
+    <div class="ml-readiness-progress"><span>${progress.current} of ${progress.required}</span><div class="dna-track" role="progressbar" aria-label="${escapeHtml(targetLabels[key])} readiness" aria-valuemin="0" aria-valuemax="${progress.required}" aria-valuenow="${progress.current}"><i style="width:${progress.percent}%"></i></div></div>
+    <p class="ranking-subtext">${escapeHtml(target.reason)}</p>
+  </article>`;
+}
+
+async function fetchReadiness() {
+  return requestJson("/ml/readiness");
+}
+
+async function fetchRuns() {
+  return requestJson("/ml/runs");
+}
+
+async function fetchVersions() {
+  return requestJson("/ml/versions");
+}
+
+async function runExperiment(payload) {
+  if (payload.target === "weather_analysis") {
+    return requestJson("/ml/weather-analysis/run", { method: "POST", body: "{}" });
+  }
+  return requestJson("/ml/runs", { method: "POST", body: JSON.stringify(payload) });
+}
+
+async function approveVersion(id) {
+  return requestJson(`/ml/versions/${encodeURIComponent(id)}/approve`, { method: "POST", body: "{}" });
+}
+
+async function retireVersion(id) {
+  return requestJson(`/ml/versions/${encodeURIComponent(id)}/retire`, { method: "POST", body: "{}" });
+}
+
+function showError(main, retry, error) {
+  const message = error?.payload?.error?.message
+    || (error?.status === 503 ? "ML tables are not migrated; run scripts/migrate.py" : "ML workbench data could not be loaded.");
+  main.innerHTML = `<div class="phase3-page ml-page"><div class="query-error" role="alert"><b>${escapeHtml(message)}</b><button type="button" class="button button-primary">Retry</button></div></div>`;
+  main.querySelector("button").addEventListener("click", retry);
+}
+
+function formatRunDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return Number.isFinite(date.getTime())
+    ? date.toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Manila" })
+    : "—";
+}
+
+function verdictForRun(run) {
+  if (!run?.metrics) return { label: "Not computable", reason: "No metrics are available." };
+  const flag = run.metrics.beats_baseline ?? run.model_card?.beats_baseline;
+  if (flag === true) return { label: "Beats baseline", reason: "The confidence interval excludes zero." };
+  if (flag === false) return { label: "No better than baseline", reason: "The result did not improve beyond the baseline threshold." };
+  return { label: "Not computable", reason: "The metric could not be computed." };
+}
+
+function summaryRow(run) {
+  const rowCounts = run.row_counts || {};
+  const rows = rowCounts.rows ?? rowCounts.incidents ?? "—";
+  return `<div class="ml-run-summary" aria-label="Run summary">
+    <div class="trend-kpi"><small>Target</small><strong>${escapeHtml(targetLabels[run.target] || run.target)}</strong></div>
+    <div class="trend-kpi"><small>Mode</small><strong>${escapeHtml(run.mode || "—")}</strong></div>
+    <div class="trend-kpi"><small>Rows used</small><strong>${escapeHtml(String(rows))}</strong></div>
+    <div class="trend-kpi"><small>Data window</small><strong>${escapeHtml(run.params?.window ? `${run.params.window} days` : "—")}</strong></div>
+  </div>`;
+}
+
+function metricsTable(run) {
+  const metrics = run.metrics?.summary || run.metrics || {};
+  if (run.target === "weather_analysis") {
+    const entries = ["temp_max", "humidity_mean", "precipitation_sum", "wind_max", "conditions_count"];
+    const rows = entries.map((key) => {
+      const item = metrics[key];
+      if (!item) return "";
+      const ci = item.ci95?.length ? `${fmt(item.ci95[0])} to ${fmt(item.ci95[1])}` : "Not computable";
+      return `<tr><td>${escapeHtml(item.name || key)}</td><td>${fmt(item.incident_mean)}</td><td>${fmt(item.control_mean)}</td><td>${fmt(item.difference)}</td><td>${escapeHtml(ci)}</td><td>${fmt(item.permutation_p_value)}</td><td>${escapeHtml(item.verdict || "No detectable difference")}</td></tr>`;
+    }).join("");
+    return `<div class="incident-table-scroll"><table class="incident-table ml-metrics-table"><caption>Weather analysis measures</caption><thead><tr><th>Measure</th><th>Incident mean</th><th>Control mean</th><th>Difference</th><th>95% CI</th><th>p-value</th><th>Verdict</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  const baseline = run.baseline_metrics || {};
+  const rows = Object.entries(metrics).filter(([key]) => key !== "confusion_matrix" && !key.startsWith("test_") && key !== "per_class_counts").map(([key, value]) => {
+    let baselineValue = "—";
+    for (const set of Object.values(baseline)) {
+      if (set && typeof set === "object" && key in set) baselineValue = set[key];
+    }
+    const valueText = typeof value === "string" ? value : fmt(value);
+    const baselineText = typeof baselineValue === "string" ? baselineValue : fmt(baselineValue);
+    let verdict = "Not computable";
+    let reason = "A paired confidence interval is not available.";
+    if (typeof value === "number" && typeof baselineValue === "number") verdict = "No better than baseline";
+    else if (typeof value === "string" && value.startsWith("not computable")) reason = value.replace("not computable:", "").trim();
+    return `<tr><td>${escapeHtml(key)}</td><td>${escapeHtml(valueText)}</td><td>${escapeHtml(baselineText)}</td><td>Not computable</td><td><span class="ui-neutral-pill">${escapeHtml(verdict)}</span><small>${escapeHtml(reason)}</small></td></tr>`;
+  }).join("");
+  return `<div class="incident-table-scroll"><table class="incident-table ml-metrics-table"><caption>Experiment metrics</caption><thead><tr><th>Metric</th><th>Model</th><th>Baseline</th><th>Difference (95% interval)</th><th>Verdict</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No metrics are available.</td></tr>'}</tbody></table></div>`;
+}
+
+function featureImportance(run) {
+  const items = run.feature_importance || {};
+  const entries = Object.entries(items);
+  if (!entries.length) return `<p class="ranking-subtext">No feature importance is available.</p>`;
+  const max = Math.max(...entries.map(([, value]) => Number(value) || 0), 1);
+  return `<div class="ml-feature-list">${entries.map(([label, value]) => {
+    const percent = Math.round((Number(value) / max) * 100);
+    return `<div class="ml-component-row"><span class="ranking-name">${escapeHtml(label)}</span><span class="dna-track"><i style="width:${percent}%"></i></span><b>${percent}%</b></div>`;
+  }).join("")}</div>`;
+}
+
+async function weatherChart(run) {
+  const canvas = document.querySelector(".ml-weather-chart");
+  if (!canvas) return;
+  const summary = run.metrics?.summary;
+  if (!summary) return;
+  const names = ["Temperature", "Humidity", "Rain", "Wind"];
+  const keys = ["temp_max", "humidity_mean", "precipitation_sum", "wind_max"];
+  const incident = keys.map((key) => summary[key]?.incident_mean ?? 0);
+  const control = keys.map((key) => summary[key]?.control_mean ?? 0);
+  const Chart = await loadChartJs();
+  canvas.chartInstance?.destroy?.();
+  const chart = new Chart(canvas, {
+    type: "bar",
+    data: { labels: names, datasets: [{ label: "Incident days", data: incident, backgroundColor: chartColors.brandAccent, borderRadius: 4 }, { label: "Control days", data: control, backgroundColor: chartColors.grid, borderRadius: 4 }] },
+    options: { ...chartBaseOptions, responsive: true, maintainAspectRatio: false, scales: { x: { ...chartBaseOptions.scales.x, grid: { display: false } }, y: { ...chartBaseOptions.scales.y, beginAtZero: true, ticks: { ...chartBaseOptions.scales.y.ticks, precision: 0 } } } },
+  });
+  canvas.chartInstance = chart;
+  describeChart(canvas, "Incident-day versus control-day means", names.map((name, index) => `${name}: incident ${incident[index]}, control ${control[index]}`).join("; "));
+}
+
+function confusionMatrix(run) {
+  const matrix = run.metrics?.confusion_matrix;
+  if (!Array.isArray(matrix)) return "";
+  return `<div class="ml-confusion" role="table" aria-label="Confusion matrix">${matrix.map((row, actual) => row.map((value, predicted) => `<span class="${actual === predicted ? "matrix-correct" : "matrix-error"}" role="cell"><b>${value}</b><small>Actual ${actual + 1} / Predicted ${predicted + 1}</small></span>`).join("")).join("")}</div>`;
+}
+
+function perIncidentTable(run) {
+  const rows = run.metrics?.per_incident || [];
+  if (!rows.length) return '<p class="ranking-subtext">No per-incident weather rows are available.</p>';
+  let page = 1;
+  let pageSize = 10;
+  const paint = (container) => {
+    const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+    page = Math.min(page, pages);
+    const slice = rows.slice((page - 1) * pageSize, page * pageSize);
+    container.innerHTML = `<div class="incident-table-scroll"><table class="incident-table"><caption>Weather-linked incident rows</caption><thead><tr><th>Incident</th><th>Barangay</th><th>Date</th><th>Temp °C</th><th>Humidity %</th><th>Rain mm</th><th>Wind km/h</th><th>Conditions</th></tr></thead><tbody>${slice.map((row) => `<tr><td>${escapeHtml(row.incident_id || "—")}</td><td>${escapeHtml(row.barangay || "—")}</td><td>${escapeHtml(row.date || "—")}</td><td>${fmt(row.temp_max)}</td><td>${fmt(row.humidity_mean)}</td><td>${fmt(row.precipitation_sum)}</td><td>${fmt(row.wind_max)}</td><td>${escapeHtml(Array.isArray(row.conditions_met) ? row.conditions_met.join(", ") || "None" : "—")}</td></tr>`).join("")}</tbody></table></div><footer class="incident-pagination"><small>Showing ${(page - 1) * pageSize + 1}-${Math.min(page * pageSize, rows.length)} of ${rows.length}</small><label>Rows <select class="incident-page-size ui-form-control" aria-label="Rows per page">${[10,25,50].map((size) => `<option value="${size}" ${pageSize === size ? "selected" : ""}>${size}</option>`).join("")}</select></label><div><button type="button" class="button button-secondary button-sm" data-page="${Math.max(1, page - 1)}" ${page <= 1 ? "disabled" : ""}>‹</button><span>Page ${page} of ${pages}</span><button type="button" class="button button-secondary button-sm" data-page="${Math.min(pages, page + 1)}" ${page >= pages ? "disabled" : ""}>›</button></div></footer>`;
+    container.querySelector(".incident-page-size")?.addEventListener("change", (event) => { pageSize = Number(event.target.value); page = 1; paint(container); });
+    container.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => { page = Number(button.dataset.page); paint(container); }));
+  };
+  const container = document.createElement("div");
+  container.className = "ml-weather-table";
+  paint(container);
+  return container;
+}
+
+function renderRunResults(main, run) {
+  if (!run) {
+    main.querySelector(".ml-results-content").innerHTML = '<div class="empty-list-state">No run selected yet.</div>';
+    return;
+  }
+  const verdict = verdictForRun(run);
+  const content = main.querySelector(".ml-results-content");
+  content.innerHTML = `${summaryRow(run)}
+    <div class="ml-verdict-row"><span class="ui-neutral-pill">${escapeHtml(verdict.label)}</span><span class="ranking-subtext">${escapeHtml(verdict.reason)}</span></div>
+    ${metricsTable(run)}
+    <section class="ml-feature-section"><span class="eyebrow">FEATURE IMPORTANCE</span>${featureImportance(run)}</section>
+    ${run.target === "severity" ? `<section class="ml-matrix-section"><span class="eyebrow">CONFUSION MATRIX</span>${confusionMatrix(run)}</section>` : ""}
+    ${run.target === "weather_analysis" ? `<section class="ml-weather-section"><span class="eyebrow">INCIDENT VS CONTROL</span><p class="ranking-subtext">n=${run.row_counts?.incidents ?? run.row_counts?.incident_days ?? 20}; low statistical power</p><div class="ml-weather-chart-wrap"><canvas class="ml-weather-chart" role="img" aria-label="Incident-day versus control-day means"></canvas></div></section>` : ""}
+    ${run.target === "weather_analysis" ? perIncidentTable(run).outerHTML : ""}`;
+  if (run.target === "weather_analysis") void weatherChart(run);
+}
+
+function modelCardModal(version) {
+  const card = version.model_card || {};
+  const content = document.createElement("div");
+  content.className = "ml-model-card";
+  content.innerHTML = `<dl>
+    <dt>Purpose</dt><dd>${escapeHtml(card.purpose || "Experimental model evaluation")}</dd>
+    <dt>Target</dt><dd>${escapeHtml(card.target || "—")}</dd>
+    <dt>Data used</dt><dd>${escapeHtml(JSON.stringify(card.row_counts || {}))}</dd>
+    <dt>Features used</dt><dd>${escapeHtml((card.features_used || []).join(", ") || "—")}</dd>
+    <dt>Features excluded</dt><dd>${escapeHtml((card.features_excluded || []).join(", ") || "None")}</dd>
+    <dt>Split</dt><dd>${escapeHtml(card.split || "—")}</dd>
+    <dt>Metrics versus baseline</dt><dd>${escapeHtml(JSON.stringify(card.metrics || {}))}<br>${escapeHtml(JSON.stringify(card.baseline_metrics || {}))}</dd>
+    <dt>Limitations</dt><dd>${escapeHtml((card.known_limitations || []).join("; ") || "—")}</dd>
+    <dt>Evaluation date</dt><dd>${escapeHtml(card.evaluation_date || "—")}</dd>
+  </dl>`;
+  openModal({ title: `Model card · ${version.version}`, content, initialFocus: ".modal-panel" });
+}
+
+function renderVersions(main, user, versions) {
+  const content = main.querySelector(".ml-versions-content");
+  if (!versions.length) {
+    content.innerHTML = '<div class="empty-list-state">No model versions yet. Full runs unlock when data readiness passes.</div>';
+    return;
+  }
+  content.innerHTML = `<div class="incident-table-scroll"><table class="incident-table ml-version-table"><caption>Model versions</caption><thead><tr><th>Version</th><th>Target</th><th>Mode</th><th>Status</th><th>Run date</th><th>Baseline</th><th>Actions</th></tr></thead><tbody>${versions.map((version) => {
+    const beats = version.model_card?.beats_baseline === true;
+    const run = version.run_id ? { id: version.run_id } : null;
+    return `<tr><td><b>${escapeHtml(version.version)}</b></td><td>${escapeHtml(targetLabels[version.target] || "—")}</td><td>${escapeHtml(version.mode || "—")}</td><td><span class="ui-neutral-pill">${escapeHtml(version.status)}</span></td><td>${escapeHtml(formatRunDate(version.approved_at || version.created_at))}</td><td><span class="ui-neutral-pill">${beats ? "Beats baseline" : "No better than baseline"}</span></td><td><div class="ml-version-actions"><button type="button" class="button button-secondary button-sm" data-view-card="${escapeHtml(version.id)}">View model card</button>${user.role === "admin" && version.status === "draft" && beats ? `<button type="button" class="button button-primary button-sm" data-approve="${escapeHtml(version.id)}">Approve</button>` : ""}${user.role === "admin" && version.status !== "retired" ? `<button type="button" class="button button-secondary button-sm" data-retire="${escapeHtml(version.id)}">Retire</button>` : ""}</div></td></tr>`;
+  }).join("")}</tbody></table></div>`;
+  content.querySelectorAll("[data-view-card]").forEach((button) => button.addEventListener("click", () => modelCardModal(versions.find((item) => item.id === button.dataset.viewCard))));
+  content.querySelectorAll("[data-approve]").forEach((button) => button.addEventListener("click", () => openConfirm({
+    title: "Approve model version?",
+    message: "Approved output will appear in the Risk Map and What-If as experimental model output",
+    confirmLabel: "Approve",
+    onConfirm: async () => {
+      try { await approveVersion(button.dataset.approve); await load(main, user); }
+      catch (error) { document.dispatchEvent(new CustomEvent("app:toast", { detail: { message: error.message, type: "error" } })); }
+    },
+  })));
+  content.querySelectorAll("[data-retire]").forEach((button) => button.addEventListener("click", () => openConfirm({
+    title: "Retire model version?",
+    message: "This model version will no longer be usable as an approved output.",
+    confirmLabel: "Retire",
+    onConfirm: async () => {
+      try { await retireVersion(button.dataset.retire); await load(main, user); }
+      catch (error) { document.dispatchEvent(new CustomEvent("app:toast", { detail: { message: error.message, type: "error" } })); }
+    },
+  })));
+}
+
+async function pollRun(main, runId) {
+  let running = true;
+  while (running) {
+    const run = await requestJson(`/ml/runs/${encodeURIComponent(runId)}`);
+    const status = main.querySelector(".ml-run-status");
+    if (status) status.innerHTML = `<span class="ui-neutral-pill">${escapeHtml(run.status)}</span><span class="ranking-subtext" aria-live="polite">Polling run progress: ${run.progress ?? 50}%</span>`;
+    if (run.status === "completed" || run.status === "failed") {
+      running = false;
+      await load(main, window.__mlWorkbenchUser);
+    } else {
+      await new Promise((resolve) => window.setTimeout(resolve, 2000));
+    }
+  }
+}
+
+async function load(main, user) {
+  window.__mlWorkbenchUser = user;
+  ensureStyles();
+  main.innerHTML = `<div class="phase3-page ml-page phase3-loading"><div class="skeleton phase3-title-skeleton"></div><div class="model-skeleton-grid">${Array.from({ length: 4 }, () => '<div class="skeleton"></div>').join("")}</div><div class="model-skeleton-panels"><div class="skeleton"></div><div class="skeleton"></div></div></div>`;
+  try {
+    const [readiness, runsPayload, versionsPayload] = await Promise.all([fetchReadiness(), fetchRuns(), fetchVersions()]);
+    render(main, user, readiness, runsPayload.items || [], versionsPayload.items || []);
+  } catch (error) {
+    showError(main, () => load(main, user), error);
+  }
+}
+
+function render(main, user, readiness, runs, versions) {
+  const targets = readiness.targets || {};
+  main.innerHTML = `<div class="phase3-page ml-page">
+    <header class="phase3-heading"><div><span class="eyebrow">MODEL WORKBENCH</span><h1>ML evaluation</h1><p>Experimental tools to test what historical and weather data can and cannot predict.</p></div></header>
+    <section class="surface-card ml-readiness-section" aria-labelledby="ml-readiness-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">DATA READINESS</span><h2 id="ml-readiness-title">Target readiness</h2></div></header>
+      ${readiness.provenance?.mock_status_unverified ? '<div class="ml-provenance-notice" role="notice"><b>Some incident fields may be mock data.</b><span>Cause, response time and coordinates are excluded from training.</span></div>' : ""}
+      <p class="ranking-subtext ml-readiness-caption">${readiness.row_count} incidents · ${escapeHtml(readiness.date_range?.start || "—")} to ${escapeHtml(readiness.date_range?.end || "—")} · ${readiness.barangay_incident_bins?.["1"] + readiness.barangay_incident_bins?.["2+"] || 0} barangays with incidents of ${Object.values(readiness.barangay_incident_bins || {}).reduce((sum, value) => sum + value, 0)}</p>
+      <div class="ml-readiness-grid">${Object.entries(targets).map(([key, target]) => readinessCard(key, target)).join("")}</div>
+    </section>
+    <section class="surface-card ml-run-section" aria-labelledby="ml-run-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">RUN AN EXPERIMENT</span><h2 id="ml-run-title">Experiment controls</h2></div></header>
+      <div class="ml-run-controls">
+        <label class="ui-form-label">Target<select class="ui-form-control ml-target"><option value="barangay_risk">Barangay risk</option><option value="severity">Severity</option><option value="response_time">Response time</option><option value="weather_analysis">Weather analysis</option></select></label>
+        <fieldset class="ml-mode-field"><legend>Mode</legend><div class="segmented-control" role="radiogroup" aria-label="Experiment mode"><button type="button" role="radio" aria-checked="true" class="active" data-mode="exploratory">Exploratory</button><button type="button" role="radio" aria-checked="false" data-mode="full">Full</button></div></fieldset>
+        <label class="ui-form-label ml-window-field">Window<select class="ui-form-control ml-window"><option value="30">30 days</option><option value="90">90 days</option></select></label>
+        <button type="button" class="button button-primary ml-run-button">Run</button>
+      </div>
+      <p class="ranking-subtext ml-exploratory-notice" role="status">Exploratory results use too little data for reliable conclusions and cannot be published.</p>
+      <p class="ranking-subtext ml-full-reason" role="status" hidden></p>
+      <div class="ml-run-status" aria-live="polite"></div>
+    </section>
+    <section class="surface-card ml-results-section" aria-labelledby="ml-results-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">RUN RESULTS</span><h2 id="ml-results-title">Latest or selected run</h2></div></header>
+      <div class="ml-results-content"><div class="empty-list-state">No run selected yet.</div></div>
+    </section>
+    <section class="surface-card ml-versions-section" aria-labelledby="ml-versions-title">
+      <header class="chart-card-heading"><div><span class="eyebrow">MODEL VERSIONS</span><h2 id="ml-versions-title">Versions and history</h2></div></header>
+      <div class="ml-versions-content"></div>
+      <div class="ml-run-history"><span class="eyebrow">RUN HISTORY</span>${runs.length ? `<ul>${runs.slice(0,20).map((run) => `<li><button type="button" class="ui-text-link" data-run-id="${escapeHtml(run.id)}">${escapeHtml(targetLabels[run.target] || run.target)} · ${escapeHtml(run.mode)} · ${escapeHtml(run.status)}</button><small>${escapeHtml(formatRunDate(run.created_at))}</small></li>`).join("")}</ul>` : '<p class="ranking-subtext">No run history yet.</p>'}</div>
+    </section>
+  </div>`;
+
+  renderVersions(main, user, versions);
+
+  const targetSelect = main.querySelector(".ml-target");
+  const windowField = main.querySelector(".ml-window-field");
+  const runButton = main.querySelector(".ml-run-button");
+  const fullReason = main.querySelector(".ml-full-reason");
+  let mode = "exploratory";
+  const updateControls = () => {
+    windowField.hidden = targetSelect.value !== "barangay_risk";
+    const target = targets[targetSelect.value];
+    const full = mode === "full";
+    runButton.disabled = full && target && !target.passed;
+    runButton.title = full && target && !target.passed ? target.reason : "";
+    fullReason.hidden = !(full && target && !target.passed);
+    fullReason.textContent = full && target && !target.passed ? target.reason : "";
+  };
+  targetSelect.addEventListener("change", updateControls);
+  main.querySelectorAll("[data-mode]").forEach((button) => button.addEventListener("click", () => {
+    mode = button.dataset.mode;
+    main.querySelectorAll("[data-mode]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-checked", String(item === button));
+    });
+    updateControls();
+  }));
+  runButton.addEventListener("click", async () => {
+    runButton.disabled = true;
+    try {
+      const payload = { target: targetSelect.value, mode, params: { window: Number(main.querySelector(".ml-window").value), random_seed: 42 } };
+      const result = await runExperiment(payload);
+      const status = main.querySelector(".ml-run-status");
+      status.innerHTML = '<span class="ui-neutral-pill">Running</span><span class="ranking-subtext" aria-live="polite">Run started.</span>';
+      void pollRun(main, result.id);
+    } catch (error) {
+      main.querySelector(".ml-run-status").innerHTML = `<span class="ui-neutral-pill">Failed</span><span class="ranking-subtext" role="alert">${escapeHtml(error.message || "The run could not start.")}</span>`;
+      runButton.disabled = false;
+    }
+  });
+  main.querySelectorAll("[data-run-id]").forEach((button) => button.addEventListener("click", async () => {
+    try {
+      const run = await requestJson(`/ml/runs/${encodeURIComponent(button.dataset.runId)}`);
+      renderRunResults(main, run);
+    } catch (error) {
+      main.querySelector(".ml-results-content").innerHTML = `<p class="ranking-subtext" role="alert">${escapeHtml(error.message)}</p>`;
+    }
+  }));
+  updateControls();
+  if (runs.length) {
+    const latest = runs[0];
+    void requestJson(`/ml/runs/${encodeURIComponent(latest.id)}`).then((run) => renderRunResults(main, run)).catch(() => {});
+  }
+}
+
+export async function mount(main, user) {
+  if (!["admin", "analyst"].includes(user?.role)) {
+    showError(main, () => load(main, user));
+    return;
+  }
+  await load(main, user);
+}

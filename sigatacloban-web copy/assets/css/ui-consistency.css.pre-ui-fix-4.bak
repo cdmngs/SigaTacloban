@@ -1,0 +1,1073 @@
+html{font-size:16px!important;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+#app-shell .app-frame :where(*),.login-page :where(*),.app-error-page :where(*){font-family:var(--ui-font-family-body);font-size:var(--ui-text-body);letter-spacing:0}
+#app-shell .app-frame h1,.login-page .login-message h1,.app-error-page h1{font-family:var(--ui-font-family-heading);font-size:var(--ui-text-page-title);font-weight:var(--ui-weight-medium)}
+#app-shell .app-frame h2,#app-shell .app-frame h3,#app-shell .app-frame h4,.modal-panel>header h2{font-family:var(--ui-font-family-heading);font-size:var(--ui-text-card-title);font-weight:var(--ui-weight-medium)}
+#app-shell .app-frame .topbar-page-label{font-family:var(--ui-font-family-body);font-size:var(--ui-text-topbar-title);font-weight:var(--ui-weight-semibold)}
+#app-shell .app-frame .eyebrow,#app-shell .app-frame .nav-group-label,.login-page .eyebrow{font-size:var(--ui-text-eyebrow);font-weight:var(--ui-weight-bold)}
+#app-shell .app-frame .phase3-page .eyebrow,
+#app-shell .app-frame .dashboard-content .eyebrow{font-size:12px}
+#app-shell .app-frame .stat-card .stat-copy>strong,#app-shell .app-frame .user-stat strong{font-family:var(--ui-font-family-heading);font-size:var(--ui-text-stat-number);font-weight:var(--ui-weight-semibold)}
+#app-shell .app-frame .shared-empty-state strong,#app-shell .app-frame .alerts-empty strong,#app-shell .app-frame .empty-state strong{font-size:var(--ui-text-empty-title);font-weight:var(--ui-weight-bold)}
+#app-shell .app-frame .weather-hero-condition>div>strong,#app-shell .app-frame .risk-gauge>strong{font-family:var(--ui-font-family-heading);font-size:var(--ui-text-display);font-weight:var(--ui-weight-semibold)}
+#app-shell .app-frame .risk-chip,#app-shell .app-frame .filter-chip,#app-shell .app-frame .filter-bar .chip{font-size:var(--ui-text-chip);font-weight:var(--ui-weight-semibold);border-radius:var(--ui-chip-radius)}
+#app-shell .app-frame .risk-chip{color:var(--ui-color-text-primary)}
+#app-shell .app-frame button,#app-shell .app-frame input,#app-shell .app-frame select,#app-shell .app-frame textarea,#app-shell .app-frame [role=button],.login-page button,.login-page input,.login-page select,.login-page textarea{font-family:var(--ui-font-family-body);font-size:var(--ui-text-body);letter-spacing:0}
+#app-shell .app-frame button,#app-shell .app-frame [role=button],.login-page button{min-height:var(--ui-control-height);min-width:var(--ui-tap-target);height:var(--ui-control-height);border-radius:var(--ui-control-radius)}
+#app-shell .app-frame input:not([type=checkbox]):not([type=radio]):not([type=range]),#app-shell .app-frame select,.login-page input:not([type=checkbox]):not([type=radio]),.login-page select{height:var(--ui-control-height);min-height:var(--ui-control-height);border-radius:var(--ui-control-radius)}
+#app-shell .app-frame textarea,.login-page textarea{height:auto;min-height:72px;border-radius:var(--ui-control-radius)}
+#app-shell .app-frame .user-search,#app-shell .app-frame .incident-search{height:var(--ui-control-height);min-height:var(--ui-control-height)}
+#app-shell .app-frame .icon-button,#app-shell .app-frame .user-row-menu>button{width:var(--ui-tap-target);height:var(--ui-tap-target);min-width:var(--ui-tap-target);min-height:var(--ui-tap-target)}
+#app-shell .app-frame .sidebar .icon-button{width:var(--ui-tap-target);height:var(--ui-tap-target)}
+#app-shell .app-frame input[type=range]{height:var(--ui-control-height);touch-action:pan-y}
+#app-shell .app-frame .nav-link{height:36px;min-height:36px}
+/* Shared segmented control, following the Risk Map view switch. */
+#app-shell .app-frame .segmented-control{
+	height:44px;
+	min-height:44px;
+	min-width:0;
+	padding:var(--space-1);
+	display:inline-flex;
+	align-items:stretch;
+	gap:var(--space-1);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--radius-map-control,var(--ui-control-radius));
+	background:var(--color-bg-tint);
+}
+#app-shell .app-frame .segmented-control button{
+	height:auto;
+	min-height:0;
+	min-width:0;
+	padding:0 var(--space-3);
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	border:0;
+	border-radius:calc(var(--radius-map-control,var(--ui-control-radius)) - 2px);
+	background:transparent;
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-button);
+	font-weight:var(--ui-weight-medium);
+	line-height:1;
+	white-space:nowrap;
+	cursor:pointer;
+}
+#app-shell .app-frame .segmented-control button.active{
+	background:var(--ui-color-text-primary);
+	color:#fff;
+}
+#app-shell .app-frame .segmented-control button:not(.active):hover{color:var(--ui-color-text-primary)}
+/* Shared form fields */
+#app-shell .app-frame .ui-form-label{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:5px;
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-form);
+	font-weight:var(--ui-weight-semibold);
+}
+#app-shell .app-frame .ui-form-label>*{font-size:inherit}
+#app-shell .app-frame .ui-form-control{
+	width:100%;
+	min-width:0;
+	height:var(--ui-control-height);
+	min-height:var(--ui-control-height);
+	padding:0 10px;
+	border:var(--ui-border-width) solid var(--ui-color-border-contrast);
+	border-radius:var(--ui-control-radius);
+	background:var(--ui-color-surface);
+	color:var(--ui-color-text-primary);
+	font-family:var(--ui-font-family-body);
+	font-size:var(--ui-text-form);
+}
+#app-shell .app-frame .ui-form-control:focus-visible{
+	border-color:var(--color-brand-accent);
+	outline:2px solid color-mix(in srgb,var(--color-brand-accent) 20%,transparent);
+	outline-offset:1px;
+}
+#app-shell .app-frame .ui-form-control[aria-invalid="true"]{border-color:var(--color-status-danger)}
+#app-shell .app-frame .ui-neutral-pill{
+	min-height:24px;
+	padding:0 var(--space-2);
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	border:0;
+	border-radius:var(--ui-chip-radius);
+	background:var(--color-bg-tint);
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-chip);
+	font-weight:var(--ui-weight-semibold);
+	line-height:1;
+	white-space:nowrap;
+}
+#app-shell .app-frame .ui-search-control{
+	min-width:0;
+	height:var(--ui-control-height);
+	min-height:var(--ui-control-height);
+	padding:0 var(--space-2);
+	display:flex;
+	align-items:center;
+	gap:var(--space-2);
+	border:var(--ui-border-width) solid var(--ui-color-border-contrast);
+	border-radius:var(--ui-control-radius);
+	background:var(--ui-color-surface);
+	color:var(--ui-color-text-muted);
+}
+#app-shell .app-frame .ui-search-control:focus-within{
+	border-color:var(--color-brand-accent);
+	outline:2px solid color-mix(in srgb,var(--color-brand-accent) 20%,transparent);
+	outline-offset:1px;
+}
+#app-shell .app-frame .ui-search-control>input{
+	width:100%;
+	min-width:0;
+	height:auto;
+	min-height:0;
+	padding:0;
+	border:0;
+	border-radius:0;
+	background:transparent;
+	color:var(--ui-color-text-primary);
+}
+#app-shell .app-frame .ui-text-link{
+	padding:0;
+	border:0;
+	background:transparent;
+	color:var(--color-brand-accent);
+	font-size:var(--ui-text-button);
+	font-weight:var(--ui-weight-semibold);
+	text-align:left;
+	cursor:pointer;
+}
+#app-shell .app-frame .ui-text-link:hover:not(:disabled){text-decoration:underline}
+#app-shell .app-frame .ui-text-link:disabled{color:var(--ui-color-text-muted);cursor:not-allowed}
+#app-shell .app-frame .incident-field .ui-form-control[aria-invalid="true"]{border-color:var(--color-status-danger)}
+#app-shell .app-frame textarea.ui-form-control{height:auto;min-height:72px;padding:9px 10px;resize:vertical}
+#app-shell .app-frame .incident-field input.ui-form-control[readonly]{background:var(--ui-color-canvas);color:var(--ui-color-text-muted);cursor:not-allowed}
+#app-shell .app-frame .incident-money-field .ui-form-control{padding-left:25px}
+#app-shell .app-frame .incident-minutes-field .ui-form-control{padding-right:32px}
+#app-shell .app-frame .incident-search-control.ui-form-control{display:flex;align-items:center;gap:8px}
+#app-shell .app-frame .incident-search-control input{
+	width:100%;
+	height:auto;
+	min-height:0;
+	padding:0;
+	border:0;
+	border-radius:0;
+	background:transparent;
+	font-size:inherit;
+}
+#app-shell .app-frame .incident-search-control input:focus-visible{outline:0}
+#app-shell .app-frame .surface-card:not(.weather-hero):not(.dashboard-weather):not(.coverage-map-card):not(.incident-map-card),#app-shell .app-frame .card:not(.coverage-map-card):not(.incident-map-card){min-width:0;padding:var(--ui-card-padding);border:1px solid var(--ui-color-border-contrast);border-radius:var(--ui-card-radius);background:var(--ui-color-surface);box-shadow:var(--ui-card-shadow)}
+/* Map cards keep edge-to-edge content with shared card chrome. */
+#app-shell .app-frame .surface-card.incident-map-card{
+	border:var(--ui-border-width) solid var(--ui-color-border-contrast);
+	border-radius:var(--ui-card-radius);
+	background:var(--ui-color-surface);
+	box-shadow:var(--ui-card-shadow);
+}
+/* Dashboard weather shares card chrome while retaining its gradient. */
+#app-shell .app-frame .dashboard-content .surface-card.dashboard-weather{
+	min-width:0;
+	padding:var(--ui-card-padding);
+	border:1px solid var(--ui-color-border-contrast);
+	border-radius:var(--ui-card-radius);
+	box-shadow:var(--ui-card-shadow);
+}
+#app-shell .app-frame .coverage-map-card,#app-shell .app-frame .incident-map-card{padding:0}
+#app-shell .app-frame .trend-kpi{padding:var(--ui-kpi-padding)}
+#app-shell .app-frame .trend-kpi{
+	min-height:76px;
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	gap:5px;
+}
+#app-shell .app-frame .trend-kpi>small{
+	color:var(--color-text-muted);
+	font-size:12px;
+}
+#app-shell .app-frame .trend-kpi>strong{
+	color:var(--color-text-primary);
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-semibold);
+	line-height:1.1;
+}
+#app-shell .app-frame .trend-kpi>span{
+	display:flex;
+	align-items:center;
+	gap:3px;
+	font-size:12px;
+}
+#app-shell .app-frame .dashboard-content .city-risk-card .risk-gauge>strong,
+#app-shell .app-frame .dashboard-content .dashboard-weather .weather-current>strong{
+	color:var(--color-text-primary);
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-semibold);
+}
+#app-shell .app-frame .ranking-name,
+#app-shell .app-frame .ranking-subtext,
+#app-shell .app-frame .ranking-score{
+	font-family:var(--ui-font-family-body);
+	font-size:12px;
+}
+#app-shell .app-frame .ranking-name{
+	color:var(--color-text-muted);
+	font-weight:var(--ui-weight-bold);
+}
+#app-shell .app-frame .ranking-subtext{
+	color:var(--color-text-muted);
+	font-weight:var(--ui-weight-regular);
+}
+#app-shell .app-frame .ranking-score{
+	color:var(--color-text-primary);
+	font-weight:var(--ui-weight-bold);
+}
+#app-shell .app-frame .trend-bad>span{color:var(--color-status-danger)}
+#app-shell .app-frame .trend-neutral>span{color:var(--color-text-muted)}
+#app-shell .app-frame .users-table-card,#app-shell .app-frame .permissions-card{padding:var(--ui-card-padding)}
+#app-shell .app-frame .page-content:not(.page-map):not(:has(.incidents-page)):not(:has(.coverage-page)){padding:25px var(--ui-page-inline-padding) 34px}
+#app-shell .app-frame .page-map{padding-inline:var(--ui-page-inline-padding)}
+#app-shell .app-frame .page-content:has(.incidents-page),#app-shell .app-frame .page-content:has(.coverage-page){padding-inline:var(--ui-page-inline-padding)}
+#app-shell .app-frame .phase3-page,#app-shell .app-frame .phase4-page,#app-shell .app-frame .dashboard-content{width:100%;max-width:var(--ui-page-max-width);margin-inline:auto}
+#app-shell .app-frame .phase3-heading,#app-shell .app-frame .phase4-heading,#app-shell .app-frame .page-heading{margin-bottom:var(--ui-page-header-card-gap)}
+#app-shell .app-frame .trend-kpis,#app-shell .app-frame .trend-charts-grid{gap:var(--ui-card-gap)}
+#app-shell .app-frame .data-table th,#app-shell .app-frame .data-table td,#app-shell .app-frame .user-table th,#app-shell .app-frame .user-table td,#app-shell .app-frame .incident-table th,#app-shell .app-frame .incident-table td{font-size:var(--ui-text-table)}
+#app-shell .app-frame .user-table small,#app-shell .app-frame .incident-table small{font-size:var(--ui-text-table-secondary)}
+#app-shell .app-frame .avatar,#app-shell .app-frame .user-avatar{width:var(--ui-avatar-size)!important;height:var(--ui-avatar-size)!important;font-size:var(--ui-text-avatar)}
+#app-shell .app-frame svg:not(.risk-gauge svg):not(.leaflet-pane svg):not(.login-map-art svg){width:var(--ui-icon-standard);height:var(--ui-icon-standard);stroke-width:var(--ui-icon-stroke);color:currentColor;flex:none}
+#app-shell .app-frame .trend-kpi svg{width:var(--ui-icon-stat-delta);height:var(--ui-icon-stat-delta)}
+#app-shell .app-frame .export-csv-button svg{width:var(--ui-icon-export);height:var(--ui-icon-export)}
+#app-shell .app-frame .shared-empty-state-icon svg,#app-shell .app-frame .empty-icon svg{width:var(--ui-icon-empty-state);height:var(--ui-icon-empty-state)}
+#app-shell .app-frame .weather-chart-wrap{position:relative}
+#app-shell .app-frame .dashboard-weather .live-pill{color:var(--ui-color-text-primary)}
+#app-shell .app-frame .gauge-comparison .risk-gauge{width:156px;height:103px;margin:0 auto}
+#app-shell .app-frame .gauge-comparison .risk-gauge svg{width:156px;height:92px}
+#app-shell .app-frame .city-risk-card .risk-gauge{transform:none}
+#app-shell .app-frame .trend-good>span{color:var(--ui-color-text-primary)}
+#app-shell .app-frame .trend-good>span svg{color:var(--ui-risk-low)}
+#app-shell .app-frame .coverage-side-column>.coverage-score-card,#app-shell .app-frame .coverage-side-column>.underserved-card,#app-shell .app-frame .report-builder-card{border:1px solid var(--ui-color-border-contrast);border-radius:var(--ui-card-radius);background:var(--ui-color-surface);box-shadow:var(--ui-card-shadow)}
+#app-shell .app-frame .report-builder-card{padding:var(--ui-card-padding)}
+#app-shell .app-frame .risk-map-layout .map-side-panel{min-height:0;border:1px solid var(--ui-color-border-contrast);border-radius:var(--ui-card-radius);background:var(--ui-color-surface);box-shadow:var(--ui-card-shadow)}
+#app-shell .app-frame .risk-map-layout .map-side-panel-content{min-height:0;overscroll-behavior-y:contain}
+#app-shell .app-frame .risk-map-layout .map-mode-switch button.active,#app-shell .app-frame .risk-map-layout .risk-map-mode-control button.active{background:var(--ui-color-text-primary);color:#fff}
+#app-shell .app-frame .prediction-timeline .timeline-ticks button.active{color:var(--ui-color-text-primary)}
+#app-shell .app-frame .risk-map-layout .map-empty-banner{margin-bottom:8px}
+#app-shell .app-frame .risk-map-layout .map-side-panel-footer p{font-size:var(--ui-text-caption)}
+#app-shell .app-frame .risk-map-layout .selected-area-slot .shared-empty-state small{font-size:var(--ui-text-caption)}
+.leaflet-container .leaflet-control-attribution a{color:var(--ui-color-text-primary)!important}
+#app-shell .app-frame .checkbox-label,#app-shell .app-frame .report-section-checks label{min-height:var(--ui-tap-target)}
+.modal-panel{border-color:var(--ui-color-border-contrast);border-radius:var(--ui-card-radius);background:var(--ui-color-surface);box-shadow:var(--ui-card-shadow);font-family:var(--ui-font-family-body);font-size:var(--ui-text-body)}
+.modal-panel>header h2,.modal-panel>header .modal-heading-copy h2,.modal-panel.incident-form-modal>header h2,.modal-panel.coverage-plan-modal>header h2{font-family:var(--ui-font-family-heading);font-size:var(--ui-text-card-title);font-weight:var(--ui-weight-medium)}
+.modal-panel .dialog-copy,.modal-panel .coverage-plan-content,.modal-panel .user-form>label,.modal-panel .incident-field>label{font-size:var(--ui-text-body)}
+.modal-panel button,.modal-panel input:not([type=checkbox]):not([type=radio]):not([type=range]),.modal-panel select{height:var(--ui-control-height);min-height:var(--ui-control-height);font-family:var(--ui-font-family-body);font-size:var(--ui-text-body);border-radius:var(--ui-control-radius)}
+.modal-panel textarea{height:auto;min-height:72px;font-family:var(--ui-font-family-body);font-size:var(--ui-text-body);border-radius:var(--ui-control-radius)}
+.modal-panel .user-form input:not([type=checkbox]),.modal-panel .user-form select,.modal-panel.incident-form-modal .incident-field input,.modal-panel.incident-form-modal .incident-field select{height:var(--ui-control-height);min-height:var(--ui-control-height);font-family:var(--ui-font-family-body);font-size:var(--ui-text-body);border-radius:var(--ui-control-radius)}
+.modal-panel .user-form-actions .button,.modal-panel .incident-form-actions .button,.modal-panel .coverage-plan-actions .button,.modal-panel.user-form-modal .user-form-actions .button,.modal-panel.incident-form-modal .incident-form-actions .button,.modal-panel.coverage-plan-modal .coverage-plan-actions .button{height:var(--ui-control-height);min-height:var(--ui-control-height);font-size:var(--ui-text-button)}
+.modal-panel .plan-instruction,.modal-panel .plan-location-coordinate,.modal-panel .plan-simulation-note,.modal-panel .coverage-no-data-note{font-size:var(--ui-text-modal-body)}
+.toast{border-color:var(--ui-color-border-contrast);border-radius:var(--ui-control-radius);font-family:var(--ui-font-family-body);font-size:var(--ui-text-body)}
+.toast-action,.toast-dismiss{min-width:var(--ui-tap-target);min-height:var(--ui-tap-target);height:var(--ui-control-height);font-size:var(--ui-text-button)}
+#app-shell .app-frame .profile-menu,#app-shell .app-frame .alerts-popover{border-color:var(--ui-color-border-contrast);border-radius:var(--ui-control-radius)}
+#app-shell .app-frame .bottom-nav-item{height:var(--ui-control-height);font-size:var(--ui-text-body)}
+@media(max-width:767px){.toast-stack{right:12px;width:min(360px,calc(100% - 24px));max-width:calc(100vw - 24px);bottom:82px}}
+.login-page button,.login-page input:not([type=checkbox]):not([type=radio]),.login-page select,.login-page textarea{min-height:var(--ui-control-height)}
+.forbidden-page .forbidden-code,.forbidden-page h1{font-family:var(--ui-font-family-heading);font-size:var(--ui-text-page-title);font-weight:var(--ui-weight-medium)}
+@media(min-width:768px){#app-shell .app-frame .page-content:not(.page-map):not(:has(.incidents-page)):not(:has(.coverage-page)){padding-inline:var(--ui-page-inline-padding)}}
+@media(max-width:767px){#app-shell .app-frame .page-content:not(.page-map){padding:19px 15px 30px!important;min-width:0}#app-shell .app-frame .page-map{padding:10px 12px}#app-shell .app-frame .phase3-heading,#app-shell .app-frame .phase4-heading{gap:12px}}
+@media(min-width:1024px) and (max-height:700px){
+	#app-shell .app-frame .page-content:has(.incidents-page),#app-shell .app-frame .page-content:has(.coverage-page){padding-block:8px}
+	#app-shell .app-frame .incidents-page>.phase4-heading,#app-shell .app-frame .coverage-page>.phase4-heading{margin-bottom:4px}
+	#app-shell .app-frame .coverage-toolbar{margin-top:4px}
+	#app-shell .app-frame .page-content:has(.incidents-page) .incidents-layout{height:auto;min-height:0;flex:1 1 auto;margin:4px 0 8px}
+	#app-shell .app-frame .incident-map-card,#app-shell .app-frame .incidents-table-card,#app-shell .app-frame .coverage-map-card,#app-shell .app-frame .coverage-side-column{height:100%;min-height:0}
+	#app-shell .app-frame .coverage-side-column{min-height:0}
+	#app-shell .app-frame .underserved-card{min-height:0;overflow:hidden;display:flex;flex-direction:column}
+	#app-shell .app-frame .underserved-list{min-height:0;flex:1;overflow:auto}
+}
+#app-shell .app-frame .coverage-rings-legend label{min-height:var(--ui-tap-target)}
+#app-shell .app-frame .coverage-trend{color:var(--ui-color-text-primary)}
+
+#app-shell .app-frame .slider-field input[type=range],
+#app-shell .app-frame .timeline-range input[type=range]{
+	height:18px;
+	appearance:none;
+	border:0;
+	background:transparent;
+	box-shadow:none;
+}
+#app-shell .app-frame .slider-field input[type=range]::-webkit-slider-runnable-track,
+#app-shell .app-frame .timeline-range input[type=range]::-webkit-slider-runnable-track{
+	height:10px;
+	border:0;
+	border-radius:99px;
+	background:linear-gradient(to right,var(--color-brand-accent) 0 var(--range-progress,var(--timeline-progress,0%)),var(--color-border) var(--range-progress,var(--timeline-progress,0%)) 100%);
+}
+#app-shell .app-frame .slider-field input[type=range]::-webkit-slider-thumb,
+#app-shell .app-frame .timeline-range input[type=range]::-webkit-slider-thumb{
+	width:18px;
+	height:18px;
+	box-sizing:border-box;
+	margin-top:-4px;
+	appearance:none;
+	border:2px solid #fff;
+	border-radius:50%;
+	background:var(--color-brand-accent);
+	box-shadow:0 1px 5px color-mix(in srgb,var(--color-brand-primary) 26%,transparent);
+}
+#app-shell .app-frame .slider-field input[type=range]::-moz-range-track,
+#app-shell .app-frame .timeline-range input[type=range]::-moz-range-track{
+	height:10px;
+	border:0;
+	border-radius:99px;
+	background:linear-gradient(to right,var(--color-brand-accent) 0 var(--range-progress,var(--timeline-progress,0%)),var(--color-border) var(--range-progress,var(--timeline-progress,0%)) 100%);
+}
+#app-shell .app-frame .slider-field input[type=range]::-moz-range-thumb,
+#app-shell .app-frame .timeline-range input[type=range]::-moz-range-thumb{
+	width:18px;
+	height:18px;
+	box-sizing:border-box;
+	border:2px solid #fff;
+	border-radius:50%;
+	background:var(--color-brand-accent);
+	box-shadow:0 1px 5px color-mix(in srgb,var(--color-brand-primary) 26%,transparent);
+}
+
+#app-shell .app-frame .risk-map-layout .risk-map-mode-control{
+	padding:0;
+	border:0;
+	border-radius:0;
+	background:transparent;
+	box-shadow:none;
+	backdrop-filter:none;
+}
+#app-shell .app-frame .risk-map-layout .risk-map-mode-control button:not(.active),
+#app-shell .app-frame .coverage-toolbar .coverage-mode button:not(.active){
+	background:transparent;
+}
+#app-shell .app-frame .risk-map-layout .risk-map-mode-control button:not(.active):hover,
+#app-shell .app-frame .coverage-toolbar .coverage-mode button:not(.active):hover{
+	color:var(--color-text-primary);
+}
+
+.leaflet-bar.leaflet-control-zoom,
+.leaflet-touch .leaflet-bar.leaflet-control-zoom{
+	display:flex;
+	flex-direction:column;
+	gap:8px;
+	overflow:visible;
+	padding:4px;
+	margin:0;
+	border:0;
+	border-radius:0;
+	background:transparent;
+	box-shadow:none;
+}
+.leaflet-control-zoom a,
+.leaflet-bar.leaflet-control-zoom a,
+.leaflet-bar.leaflet-control-zoom a:first-child,
+.leaflet-bar.leaflet-control-zoom a:last-child,
+.leaflet-touch .leaflet-control-zoom a,
+.leaflet-touch .leaflet-control-zoom a:first-child,
+.leaflet-touch .leaflet-control-zoom a:last-child,
+.leaflet-touch .leaflet-bar.leaflet-control-zoom a:first-child,
+.leaflet-touch .leaflet-bar.leaflet-control-zoom a:last-child{
+	width:30px;
+	height:30px;
+	min-width:30px;
+	min-height:30px;
+	box-sizing:border-box;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding:0;
+	margin:0;
+	border:1px solid var(--color-border);
+	border-radius:50%;
+	background:#fff;
+	box-shadow:0 3px 8px rgba(34,9,1,.12);
+	font-family:'Lucida Console',Monaco,monospace;
+	font-size:16px;
+	font-weight:500;
+	line-height:1;
+	text-indent:0;
+}
+.leaflet-touch .leaflet-bar.leaflet-control-zoom a,
+.leaflet-touch .leaflet-bar.leaflet-control-zoom a:first-child,
+.leaflet-touch .leaflet-bar.leaflet-control-zoom a:last-child{
+	border-radius:50% !important;
+}
+.leaflet-control-zoom a + a,
+.leaflet-touch .leaflet-control-zoom a + a{
+	margin-top:0;
+	border-top:0;
+}
+.modal-panel .leaflet-bar.leaflet-control-zoom{
+	gap:6px;
+	padding:8px;
+}
+.modal-panel .leaflet-control-zoom a,
+.modal-panel .leaflet-bar.leaflet-control-zoom a,
+.modal-panel .leaflet-bar.leaflet-control-zoom a:first-child,
+.modal-panel .leaflet-bar.leaflet-control-zoom a:last-child,
+.modal-panel .leaflet-touch .leaflet-control-zoom a,
+.modal-panel .leaflet-touch .leaflet-control-zoom a:first-child,
+.modal-panel .leaflet-touch .leaflet-control-zoom a:last-child,
+.modal-panel .leaflet-touch .leaflet-bar.leaflet-control-zoom a:first-child,
+.modal-panel .leaflet-touch .leaflet-bar.leaflet-control-zoom a:last-child{
+	width:26px;
+	height:26px;
+	min-width:26px;
+	min-height:26px;
+	font-size:14px;
+	border-radius:50% !important;
+}
+.modal-panel .leaflet-control-zoom a + a,
+.modal-panel .leaflet-touch .leaflet-control-zoom a + a{
+	margin-top:0;
+	border-top:0;
+}
+.leaflet-control-zoom a::before,
+.leaflet-control-zoom a::after{
+	content:none;
+}
+.leaflet-control-zoom a:hover,
+.leaflet-control-zoom a:focus{
+	background:var(--color-bg-tint);
+}
+
+.login-page .login-message h1{
+	font-size:36px;
+	line-height:1.15;
+}
+.login-page .login-message h1 em{
+	display:inline-block;
+	margin-top:8px;
+	font-size:36px;
+	line-height:1.15;
+}
+.login-page .login-message p{
+	margin-top:16px;
+	font-size:16px;
+	line-height:1.5;
+}
+.login-page .login-message p > span{
+	font-size:inherit;
+	line-height:inherit;
+	font-weight:inherit;
+	letter-spacing:inherit;
+}
+.login-page .login-form h2{
+	font-size:22px;
+	line-height:1.25;
+	margin-bottom:8px;
+}
+@media(max-width:768px){
+	.login-page .login-message h1,
+	.login-page .login-message h1 em{font-size:28px}
+	.login-page .login-message .login-desktop-break{display:none}
+}
+@media(max-width:480px){
+	.login-page .login-form h2{font-size:20px}
+}
+
+#app-shell .app-frame .dashboard-weather .weather-metrics>.weather-stat,
+#app-shell .app-frame .weather-hero-stats>.weather-stat{
+	width:100%;
+	height:100%;
+	min-height:40px;
+	box-sizing:border-box;
+	grid-template-rows:auto auto;
+	align-content:center;
+	justify-content:center;
+	column-gap:6px;
+}
+#app-shell .app-frame .dashboard-weather .weather-metrics>.weather-stat{
+	grid-template-columns:20px auto;
+}
+#app-shell .app-frame .weather-hero-stats>.weather-stat{
+	grid-template-columns:24px auto;
+}
+#app-shell .app-frame .dashboard-weather .weather-metrics .weather-stat-icon,
+#app-shell .app-frame .weather-hero-stats .weather-stat-icon{
+	grid-row:span 2;
+}
+#app-shell .app-frame .dashboard-weather .weather-metrics .weather-stat>strong,
+#app-shell .app-frame .dashboard-weather .weather-metrics .weather-stat>small,
+#app-shell .app-frame .weather-hero-stats .weather-stat>strong,
+#app-shell .app-frame .weather-hero-stats .weather-stat>small{
+	text-align:center;
+}
+
+/* Shared foundation */
+html{scrollbar-gutter:auto}
+body.modal-open{overflow:hidden}
+#app-shell .app-frame .page-content{overflow-x:hidden}
+#app-shell .app-frame .topbar{min-width:0}
+#app-shell .app-frame .phase3-heading,
+#app-shell .app-frame .phase4-heading,
+#app-shell .app-frame .page-heading{
+	min-height:58px;
+	margin:0 0 var(--space-4);
+	align-items:flex-start;
+}
+#app-shell .app-frame .phase3-heading>div,
+#app-shell .app-frame .phase4-heading>div,
+#app-shell .app-frame .page-heading>div{
+	min-width:0;
+}
+#app-shell .app-frame .phase3-heading h1,
+#app-shell .app-frame .phase4-heading h1,
+#app-shell .app-frame .page-heading h1{margin-top:var(--space-1)}
+#app-shell .app-frame .phase3-heading p,
+#app-shell .app-frame .phase4-heading p,
+#app-shell .app-frame .page-heading p{margin-top:var(--space-1)}
+
+#app-shell .app-frame .dashboard-kpis,
+#app-shell .app-frame .trend-kpis,
+#app-shell .app-frame .kpi-grid,
+#app-shell .app-frame .trend-skeleton-kpis{
+	display:grid;
+	grid-template-columns:repeat(6,minmax(0,1fr));
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .dashboard-kpis>.stat-card,
+#app-shell .app-frame .trend-kpis>.trend-kpi,
+#app-shell .app-frame .kpi-grid>*,
+#app-shell .app-frame .trend-skeleton-kpis>*{
+	min-height:86px;
+	height:100%;
+}
+#app-shell .app-frame .dashboard-kpis>.stat-card{padding:var(--ui-card-padding)}
+#app-shell .app-frame .trend-kpis>.trend-kpi{min-height:86px}
+
+#app-shell .app-frame .shared-empty-state,
+#app-shell .app-frame .empty-state,
+#app-shell .app-frame .alerts-empty,
+#app-shell .app-frame .notification-empty{
+	min-height:120px;
+	padding:var(--space-6);
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	gap:var(--space-2);
+	text-align:center;
+}
+#app-shell .app-frame .shared-empty-state>*,
+#app-shell .app-frame .empty-state>*,
+#app-shell .app-frame .alerts-empty>*{margin:0}
+#app-shell .app-frame .shared-empty-state p,
+#app-shell .app-frame .empty-state p,
+#app-shell .app-frame .alerts-empty p{max-width:360px}
+
+#app-shell .app-frame .status-badge,
+#app-shell .app-frame .badge,
+#app-shell .app-frame .risk-chip{
+	min-height:24px;
+	border:0;
+	font-weight:700;
+}
+#app-shell .app-frame .table-wrap,
+#app-shell .app-frame .user-table-wrap,
+#app-shell .app-frame .incident-table-wrap{min-width:0;overflow:auto}
+#app-shell .app-frame .data-table,
+#app-shell .app-frame .user-table,
+#app-shell .app-frame .incident-table{table-layout:fixed}
+
+.modal-panel.modal-sm{width:min(calc(100vw - 32px),var(--ui-modal-width-sm))}
+.modal-panel.modal-md{width:min(calc(100vw - 32px),var(--ui-modal-width-md))}
+.modal-panel.modal-lg{width:min(calc(100vw - 32px),var(--ui-modal-width-lg))}
+.modal-panel>header{min-height:32px}
+.modal-panel .dialog-actions,
+.modal-panel .modal-actions,
+.modal-panel .user-form-actions,
+.modal-panel .incident-form-actions,
+.modal-panel .coverage-plan-actions{
+	position:sticky;
+	bottom:-18px;
+	margin:18px -18px -18px;
+	padding:12px 18px;
+	display:flex;
+	justify-content:flex-end;
+	gap:var(--space-2);
+	border-top:1px solid var(--color-border);
+	background:#fff;
+	z-index:2;
+}
+.modal-panel .dialog-actions>.button:first-child,
+.modal-panel .modal-actions>.button:first-child,
+.modal-panel .user-form-actions>.button:first-child,
+.modal-panel .incident-form-actions>.button:first-child,
+.modal-panel .coverage-plan-actions>.button:first-child{margin-right:auto}
+
+@media(min-width:1024px) and (max-width:1439px){
+	#app-shell .app-frame .dashboard-kpis,
+	#app-shell .app-frame .trend-kpis,
+	#app-shell .app-frame .kpi-grid,
+	#app-shell .app-frame .trend-skeleton-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:768px) and (max-width:1023px){
+	#app-shell .app-frame .dashboard-kpis,
+	#app-shell .app-frame .trend-kpis,
+	#app-shell .app-frame .kpi-grid,
+	#app-shell .app-frame .trend-skeleton-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:767px){
+	#app-shell .app-frame .dashboard-kpis,
+	#app-shell .app-frame .trend-kpis,
+	#app-shell .app-frame .kpi-grid,
+	#app-shell .app-frame .trend-skeleton-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+	#app-shell .app-frame .phase3-heading,
+	#app-shell .app-frame .phase4-heading,
+	#app-shell .app-frame .page-heading{min-height:0}
+}
+
+/* Page-by-page layout balance */
+#app-shell .app-frame .dashboard-grid,
+#app-shell .app-frame .dashboard-main-grid,
+#app-shell .app-frame .trend-charts-grid,
+#app-shell .app-frame .weather-analysis-grid,
+#app-shell .app-frame .whatif-grid,
+#app-shell .app-frame .report-workspace{
+	align-items:stretch;
+}
+#app-shell .app-frame .trend-charts-grid>.surface-card,
+#app-shell .app-frame .trend-charts-grid>.card,
+#app-shell .app-frame .dashboard-grid>.surface-card,
+#app-shell .app-frame .dashboard-main-grid>.surface-card,
+#app-shell .app-frame .weather-analysis-grid>.surface-card,
+#app-shell .app-frame .whatif-grid>.surface-card{height:100%}
+#app-shell .app-frame .trend-line-wrap,
+#app-shell .app-frame .weather-chart-wrap{min-height:180px}
+#app-shell .app-frame .barangay-ranking button{
+	min-height:44px;
+	grid-template-columns:24px minmax(0,1fr) 54px;
+	gap:var(--space-2);
+	align-items:center;
+}
+#app-shell .app-frame .barangay-ranking button .ranking-name,
+#app-shell .app-frame .barangay-ranking button .ranking-copy{min-width:0}
+#app-shell .app-frame .barangay-ranking button .ranking-copy{
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+}
+#app-shell .app-frame .barangay-ranking button .ranking-subtext{
+	display:block;
+	color:var(--color-text-muted);
+	font-size:10px;
+	line-height:1.35;
+	white-space:normal;
+}
+#app-shell .app-frame .barangay-ranking button>b{text-align:right}
+
+#app-shell .app-frame .risk-map-layout{min-width:0}
+#app-shell .app-frame .risk-map-layout .map-side-panel{min-width:0;overflow:hidden}
+#app-shell .app-frame .map-side-panel-content{overflow-x:hidden;overflow-y:auto}
+#app-shell .app-frame .map-side-panel-footer{position:sticky;bottom:0;z-index:2;background:#fff}
+#app-shell .app-frame .risk-map-layout .map-filter-row,
+#app-shell .app-frame .risk-map-layout .map-checkbox-row,
+#app-shell .app-frame .risk-map-layout .map-filter-group{
+	display:flex;
+	align-items:center;
+	flex-wrap:wrap;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .risk-map-layout .checkbox-label,
+#app-shell .app-frame .risk-map-layout label:has(input[type=checkbox]){
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	white-space:nowrap;
+}
+#app-shell .app-frame .selected-area-slot .weather-metrics,
+#app-shell .app-frame .selected-area-weather,
+#app-shell .app-frame .selected-area-slot .weather-stat-grid{
+	display:grid;
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	gap:var(--space-3);
+}
+#app-shell .app-frame .selected-area-slot .weather-stat,
+#app-shell .app-frame .selected-area-weather>*{
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	gap:2px;
+	text-align:center;
+}
+#app-shell .app-frame .prediction-timeline{
+	z-index:20;
+	bottom:16px;
+}
+
+#app-shell .app-frame .incidents-page,
+#app-shell .app-frame .coverage-page{min-width:0}
+#app-shell .app-frame .incidents-page{overflow-x:hidden}
+#app-shell .app-frame .incident-table-card{min-width:0;overflow:hidden}
+#app-shell .app-frame .incident-table-wrap{width:100%;max-width:100%;overflow-x:auto}
+#app-shell .app-frame .incident-table th:last-child,
+#app-shell .app-frame .incident-table td:last-child{min-width:112px;white-space:nowrap}
+#app-shell .app-frame .drawer-panel{display:flex;flex-direction:column}
+#app-shell .app-frame .drawer-panel>header{flex:none}
+#app-shell .app-frame .drawer-panel>.drawer-body,
+#app-shell .app-frame .drawer-panel>.incident-detail-body{min-height:0;flex:1 1 auto;overflow-y:auto}
+#app-shell .app-frame .drawer-panel>.drawer-footer,
+#app-shell .app-frame .drawer-panel>.incident-detail-footer,
+#app-shell .app-frame .drawer-panel>footer{
+	position:sticky;
+	bottom:0;
+	z-index:3;
+	margin-top:auto;
+	padding:12px 18px;
+	border-top:1px solid var(--color-border);
+	background:#fff;
+}
+
+#app-shell .app-frame .coverage-layout,
+#app-shell .app-frame .coverage-side-column{min-height:0}
+#app-shell .app-frame .coverage-side-column{display:flex;flex-direction:column;gap:var(--page-layout-gap)}
+#app-shell .app-frame .coverage-side-column>.coverage-score-card,
+#app-shell .app-frame .coverage-side-column>.underserved-card{min-width:0}
+#app-shell .app-frame .coverage-side-column .shared-empty-state,
+#app-shell .app-frame .coverage-side-column .empty-state{min-height:96px;padding:var(--space-4)}
+
+#app-shell .app-frame .alert-toolbar,
+#app-shell .app-frame .alert-filters,
+#app-shell .app-frame .alert-tabs-row{
+	display:flex;
+	align-items:center;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .alert-tabs,
+#app-shell .app-frame .alert-filters{min-height:36px}
+
+#app-shell .app-frame .report-workspace{
+	min-height:620px;
+}
+#app-shell .app-frame .report-builder-card,
+#app-shell .app-frame .report-preview-card{
+	height:100%;
+	min-height:620px;
+}
+#app-shell .app-frame .report-preview-a4,
+#app-shell .app-frame .report-preview-placeholder{
+	aspect-ratio:210/297;
+	max-height:100%;
+	margin-inline:auto;
+}
+#app-shell .app-frame .report-section-checks{
+	display:grid;
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	gap:var(--space-2) var(--space-3);
+}
+
+#app-shell .app-frame .users-table th,
+#app-shell .app-frame .user-table th,
+#app-shell .app-frame .permissions-table th,
+#app-shell .app-frame .permission-matrix th{
+	position:sticky;
+	top:0;
+	z-index:2;
+	background:#fff;
+}
+#app-shell .app-frame .permission-matrix,
+#app-shell .app-frame .permissions-table{
+	table-layout:fixed;
+}
+#app-shell .app-frame .status-badge.active,
+#app-shell .app-frame .badge-active,
+#app-shell .app-frame .user-status.active{
+	opacity:1;
+	filter:none;
+}
+
+#app-shell .app-frame .weather-future-slot{
+	min-height:220px;
+	border:1px dashed var(--color-border);
+	border-radius:var(--ui-card-radius);
+}
+#app-shell .app-frame .whatif-error,
+#app-shell .app-frame .query-error{
+	width:min(100%,520px);
+	min-height:220px;
+	margin:var(--space-6) auto;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	gap:var(--space-3);
+	text-align:center;
+}
+
+@media(max-width:1023px){
+	#app-shell .app-frame .report-workspace{min-height:0}
+	#app-shell .app-frame .report-builder-card,
+	#app-shell .app-frame .report-preview-card{min-height:520px}
+}
+@media(max-width:767px){
+	#app-shell .app-frame .report-section-checks{grid-template-columns:1fr}
+	#app-shell .app-frame .barangay-ranking button{min-height:52px}
+	#app-shell .app-frame .report-preview-card{min-height:480px}
+	#app-shell .app-frame .prediction-timeline{left:12px!important;right:12px!important;bottom:12px!important;width:auto!important}
+}
+
+#app-shell .app-frame .barangay-ranking a{
+	width:100%;
+	min-height:44px;
+	display:grid;
+	grid-template-columns:24px minmax(0,1fr) 54px;
+	align-items:center;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .barangay-ranking .ranking-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+#app-shell .app-frame .barangay-ranking .ranking-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app-shell .app-frame .barangay-ranking .ranking-subtext{display:block;line-height:1.35;white-space:normal}
+#app-shell .app-frame .barangay-ranking .ranking-score{text-align:right}
+#app-shell .app-frame .recent-incident{
+	min-height:52px;
+	display:grid;
+	grid-template-columns:24px minmax(120px,1fr) auto auto;
+	align-items:center;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .recent-incident time{color:var(--color-text-muted);white-space:nowrap}
+@media(max-width:767px){
+	#app-shell .app-frame .recent-incident{
+		grid-template-columns:24px minmax(0,1fr);
+		padding-block:6px;
+	}
+	#app-shell .app-frame .recent-incident time,
+	#app-shell .app-frame .recent-incident .risk-chip{grid-column:2}
+}
+
+/* ===== Global focus and non-wrapping pills ===== */
+#app-shell .app-frame .risk-chip,
+#app-shell .app-frame .ui-neutral-pill,
+#app-shell .app-frame .status-badge,
+#app-shell .app-frame .status-pill{
+	width:fit-content;
+	max-width:100%;
+	display:inline-flex;
+	align-items:center;
+	white-space:nowrap;
+}
+#app-shell .app-frame :is(.ui-search-control,.incident-search-control,.risk-index-search,.map-search-box,.coverage-search,.input-wrap):focus-within{
+	border-color:var(--color-brand-accent);
+	outline:2px solid color-mix(in srgb,var(--color-brand-accent) 24%,transparent);
+	outline-offset:1px;
+}
+#app-shell .app-frame :is(.ui-search-control,.incident-search-control,.risk-index-search,.map-search-box,.coverage-search,.input-wrap) input:focus-visible{
+	outline:0;
+	box-shadow:none;
+}
+
+/* ===== Shared modal styling ===== */
+#app-shell .app-frame .modal-panel{
+	border:var(--ui-border-width) solid var(--ui-color-border-contrast);
+	border-radius:var(--ui-card-radius);
+	background:var(--ui-color-surface);
+	box-shadow:var(--ui-card-shadow);
+}
+#app-shell .app-frame .modal-panel>header{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:var(--space-3);
+	border-bottom:var(--ui-border-width) solid var(--color-border);
+}
+#app-shell .app-frame .modal-panel>header .modal-heading-copy h2{
+	color:var(--ui-color-text-primary);
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-card-title);
+	font-weight:var(--ui-weight-semibold);
+	letter-spacing:.06em;
+	text-transform:uppercase;
+}
+#app-shell .app-frame .modal-panel>header .modal-heading-copy p{
+	margin-top:var(--space-1);
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-caption);
+	line-height:1.45;
+}
+#app-shell .app-frame .modal-panel>header .icon-button{
+	width:var(--ui-tap-target);
+	height:var(--ui-tap-target);
+	min-width:var(--ui-tap-target);
+	min-height:var(--ui-tap-target);
+}
+#app-shell .app-frame .modal-panel>header .icon-button:focus-visible{
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:2px;
+}
+
+/* ===== Shared dashboard and ranked-list rows ===== */
+#app-shell .app-frame .dashboard-content .recent-incident-list,
+#app-shell .app-frame .dashboard-content .top-risk-list,
+#app-shell .app-frame .trends-page .barangay-ranking,
+#app-shell .app-frame .risk-map-details .computed-risk-list{
+	margin-top:var(--space-3);
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list,
+#app-shell .app-frame .dashboard-content .top-risk-list,
+#app-shell .app-frame .trends-page .barangay-ranking{
+	display:flex;
+	flex-direction:column;
+	gap:0;
+}
+#app-shell .app-frame .dashboard-content .top-risk-list:not(:empty),
+#app-shell .app-frame .risk-map-details .computed-risk-list:not(:empty){
+	display:flex;
+	flex-direction:column;
+	gap:0;
+}
+#app-shell .app-frame .dashboard-content .top-risk-list>li,
+#app-shell .app-frame .trends-page .barangay-ranking>li{
+	min-width:0;
+	margin:0;
+	border:0;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident,
+#app-shell .app-frame .dashboard-content .top-risk-list>li>.top-risk-row,
+#app-shell .app-frame .trends-page .barangay-ranking>li>a,
+#app-shell .app-frame .risk-map-details .computed-risk-list>.computed-risk-item.surface-card:not(.weather-hero):not(.dashboard-weather):not(.coverage-map-card):not(.incident-map-card){
+	width:100%;
+	min-width:0;
+	min-height:56px;
+	height:56px;
+	flex:none;
+	box-sizing:border-box;
+	padding:var(--space-2) 0;
+	display:grid;
+	grid-template-columns:24px minmax(0,1fr) 120px minmax(90px,1fr);
+	grid-template-areas:none;
+	align-items:center;
+	gap:var(--space-2);
+	border:0;
+	border-radius:0;
+	color:inherit;
+	text-align:left;
+	text-decoration:none;
+	transition:background .12s ease;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-main,
+#app-shell .app-frame .dashboard-content .top-risk-identity,
+#app-shell .app-frame .risk-map-details .computed-risk-identity{
+	display:contents;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident .recent-incident-main>*,
+#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident>.risk-chip,
+#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident>time,
+#app-shell .app-frame .dashboard-content .top-risk-list>li>.top-risk-row .top-risk-identity>*,
+#app-shell .app-frame .dashboard-content .top-risk-list>li>.top-risk-row>.risk-chip,
+#app-shell .app-frame .dashboard-content .top-risk-list>li>.top-risk-row>.risk-score,
+#app-shell .app-frame .trends-page .barangay-ranking>li>a>*,
+#app-shell .app-frame .risk-map-details .computed-risk-list>.computed-risk-item.surface-card:not(.weather-hero):not(.dashboard-weather):not(.coverage-map-card):not(.incident-map-card)>*{
+	grid-area:auto;
+	grid-column:auto;
+	grid-row:auto;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-copy,
+#app-shell .app-frame .dashboard-content .risk-name,
+#app-shell .app-frame .trends-page .ranking-copy,
+#app-shell .app-frame .risk-map-details .computed-risk-copy{
+	min-width:0;
+	overflow:hidden;
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-copy .ranking-subtext,
+#app-shell .app-frame .dashboard-content .risk-name .ranking-subtext,
+#app-shell .app-frame .trends-page .ranking-copy .ranking-subtext,
+#app-shell .app-frame .risk-map-details .computed-risk-copy .ranking-subtext{
+	display:block;
+	overflow:hidden;
+	font-size:var(--ui-text-caption);
+	line-height:1.2;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-icon,
+#app-shell .app-frame .dashboard-content .risk-rank,
+#app-shell .app-frame .trends-page .ranking-number,
+#app-shell .app-frame .risk-map-details .computed-risk-rank{
+	width:24px;
+	height:24px;
+	box-sizing:border-box;
+	flex:none;
+	display:grid;
+	place-items:center;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list .risk-chip,
+#app-shell .app-frame .dashboard-content .top-risk-list .risk-chip,
+#app-shell .app-frame .trends-page .barangay-ranking .risk-chip,
+#app-shell .app-frame .risk-map-details .computed-risk-badge{
+	position:relative;
+	width:120px;
+	min-width:120px;
+	max-width:120px;
+	box-sizing:border-box;
+	margin:0;
+	justify-self:center;
+	justify-content:center;
+	text-align:center;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list .risk-chip>i,
+#app-shell .app-frame .dashboard-content .top-risk-list .risk-chip>i,
+#app-shell .app-frame .trends-page .barangay-ranking .risk-chip>i,
+#app-shell .app-frame .risk-map-details .computed-risk-badge>i{
+	position:absolute;
+	left:10px;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list time,
+#app-shell .app-frame .dashboard-content .top-risk-list .ranking-score,
+#app-shell .app-frame .trends-page .barangay-ranking .ranking-score,
+#app-shell .app-frame .risk-map-details .computed-risk-item>.ranking-score{
+	min-width:0;
+	margin:0;
+	justify-self:end;
+	text-align:right;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list time{
+	font-size:var(--ui-text-caption);
+	line-height:1.2;
+	white-space:normal;
+}
+#app-shell .app-frame .dashboard-content .top-risk-list .ranking-score,
+#app-shell .app-frame .trends-page .barangay-ranking .ranking-score,
+#app-shell .app-frame .risk-map-details .computed-risk-item>.ranking-score{
+	white-space:nowrap;
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident:not(:last-child),
+#app-shell .app-frame .dashboard-content .top-risk-list>li:not(:last-child)>.top-risk-row,
+#app-shell .app-frame .trends-page .barangay-ranking>li:not(:last-child)>a,
+#app-shell .app-frame .risk-map-details .computed-risk-list>.computed-risk-item.surface-card:not(.weather-hero):not(.dashboard-weather):not(.coverage-map-card):not(.incident-map-card):not(:last-child){
+	border-bottom:1px solid var(--color-border);
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident:hover,
+#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident:focus-visible,
+#app-shell .app-frame .dashboard-content .top-risk-list>li>.top-risk-row:hover,
+#app-shell .app-frame .dashboard-content .top-risk-list>li>.top-risk-row:focus-visible,
+#app-shell .app-frame .trends-page .barangay-ranking>li>a:hover,
+#app-shell .app-frame .trends-page .barangay-ranking>li>a:focus-visible,
+#app-shell .app-frame .risk-map-details .computed-risk-list>.computed-risk-item.surface-card:not(.weather-hero):not(.dashboard-weather):not(.coverage-map-card):not(.incident-map-card):hover,
+#app-shell .app-frame .risk-map-details .computed-risk-list>.computed-risk-item.surface-card:not(.weather-hero):not(.dashboard-weather):not(.coverage-map-card):not(.incident-map-card):focus-visible{
+	background:var(--color-bg-tint);
+}
+#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident:focus-visible,
+#app-shell .app-frame .dashboard-content .top-risk-list>li>.top-risk-row:focus-visible,
+#app-shell .app-frame .trends-page .barangay-ranking>li>a:focus-visible,
+#app-shell .app-frame .risk-map-details .computed-risk-list>.computed-risk-item.surface-card:not(.weather-hero):not(.dashboard-weather):not(.coverage-map-card):not(.incident-map-card):focus-visible{
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:1px;
+}
+@media(max-width:640px){
+	#app-shell .app-frame .dashboard-content .recent-incident-list>.recent-incident,
+	#app-shell .app-frame .dashboard-content .top-risk-list>li>.top-risk-row,
+	#app-shell .app-frame .trends-page .barangay-ranking>li>a,
+	#app-shell .app-frame .risk-map-details .computed-risk-list>.computed-risk-item.surface-card:not(.weather-hero):not(.dashboard-weather):not(.coverage-map-card):not(.incident-map-card){grid-template-areas:none}
+}

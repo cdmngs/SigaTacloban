@@ -1,0 +1,7 @@
+import { requestJson } from "./client.js?v=2026-11-29-11";
+import { sortBarangays } from "../utils/barangay-sort.js?v=2026-11-29-11";
+
+export async function fetchBarangays() {
+  const result = await requestJson("/barangays");
+  return sortBarangays(result.items);
+}

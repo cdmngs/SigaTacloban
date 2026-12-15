@@ -1,0 +1,28 @@
+.snapshot-status {
+  margin: 0;
+  padding: 8px 14px;
+  color: var(--color-text-muted);
+  font-size: 8px;
+}
+
+.report-empty {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  font-size: 10px;
+}
+
+.report-empty p,
+.report-data-note {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.report-data-note {
+  padding: 8px 14px;
+  border-top: 1px solid var(--color-border);
+}

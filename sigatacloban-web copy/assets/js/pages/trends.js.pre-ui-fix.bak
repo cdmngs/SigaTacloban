@@ -1,0 +1,93 @@
+import { fetchTrends } from "../api/trends.js?v=2026-12-12-11-07";
+import { fetchRiskAreas } from "../api/risk.js?v=2026-12-12-11-07";
+import { loadChartJs, chartBaseOptions, chartColors, chartGradient, describeChart } from "../charts/theme.js?v=2026-12-12-11-07";
+import { downloadCsv } from "../utils/csv.js?v=2026-12-12-11-07";
+import { escapeHtml } from "../utils/dom.js?v=2026-12-12-11-07";
+import { iconSvg } from "../ui/icons.js?v=2026-12-12-11-07";
+import { createEmptyState } from "../ui/empty-state.js?v=2026-12-12-11-07";
+import { createRiskChip } from "../ui/risk-chip.js?v=2026-12-12-11-07";
+
+const styles = ["phase3-pages.css", "trends.css", "phase3-responsive.css"];
+function trendYearOptions(data) {
+  const years = [...new Set((data.availableYears ?? []).map(Number).filter(Number.isInteger))].sort((a, b) => a - b);
+  const selectedYear = data.year;
+  if (selectedYear !== "all" && Number.isInteger(Number(selectedYear)) && !years.includes(Number(selectedYear))) {
+    years.push(Number(selectedYear));
+    years.sort((a, b) => a - b);
+  }
+  return `<option value="all"${selectedYear === "all" ? " selected" : ""}>All time</option>${years.map((year) => `<option value="${year}"${String(year) === selectedYear ? " selected" : ""}>${year}</option>`).join("")}`;
+}
+function ensureStyles() {
+  for (const file of styles) {
+    const id = `phase3-${file}`;
+    if (document.getElementById(id)) continue;
+    const link = document.createElement("link");
+    link.id = id; link.rel = "stylesheet"; link.href = `assets/css/${file}?v=2026-12-12-11-07`; document.head.append(link);
+  }
+}
+function showError(main, retry) {
+  main.innerHTML = `<div class="phase3-page"><div class="query-error" role="alert"><b>Trend data could not be loaded.</b><button type="button" class="button button-primary">Retry</button></div></div>`;
+  main.querySelector("button").addEventListener("click", retry);
+}
+export async function mount(main) {
+  ensureStyles();
+  main.innerHTML = `<div class="phase3-page phase3-loading"><div class="skeleton phase3-title-skeleton"></div><div class="trend-skeleton-kpis">${Array.from({ length: 6 }, () => '<div class="skeleton"></div>').join("")}</div><div class="trend-skeleton-panels"><div class="skeleton"></div><div class="skeleton"></div></div></div>`;
+  await load(main, "latest");
+}
+async function load(main, year) {
+  try {
+    const [trends, areas] = await Promise.all([fetchTrends(year), fetchRiskAreas()]);
+    render(main, trends, areas);
+  } catch (error) {
+    console.error("Unable to load trend data.", error);
+    showError(main, () => load(main, year));
+  }
+}
+function render(main, data, areas) {
+  const kpis = data.kpis ?? {};
+  const points = data.points ?? [];
+  const ranked = areas.filter((area) => area.score != null).sort((a, b) => b.score - a.score).slice(0, 5);
+  const value = (item) => item == null ? "—" : String(item);
+  const money = (item) => item == null ? "—" : new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 }).format(item);
+  const yearLabel = data.yearLabel ?? "All time";
+  const hasPeakMonth = kpis.peak_month != null && String(kpis.peak_month).trim() !== "";
+  main.innerHTML = `<div class="phase3-page trends-page"><header class="phase3-heading"><div><span class="eyebrow">PATTERN INTELLIGENCE</span><h1>Fire risk trends</h1><p>Explore incident frequency and risk estimates for a selected Manila-time data window.</p></div><div class="trends-header-actions"><label class="period-select"><span class="visually-hidden">Trend year</span><select>${trendYearOptions(data)}</select></label><button class="button button-secondary export-csv-button" type="button" ${points.length ? "" : "disabled"}>${iconSvg("file", 14)}Export CSV</button></div></header>
+    <div class="trend-kpis">${[
+      [`Incidents · ${yearLabel}`, value(kpis.incidents), "Manila calendar year", "bad"],
+      ["Avg. risk index", value(kpis.average_risk), "Computed barangays only", "good"],
+      ["Total damage", money(kpis.total_damage_php), "Reported damage", "bad"],
+      ["Casualties", value(kpis.total_casualties), "Injuries and fatalities", "bad"],
+      ["Peak month", hasPeakMonth ? value(kpis.peak_month) : "No incidents recorded", hasPeakMonth ? `${value(kpis.peak_month_incidents)} incidents` : "", "bad"],
+      ["Risk estimate", "—", "No forecast available", "good"],
+    ].map(([label, metric, change, tone]) => `<article class="surface-card trend-kpi trend-${tone}"><small>${escapeHtml(label)}</small><strong>${escapeHtml(metric)}</strong><span>${escapeHtml(change)}</span></article>`).join("")}</div>
+    ${data.includes_mock_fields ? `<p class="trends-data-note">${escapeHtml(data.note || "Some incident fields included in these statistics are mock data.")}</p>` : ""}
+    <div class="trend-charts-grid"><section class="surface-card chart-card trend-line-card"><header class="chart-card-heading"><div><span class="eyebrow">INCIDENT FREQUENCY</span><h2>Monthly incidents</h2></div></header><div class="trend-line-wrap"><canvas aria-label="Monthly incident counts" role="img"></canvas></div>${points.length ? "" : '<div class="trend-empty-state"></div>'}</section>
+      <section class="surface-card barangay-ranking-card"><div class="ranking-heading"><span class="eyebrow">COMPUTED RISK INDEX</span><h2>Barangay ranking</h2></div>${ranked.length ? `<ol class="barangay-ranking">${ranked.map((area, index) => `<li><a href="risk-map.html?area=${encodeURIComponent(area.id)}"><span class="ranking-number">${index + 1}</span><span class="ranking-copy"><b class="ranking-name">${escapeHtml(area.name)}</b><small class="ranking-subtext">Based on ${escapeHtml(area.incidentCount)} incidents, ${area.analysisWindow.start_year}-${area.analysisWindow.end_year}</small></span><b class="ranking-score">${area.score}</b></a></li>`).join("")}</ol>` : '<div class="trend-ranking-empty"></div>'}</section></div></div>`;
+  main.querySelectorAll(".barangay-ranking li>a").forEach((row, index) => {
+    const score = row.querySelector(".ranking-score");
+    if (!score) throw new Error("Trend ranking score element is missing.");
+    score.before(createRiskChip(ranked[index].level));
+  });
+  main.querySelector(".trend-empty-state")?.replaceChildren(createEmptyState("No trend data", "Monthly incident counts will appear here.", "chart"));
+  main.querySelector(".trend-ranking-empty")?.replaceWith(createEmptyState("No barangay ranking", "Barangay rankings appear when risk data is available.", "map"));
+  main.querySelector(".period-select select").addEventListener("change", (event) => { void load(main, event.target.value); });
+  main.querySelector(".export-csv-button").addEventListener("click", () => {
+    if (!points.length) return;
+    downloadCsv(`sigatacloban-trends-${data.year}.csv`, ["Month", "Incidents"], points.map((point) => [point.month, point.incident_count]));
+  });
+  void drawChart(main.querySelector("canvas"), points);
+}
+async function drawChart(canvas, points) {
+  const Chart = await loadChartJs();
+  const summary = points.length
+    ? points.map((point) => `${point.month ?? "Month"}: ${point.incident_count == null ? "unknown" : Number.isFinite(Number(point.incident_count)) ? Number(point.incident_count) : "unavailable"} incidents`).join("; ")
+    : "No monthly incident data is available.";
+  describeChart(canvas, "Monthly incident counts", summary);
+  new Chart(canvas, {
+    type: "line",
+    data: { labels: points.map((point) => point.month), datasets: [
+      { label: "Incidents", data: points.map((point) => point.incident_count), borderColor: chartColors.brandAccent, backgroundColor: (context) => chartGradient(context, chartColors.brandAccent, 0.12), fill: true, tension: 0.33, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 4 },
+    ] },
+    options: { ...chartBaseOptions, plugins: { ...chartBaseOptions.plugins, legend: { display: false } }, scales: { ...chartBaseOptions.scales, y: { ...chartBaseOptions.scales.y, beginAtZero: true } } },
+  });
+}

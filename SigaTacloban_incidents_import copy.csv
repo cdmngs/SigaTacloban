@@ -1,0 +1,169 @@
+incident_id,date,time,barangay,fire_class,severity,cause,response_time_min,latitude,longitude,injured,fatalities,damage_php,alarm_status,notes,cause_is_mock,response_is_mock,coords_are_mock
+TAC-2016-001,2016-01-01,00:19,Brgy. 56,Residential,Moderate,LPG leak,10,11.23795,125.00652,0,0,10821864,1st Alarm,,1,1,1
+TAC-2016-002,2016-01-24,03:25,Brgy. 13,Mixed,High,Under investigation,10,11.24614,125.00551,0,0,28662198.94,2nd Alarm,,1,1,1
+TAC-2016-003,2016-02-06,22:55,Brgy. 44,Educational,Moderate,Electrical short circuit,7,11.24548,125.00494,0,0,1778013,1st Alarm,,1,1,1
+TAC-2016-004,2016-02-16,21:14,Brgy. 44,Educational,High,Electrical short circuit,6,11.24446,125.00184,0,0,15962766.32,2nd Alarm,,1,1,1
+TAC-2016-005,2016-03-07,14:40,Brgy. 91,Residential,Low,Under investigation,5,11.23569,124.99299,0,0,50000,1st Alarm,,1,1,1
+TAC-2016-006,2016-04-05,13:14,Brgy. 91,Residential,Moderate,Unattended cooking,4,11.23483,124.99314,1,0,550000,1st Alarm,,1,1,1
+TAC-2016-007,2016-05-02,04:00,Brgy. 96,Residential,Moderate,Cigarette butt,7,11.25586,124.97983,0,0,1955000,1st Alarm,,1,1,1
+TAC-2016-008,2016-05-14,13:49,Brgy. 110,Storage,Moderate,Electrical short circuit,6,11.21846,125.0144,0,0,5000000,1st Alarm,,1,1,1
+TAC-2016-009,2016-05-25,04:58,Brgy. 78,Residential,High,Faulty appliance,7,11.22725,125.00978,0,4,345610,1st Alarm,,1,1,1
+TAC-2016-010,2016-06-01,11:48,Brgy. 95A,Residential,Moderate,Unattended cooking,12,11.25646,124.98526,0,0,368700,1st Alarm,,1,1,1
+TAC-2016-011,2016-09-29,03:55,Brgy. 59A,Residential,Low,Electrical short circuit,6,11.23062,125.01372,0,0,55000,1st Alarm,,1,1,1
+TAC-2016-012,2016-10-01,05:01,Brgy. 86,Storage,Moderate,Under investigation,9,11.235,125.01965,0,0,25845904,1st Alarm,,1,1,1
+TAC-2016-013,2016-10-02,09:30,Brgy. 43A,Residential,Moderate,Electrical short circuit,8,11.24535,125.00458,0,0,900000,1st Alarm,,1,1,1
+TAC-2016-014,2016-10-03,23:15,Brgy. 74,Educational,Moderate,Electrical short circuit,10,11.2497,124.99667,0,0,600000,1st Alarm,,1,1,1
+TAC-2016-015,2016-12-28,12:10,Brgy. 83A,Residential,Moderate,Electrical short circuit,5,11.24146,125.01916,0,0,300000,1st Alarm,,1,1,1
+TAC-2017-001,2017-05-23,03:33,Brgy. 97,Vehicular,Moderate,Overheated engine,9,11.25608,124.98062,0,0,500000,1st Alarm,,1,1,1
+TAC-2017-002,2017-07-12,04:50,Brgy. 39,Residential,Moderate,Unattended cooking,8,11.24416,125.00297,0,0,3610380,1st Alarm,,1,1,1
+TAC-2017-003,2017-07-12,21:05,Brgy. 109,Residential,Moderate,Under investigation,10,11.22204,125.00951,0,0,1059000,1st Alarm,Barangay inferred from place name,1,1,1
+TAC-2017-004,2017-10-07,13:23,Brgy. 91,Commercial,Low,Under investigation,5,11.23228,124.99575,0,0,80000,1st Alarm,,1,1,1
+TAC-2017-005,2017-11-16,16:15,Brgy. 95,Residential,Low,Under investigation,12,11.25533,124.98174,0,0,30000,1st Alarm,,1,1,1
+TAC-2018-001,2018-01-02,08:16,Unknown,Commercial,Moderate,Unattended cooking,6,11.24703,125.00517,0,0,2545162,1st Alarm,Barangay not stated in letter,1,1,1
+TAC-2018-002,2018-02-02,20:45,Brgy. 84,Vehicular,Low,Fuel leak,6,11.23931,125.01588,0,0,10000,1st Alarm,,1,1,1
+TAC-2018-003,2018-02-10,23:00,Brgy. 92,Industrial,Low,Electrical short circuit,8,11.23181,124.99111,0,0,25000,1st Alarm,,1,1,1
+TAC-2018-004,2018-02-11,02:27,Brgy. 108,Residential,Low,Electrical short circuit,7,11.2677,124.97833,0,0,25000,1st Alarm,,1,1,1
+TAC-2018-005,2018-02-13,15:49,Brgy. 109A,Residential,Low,Under investigation,9,11.21618,125.00898,0,0,65000,1st Alarm,,1,1,1
+TAC-2018-006,2018-02-25,01:55,Brgy. 93,Storage,Moderate,Under investigation,14,11.23353,124.99073,0,0,323150,1st Alarm,,1,1,1
+TAC-2018-007,2018-03-08,19:23,Brgy. 96,Residential,Low,Candle / open flame,7,11.25511,124.98558,0,0,50000,1st Alarm,,1,1,1
+TAC-2018-008,2018-03-23,16:31,Brgy. 72,Vehicular,Low,Overheated engine,12,11.25077,124.9899,0,0,5000,1st Alarm,,1,1,1
+TAC-2018-009,2018-03-23,17:20,Brgy. 93,Educational,Low,Electrical short circuit,11,11.23563,124.99185,0,0,20000,1st Alarm,,1,1,1
+TAC-2018-010,2018-04-08,06:25,Brgy. 34,Residential,Moderate,Faulty appliance,13,11.24118,124.99969,0,0,1120700,1st Alarm,,1,1,1
+TAC-2018-011,2018-04-23,14:46,Brgy. 101,Vehicular,Low,Under investigation,12,11.26042,124.9732,0,0,1000,1st Alarm,,1,1,1
+TAC-2018-012,2018-05-02,07:08,Brgy. 34,Commercial,Low,Under investigation,13,11.24543,125.0064,0,0,,1st Alarm,Damage recorded as N/A,1,1,1
+TAC-2018-013,2018-05-12,08:19,Brgy. 110,Residential,Moderate,Electrical short circuit,5,11.21875,125.00961,0,0,546640,1st Alarm,,1,1,1
+TAC-2018-014,2018-05-24,17:21,Brgy. 32,Commercial,Low,Electrical short circuit,10,11.24715,125.0071,0,0,5000,1st Alarm,,1,1,1
+TAC-2018-015,2018-06-09,21:30,Brgy. 20,Residential,High,Unattended cooking,19,11.24585,125.0006,0,0,4020000,2nd Alarm,,1,1,1
+TAC-2018-016,2018-06-27,09:32,Brgy. 109,Residential,Moderate,Electrical short circuit,9,11.22371,125.01213,0,0,220000,1st Alarm,,1,1,1
+TAC-2018-017,2018-08-16,13:15,Brgy. 63,Residential,Low,Electrical short circuit,3,11.22733,125.01074,0,0,50000,1st Alarm,,1,1,1
+TAC-2018-018,2018-08-18,01:08,Brgy. 50A,Vehicular,Moderate,Fuel leak,7,11.24485,125.00334,0,0,188061.61,1st Alarm,,1,1,1
+TAC-2018-019,2018-09-14,02:55,Brgy. 59,Commercial,Moderate,Unattended cooking,6,11.22831,125.0131,0,0,13979770.5,1st Alarm,,1,1,1
+TAC-2018-020,2018-09-16,04:22,Brgy. 109A,Residential,Moderate,Electrical short circuit,9,11.21701,125.01588,0,0,407200,1st Alarm,,1,1,1
+TAC-2018-021,2018-09-22,14:22,Brgy. 62B,Residential,Moderate,Unattended cooking,8,11.23428,125.00697,0,0,900000,1st Alarm,,1,1,1
+TAC-2018-022,2018-10-13,08:34,Brgy. 110,Industrial,Moderate,Electrical short circuit,13,11.2185,125.01403,0,0,1400000,1st Alarm,,1,1,1
+TAC-2018-023,2018-10-31,05:10,Brgy. 42,Vehicular,Low,Electrical short circuit,3,11.24645,125.00126,0,0,10000,1st Alarm,,1,1,1
+TAC-2018-024,2018-11-13,03:06,Brgy. 46,Residential,High,Electrical short circuit,4,11.24102,125.00164,1,0,4500000,1st Alarm,,1,1,1
+TAC-2018-025,2018-11-16,21:35,Brgy. 42,Residential,High,Cigarette butt,8,11.24778,125.00399,1,0,2250000,2nd Alarm,,1,1,1
+TAC-2018-026,2018-11-27,19:10,Brgy. 91,Vehicular,Low,Overheated engine,5,11.23838,124.99627,0,0,5000,1st Alarm,,1,1,1
+TAC-2018-027,2018-11-27,19:14,Brgy. 109,Residential,Moderate,Under investigation,10,11.22338,125.0138,0,0,400000,1st Alarm,,1,1,1
+TAC-2018-028,2018-12-07,19:23,Brgy. 71,Vehicular,Low,Electrical short circuit,7,11.24771,124.9893,0,0,50000,1st Alarm,,1,1,1
+TAC-2018-029,2018-12-24,14:22,Brgy. 91,Commercial,Low,Electrical short circuit,8,11.23163,124.99454,0,0,10000,1st Alarm,,1,1,1
+TAC-2018-030,2018-12-29,11:02,Brgy. 92,Vehicular,Moderate,Electrical short circuit,7,11.23554,124.99469,1,0,300000,1st Alarm,,1,1,1
+TAC-2019-001,2019-01-25,04:17,Brgy. 75,Storage,Moderate,Electrical short circuit,4,11.22991,125.01291,0,0,500000,1st Alarm,,1,1,1
+TAC-2019-002,2019-02-19,08:41,Brgy. 39,Residential,Low,Electrical short circuit,8,11.24647,125.00153,0,0,80000,1st Alarm,,1,1,1
+TAC-2019-003,2019-02-21,21:42,Brgy. 17,Commercial,Moderate,Faulty appliance,4,11.24329,125.00002,0,0,26456899,1st Alarm,,1,1,1
+TAC-2019-004,2019-03-02,22:59,Brgy. 97,Vehicular,High,Under investigation,5,11.2546,124.98054,5,1,120000,1st Alarm,,1,1,1
+TAC-2019-005,2019-03-04,01:00,Brgy. 99,Commercial,Moderate,Faulty appliance,7,11.25897,124.98216,0,0,505000,1st Alarm,,1,1,1
+TAC-2019-006,2019-03-06,15:32,Brgy. 75,Residential,Moderate,Unattended cooking,6,11.22833,125.00717,0,0,1444000,1st Alarm,,1,1,1
+TAC-2019-007,2019-03-25,02:15,Brgy. 106,Vehicular,Low,Electrical short circuit,8,11.26222,124.98041,0,0,30000,1st Alarm,,1,1,1
+TAC-2019-008,2019-04-01,16:29,Brgy. 79,Residential,Moderate,Candle / open flame,7,11.22953,125.00643,0,0,150000,1st Alarm,,1,1,1
+TAC-2019-009,2019-04-06,16:06,Brgy. 36,Residential,Moderate,Cigarette butt,7,11.24392,125.00387,0,0,120000,1st Alarm,,1,1,1
+TAC-2019-010,2019-04-30,16:00,Brgy. 47,Residential,Low,Electrical short circuit,5,11.24032,124.99956,0,0,1000,1st Alarm,,1,1,1
+TAC-2019-011,2019-05-29,18:35,Brgy. 99,Storage,Moderate,Under investigation,7,11.25353,124.98453,0,0,500000,1st Alarm,,1,1,1
+TAC-2019-012,2019-07-13,08:09,Brgy. 43B,Educational,Moderate,Faulty appliance,5,11.24338,125.00289,0,0,105771.66,1st Alarm,,1,1,1
+TAC-2019-013,2019-07-30,11:05,Brgy. 37A,Residential,Low,Electrical short circuit,4,11.24073,125.00668,0,0,60000,1st Alarm,,1,1,1
+TAC-2019-014,2019-08-20,16:39,Brgy. 39,Residential,Low,Electrical short circuit,11,11.24758,125.00736,0,0,11500,1st Alarm,,1,1,1
+TAC-2019-015,2019-08-23,15:05,Brgy. 74,Residential,Moderate,Candle / open flame,12,11.24508,124.99317,0,0,100000,1st Alarm,,1,1,1
+TAC-2019-016,2019-10-14,12:40,Brgy. 95A,Vehicular,Low,Electrical short circuit,7,11.25674,124.98545,0,0,43000,1st Alarm,,1,1,1
+TAC-2019-017,2019-10-23,17:46,Brgy. 77,Assembly,Very high,Under investigation,10,11.2262,125.00924,0,0,803006080,Task Force Alpha,Outlier damage amount (verify with BFP),1,1,1
+TAC-2019-018,2019-11-02,11:10,Brgy. 37,Residential,High,Under investigation,7,11.2446,125.00316,6,0,905000,2nd Alarm,,1,1,1
+TAC-2019-019,2019-12-12,14:29,Brgy. 51,Residential,Moderate,Under investigation,7,11.24299,125.00307,0,0,200000,1st Alarm,,1,1,1
+TAC-2019-020,2019-12-16,14:30,Brgy. 105,Educational,Low,Under investigation,8,11.26652,124.9792,0,0,40000,1st Alarm,,1,1,1
+TAC-2019-021,2019-12-24,20:57,Brgy. 66,Residential,High,Unattended cooking,5,11.25171,125.00172,5,1,200000,2nd Alarm,,1,1,1
+TAC-2019-022,2019-12-28,18:35,Brgy. 103,Residential,Low,Electrical short circuit,8,11.25814,124.97145,0,0,40000,1st Alarm,,1,1,1
+TAC-2020-001,2020-02-03,08:00,Brgy. 92,Commercial,Low,Faulty appliance,4,11.23236,124.99224,0,0,50000,1st Alarm,,1,1,1
+TAC-2020-002,2020-02-04,07:17,Brgy. 92,Residential,Low,Under investigation,14,11.2383,124.98968,0,0,45000,1st Alarm,,1,1,1
+TAC-2020-003,2020-02-28,15:36,Brgy. 63,Commercial,Moderate,Electrical short circuit,3,11.2314,125.00628,0,0,100000,1st Alarm,,1,1,1
+TAC-2020-004,2020-03-01,11:45,Brgy. 3,Residential,Low,Unattended cooking,7,11.24006,125.00444,0,0,48000,1st Alarm,,1,1,1
+TAC-2020-005,2020-03-04,02:59,Brgy. 82,Residential,Moderate,Cigarette butt,6,11.22632,125.00896,0,0,500000,1st Alarm,,1,1,1
+TAC-2020-006,2020-04-05,03:43,Brgy. 33,Residential,Moderate,Electrical short circuit,8,11.24143,125.0014,0,0,1000000,1st Alarm,,1,1,1
+TAC-2020-007,2020-05-19,12:45,Brgy. 59,Residential,Low,Electrical short circuit,10,11.22975,125.01198,0,0,50000,1st Alarm,,1,1,1
+TAC-2020-008,2020-06-21,18:49,Brgy. 99,Storage,Moderate,Cigarette butt,8,11.25596,124.97892,0,0,500000,1st Alarm,,1,1,1
+TAC-2020-009,2020-07-31,09:20,Brgy. 88,Vehicular,Low,Fuel leak,10,11.23785,125.02094,0,0,50000,1st Alarm,,1,1,1
+TAC-2020-010,2020-08-27,12:50,Brgy. 87,Residential,Moderate,Unattended cooking,8,11.23746,125.01925,1,0,10000,1st Alarm,,1,1,1
+TAC-2020-011,2020-09-06,20:07,Brgy. 62,Residential,Moderate,Unattended cooking,7,11.23453,125.01086,0,0,1670000,1st Alarm,,1,1,1
+TAC-2020-012,2020-10-23,08:35,Brgy. 87,Industrial,Moderate,Electrical short circuit,13,11.23736,125.0162,0,0,500000,1st Alarm,,1,1,1
+TAC-2020-013,2020-10-27,23:04,Brgy. 94A,Vehicular,Low,Overheated engine,6,11.25508,124.98019,0,0,50000,1st Alarm,,1,1,1
+TAC-2020-014,2020-11-13,10:30,Brgy. 65,Residential,Moderate,Cigarette butt,5,11.2319,125.00625,0,0,100000,1st Alarm,,1,1,1
+TAC-2020-015,2020-12-16,08:03,Brgy. 78,Residential,Low,Cigarette butt,22,11.22333,125.00581,0,0,50000,1st Alarm,,1,1,1
+TAC-2021-001,2021-01-05,07:33,Brgy. 110,Vehicular,Low,Fuel leak,7,11.21878,125.01538,0,0,50000,1st Alarm,,1,1,1
+TAC-2021-002,2021-02-15,12:35,Brgy. 2,Residential,Moderate,Unattended cooking,6,11.24464,125.00306,0,0,515000,1st Alarm,,1,1,1
+TAC-2021-003,2021-04-19,08:37,Brgy. 74,Commercial,High,Electrical short circuit,9,11.25287,124.99404,1,0,12000000,2nd Alarm,,1,1,1
+TAC-2021-004,2021-05-01,11:15,Brgy. 96,Residential,Moderate,Under investigation,7,11.25512,124.97976,0,0,2733500,1st Alarm,,1,1,1
+TAC-2021-005,2021-05-14,16:01,Brgy. 97,Vehicular,Low,Overheated engine,13,11.25892,124.97823,0,0,45000,1st Alarm,,1,1,1
+TAC-2021-006,2021-06-04,10:15,Brgy. 91,Residential,Moderate,Electrical short circuit,8,11.23125,124.98968,0,0,300000,1st Alarm,Barangay inferred from place name,1,1,1
+TAC-2021-007,2021-06-08,07:22,Brgy. 49,Educational,High,Faulty appliance,10,11.24718,125.00027,0,0,11976314.09,2nd Alarm,,1,1,1
+TAC-2021-008,2021-06-21,11:14,Brgy. 59A,Residential,Moderate,Electrical short circuit,3,11.228,125.00877,0,0,200000,1st Alarm,,1,1,1
+TAC-2021-009,2021-06-26,16:05,Brgy. 95,Vehicular,Low,Overheated engine,8,11.25749,124.98138,0,0,44000,1st Alarm,,1,1,1
+TAC-2021-010,2021-07-29,11:46,Brgy. 79,Residential,Moderate,LPG leak,3,11.2277,125.00919,0,0,1200000,1st Alarm,,1,1,1
+TAC-2021-011,2021-08-05,05:09,Brgy. 85,Residential,Moderate,Under investigation,8,11.24056,125.01792,0,0,330000,1st Alarm,,1,1,1
+TAC-2021-012,2021-08-09,19:00,Brgy. 6,Residential,Moderate,LPG leak,7,11.24693,125.00199,0,0,300000,1st Alarm,,1,1,1
+TAC-2021-013,2021-08-14,14:58,Unknown,Vehicular,Low,Overheated engine,9,11.24695,125.00166,0,0,44000,1st Alarm,Barangay not stated in letter,1,1,1
+TAC-2021-014,2021-08-20,07:18,Brgy. 92,Residential,Low,Unattended cooking,11,11.23798,124.99097,0,0,50000,1st Alarm,,1,1,1
+TAC-2021-015,2021-08-29,15:18,Brgy. 77,Miscellaneous,Low,Under investigation,9,11.22569,125.00801,0,0,5000,1st Alarm,,1,1,1
+TAC-2021-016,2021-09-24,13:12,Brgy. 99,Ship,Low,Engine room overheating,11,11.25487,124.98409,0,0,10000,1st Alarm,,1,1,1
+TAC-2021-017,2021-09-27,03:00,Brgy. 91,Residential,Low,Electrical short circuit,15,11.23881,124.99535,0,0,60000,1st Alarm,,1,1,1
+TAC-2021-018,2021-10-10,01:35,Brgy. 92,Residential,Moderate,Candle / open flame,8,11.23275,124.98962,0,0,300000,1st Alarm,,1,1,1
+TAC-2021-019,2021-11-25,14:10,Brgy. 105,Residential,Moderate,Candle / open flame,8,11.26331,124.97686,0,0,185000,1st Alarm,,1,1,1
+TAC-2021-020,2021-12-31,11:02,Brgy. 71,Residential,Moderate,Faulty appliance,12,11.25088,124.99211,0,0,500000,1st Alarm,,1,1,1
+TAC-2022-001,2022-02-23,08:15,Brgy. 62,Residential,High,Electrical short circuit,6,11.23053,125.01345,1,1,2600000,1st Alarm,,1,1,1
+TAC-2022-002,2022-04-10,10:26,Unknown,Commercial,Moderate,Electrical short circuit,10,11.24363,125.00459,0,0,1895627.97,1st Alarm,Barangay not stated in letter,1,1,1
+TAC-2022-003,2022-04-19,08:22,Brgy. 74,Residential,Moderate,Unattended cooking,9,11.25092,124.99319,0,0,975119.56,1st Alarm,,1,1,1
+TAC-2022-004,2022-04-28,10:21,Brgy. 79,Residential,Moderate,Unattended cooking,7,11.2226,125.01296,0,0,100000,1st Alarm,,1,1,1
+TAC-2022-005,2022-05-28,09:00,Brgy. 77,Residential,High,Unattended cooking,8,11.22752,125.00871,2,2,1100000,1st Alarm,,1,1,1
+TAC-2022-006,2022-06-19,05:04,Brgy. 36A,Commercial,Low,Under investigation,8,11.2447,125.00327,0,0,1000,1st Alarm,,1,1,1
+TAC-2022-007,2022-07-19,13:09,Brgy. 74,Vehicular,Moderate,Under investigation,5,11.24927,124.99691,0,0,100000,1st Alarm,,1,1,1
+TAC-2022-008,2022-07-22,20:04,Brgy. 78,Storage,Moderate,Under investigation,14,11.22959,125.01071,0,0,500000,1st Alarm,,1,1,1
+TAC-2022-009,2022-07-31,17:03,Brgy. 62B,Residential,Low,Electrical short circuit,10,11.22933,125.00948,0,0,5000,1st Alarm,,1,1,1
+TAC-2022-010,2022-12-15,11:02,Brgy. 48,Residential,High,Cigarette butt,7,11.24783,125.00621,0,1,170000,1st Alarm,,1,1,1
+TAC-2023-001,2023-01-04,07:10,Brgy. 36A,Residential,Low,Unattended cooking,10,11.2405,125.00471,0,0,30000,1st Alarm,,1,1,1
+TAC-2023-002,2023-02-24,13:57,Brgy. 6,Residential,Low,Unattended cooking,6,11.24611,125.00459,0,0,55000,1st Alarm,,1,1,1
+TAC-2023-003,2023-04-13,17:38,Brgy. 93,Educational,Moderate,Under investigation,7,11.23196,124.99632,0,0,864000,1st Alarm,Barangay inferred from place name,1,1,1
+TAC-2023-004,2023-04-24,18:10,Brgy. 89,Residential,Moderate,Cigarette butt,14,11.23868,125.02048,0,0,300000,1st Alarm,,1,1,1
+TAC-2023-005,2023-05-29,13:17,Brgy. 42,Residential,High,Electrical short circuit,5,11.24241,125.00196,0,0,1000000,2nd Alarm,,1,1,1
+TAC-2023-006,2023-06-26,12:28,Brgy. 110,Residential,Low,Under investigation,12,11.21772,125.01235,0,0,24000,Fire out upon arrival,,1,1,1
+TAC-2023-007,2023-07-06,00:45,Brgy. 110,Residential,Low,Electrical short circuit,7,11.21865,125.00871,0,0,45000,Fire out upon arrival,Barangay inferred from place name,1,1,1
+TAC-2023-008,2023-07-19,10:19,Brgy. 93,Industrial,Low,Under investigation,9,11.23425,124.99573,0,0,50000,1st Alarm,,1,1,1
+TAC-2023-009,2023-08-16,14:25,Brgy. 33,Residential,Low,Electrical short circuit,8,11.24609,125.00661,0,0,50000,1st Alarm,,1,1,1
+TAC-2023-010,2023-08-18,09:54,Brgy. 103,Residential,Moderate,Unattended cooking,7,11.26293,124.96998,0,0,300000,1st Alarm,,1,1,1
+TAC-2023-011,2023-09-11,16:35,Brgy. 43,Residential,High,Electrical short circuit,12,11.24368,125.00364,0,0,750000,2nd Alarm,,1,1,1
+TAC-2023-012,2023-09-23,13:55,Brgy. 25,Vehicular,Low,Overheated engine,6,11.24771,125.00445,0,0,50000,1st Alarm,,1,1,1
+TAC-2023-013,2023-09-30,12:00,Brgy. 62B,Residential,Low,Under investigation,8,11.22741,125.00614,0,0,75000,1st Alarm,,1,1,1
+TAC-2023-014,2023-12-18,15:04,Brgy. 92,Residential,Moderate,Cigarette butt,5,11.23131,124.99262,0,0,500000,1st Alarm,,1,1,1
+TAC-2024-001,2024-01-19,12:44,Brgy. 104,Residential,Moderate,Under investigation,4,11.26283,124.97518,1,0,700000,1st Alarm,,1,1,1
+TAC-2024-002,2024-02-03,09:09,Brgy. 99,Residential,Moderate,Electrical short circuit,5,11.2524,124.98044,1,0,200000,1st Alarm,,1,1,1
+TAC-2024-003,2024-02-29,15:35,Brgy. 99,Residential,Low,Cigarette butt,7,11.25927,124.97943,0,0,10000,1st Alarm,,1,1,1
+TAC-2024-004,2024-03-20,04:03,Brgy. 51,Residential,Moderate,Electrical short circuit,8,11.24326,125.00871,1,0,870000,1st Alarm,,1,1,1
+TAC-2024-005,2024-03-22,11:09,Brgy. 110,Commercial,Low,Electrical short circuit,5,11.22279,125.00854,0,0,50000,1st Alarm,,1,1,1
+TAC-2024-006,2024-08-14,17:54,Brgy. 71,Commercial,Moderate,Electrical short circuit,11,11.252,124.99008,0,0,300000,1st Alarm,,1,1,1
+TAC-2024-007,2024-09-18,05:30,Brgy. 92,Storage,Moderate,Under investigation,4,11.23308,124.99623,0,0,100000,1st Alarm,,1,1,1
+TAC-2024-008,2024-09-19,23:59,Brgy. 88,Residential,Moderate,Electrical short circuit,10,11.23915,125.0229,0,0,300000,1st Alarm,,1,1,1
+TAC-2024-009,2024-10-06,00:51,Brgy. 25,Vehicular,Low,Under investigation,9,11.24212,125.00601,0,0,10000,1st Alarm,,1,1,1
+TAC-2024-010,2024-10-23,11:43,Brgy. 62B,Residential,Low,Electrical short circuit,5,11.22712,125.01185,0,0,30000,1st Alarm,,1,1,1
+TAC-2024-011,2024-10-30,01:29,Brgy. 62B,Residential,Moderate,Electrical short circuit,7,11.23074,125.01382,0,0,750000,1st Alarm,,1,1,1
+TAC-2024-012,2024-10-30,01:57,Brgy. 109A,Residential,Low,Unattended cooking,11,11.21696,125.01528,0,0,50000,1st Alarm,,1,1,1
+TAC-2024-013,2024-11-12,23:52,Brgy. 98,Residential,Moderate,Unattended cooking,7,11.25957,124.9859,3,0,100000,1st Alarm,,1,1,1
+TAC-2024-014,2024-11-15,00:14,Brgy. 91,Residential,Low,LPG leak,5,11.23176,124.99584,0,0,20000,1st Alarm,,1,1,1
+TAC-2024-015,2024-11-15,11:08,Brgy. 103,Residential,Low,Electrical short circuit,6,11.26064,124.97281,0,0,30000,1st Alarm,,1,1,1
+TAC-2024-016,2024-11-18,15:40,Brgy. 88,Residential,Moderate,Electrical short circuit,11,11.23553,125.02195,0,0,120000,1st Alarm,,1,1,1
+TAC-2024-017,2024-11-24,04:00,Brgy. 103,Residential,Low,Candle / open flame,9,11.26174,124.97501,0,0,500,1st Alarm,,1,1,1
+TAC-2024-018,2024-11-26,10:34,Brgy. 80,Residential,Moderate,Unattended cooking,6,11.22258,125.00771,0,0,500000,1st Alarm,,1,1,1
+TAC-2025-001,2025-01-26,03:35,Brgy. 110,Industrial,Low,Electrical short circuit,6,11.21633,125.01535,0,0,30000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-002,2025-02-12,15:42,Brgy. 52,Residential,Moderate,Under investigation,5,11.24274,125.00317,0,0,100000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-003,2025-02-14,18:30,Brgy. 95A,Residential,Low,Under investigation,18,11.25307,124.97971,0,0,10000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-004,2025-02-17,07:48,Brgy. 39,Residential,High,Electrical short circuit,9,11.24105,125.0009,0,0,3000000,2nd Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-005,2025-02-22,11:22,Brgy. 24P,Storage,Low,Under investigation,8,11.2401,125.00194,0,0,10000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-006,2025-03-07,11:30,Brgy. 71,Vehicular,Low,Overheated engine,,11.24844,124.99568,0,0,10000,Unresponded,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-007,2025-03-11,06:22,Brgy. 79,Storage,Moderate,Under investigation,6,11.22706,125.00823,1,0,800000,1st Alarm,"Year typo in letter (""2205"") corrected to 2025",1,1,1
+TAC-2025-008,2025-04-23,18:08,Brgy. 42,Vehicular,Moderate,Overheated engine,8,11.24529,125.00222,1,0,3000,1st Alarm,Barangay inferred from place name,1,1,1
+TAC-2025-009,2025-05-07,03:25,Brgy. 77,Commercial,Moderate,Under investigation,4,11.22572,125.0113,0,0,200000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-010,2025-06-14,12:54,Brgy. 110,Residential,Low,Faulty appliance,5,11.21921,125.01004,0,0,10000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-011,2025-07-19,11:10,Brgy. 37,Commercial,Moderate,Electrical short circuit,7,11.24735,125.00611,0,0,2000000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-012,2025-07-21,22:52,Brgy. 96,Commercial,Moderate,Unattended cooking,5,11.25527,124.98042,0,0,500000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-013,2025-07-31,12:06,Brgy. 97,Residential,Moderate,Electrical short circuit,7,11.25626,124.98153,0,0,684000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-014,2025-08-15,08:13,Brgy. 69,Ship,Moderate,Engine room overheating,5,11.25155,125.00179,1,0,500000,1st Alarm,,1,1,1
+TAC-2025-015,2025-08-25,05:19,Brgy. 59,Residential,Low,Electrical short circuit,6,11.22849,125.00999,0,0,25000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-016,2025-09-30,18:40,Brgy. 45,Residential,Moderate,Candle / open flame,9,11.24374,125.00301,0,0,1050000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-017,2025-10-28,01:40,Brgy. 97,Vehicular,Low,Electrical short circuit,6,11.25268,124.97873,0,0,30000,Late reported,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-018,2025-12-03,14:52,Brgy. 79,Residential,Low,Electrical short circuit,6,11.22983,125.00815,0,0,40000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1
+TAC-2025-019,2025-12-25,08:45,Brgy. 106,Vehicular,Low,Overheated engine,12,11.26446,124.97917,0,0,10000,1st Alarm,Casualties N/A in letter (treated as 0),1,1,1

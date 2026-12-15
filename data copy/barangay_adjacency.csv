@@ -1,0 +1,139 @@
+barangay_id,barangay_name,neighbor_ids,neighbor_names,adjacency_source
+1,Brgy. 2,3|6|33,Libertad|Brgy. 6A|Brgy. 25,shared_border
+2,Nula-tula,14|91|112|138,Brgy. 104|Brgy. 74|Brgy. 94|Brgy. 94A,shared_border
+3,Libertad,1|4|8|20|121|136,Brgy. 2|Brgy. 5|Brgy. 8|Brgy. 13|Brgy. 5A|Brgy. 8A,shared_border
+4,Brgy. 5,3|5|6|8|121,Libertad|Brgy. 6|Brgy. 6A|Brgy. 8|Brgy. 5A,shared_border
+5,Brgy. 6,4|6|8|22|33|136,Brgy. 5|Brgy. 6A|Brgy. 8|Brgy. 15|Brgy. 25|Brgy. 8A,shared_border
+6,Brgy. 6A,1|4|5|33,Brgy. 2|Brgy. 5|Brgy. 6|Brgy. 25,shared_border
+7,Brgy. 7,22|24|25|28|29,Brgy. 15|Brgy. 17|Brgy. 18|Brgy. 21|Brgy. 21A,shared_border
+8,Brgy. 8,3|4|5|121|136,Libertad|Brgy. 5|Brgy. 6|Brgy. 5A|Brgy. 8A,shared_border
+9,Brgy. 100,12|13|111|117,Brgy. 103|Brgy. 103A|Brgy. 93|Brgy. 99,shared_border
+10,Brgy. 101,11|16|17|18,Brgy. 102|Brgy. 106|Brgy. 107|Brgy. 108,shared_border
+11,Brgy. 102,10|18,Brgy. 101|Brgy. 108,shared_border
+12,Brgy. 103,9|13|14|19|47|117,Brgy. 100|Brgy. 103A|Brgy. 104|Brgy. 12|Brgy. 37A|Brgy. 99,shared_border
+13,Brgy. 103A,9|12,Brgy. 100|Brgy. 103,shared_border
+14,Brgy. 104,2|12|109|138,Nula-tula|Brgy. 103|Brgy. 91|Brgy. 94A,shared_border
+15,Brgy. 105,16|115|116,Brgy. 106|Brgy. 97|Brgy. 98,shared_border
+16,Brgy. 106,10|15|17,Brgy. 101|Brgy. 105|Brgy. 107,shared_border
+17,Brgy. 107,10|16|18,Brgy. 101|Brgy. 106|Brgy. 108,shared_border
+18,Brgy. 108,10|11|17,Brgy. 101|Brgy. 102|Brgy. 107,shared_border
+19,Brgy. 12,12|47|138,Brgy. 103|Brgy. 37A|Brgy. 94A,shared_border
+20,Brgy. 13,3|21|23|46,Libertad|Brgy. 14|Brgy. 16|Brgy. 37,shared_border
+21,Brgy. 14,20|22|24|136,Brgy. 13|Brgy. 15|Brgy. 17|Brgy. 8A,shared_border
+22,Brgy. 15,5|7|21|25|33,Brgy. 6|Brgy. 7|Brgy. 14|Brgy. 18|Brgy. 25,shared_border
+23,Brgy. 16,20|24|26|46,Brgy. 13|Brgy. 17|Brgy. 19|Brgy. 37,shared_border
+24,Brgy. 17,7|21|23|27,Brgy. 7|Brgy. 14|Brgy. 16|Brgy. 20,shared_border
+25,Brgy. 18,7|22|29|34,Brgy. 7|Brgy. 15|Brgy. 21A|Brgy. 26,shared_border
+26,Brgy. 19,23|27|30|50,Brgy. 16|Brgy. 20|Brgy. 22|Brgy. 40,shared_border
+27,Brgy. 20,24|26|28|31|137,Brgy. 17|Brgy. 19|Brgy. 21|Brgy. 23|Brgy. 23A,shared_border
+28,Brgy. 21,7|27|29|32,Brgy. 7|Brgy. 20|Brgy. 21A|Brgy. 24,shared_border
+29,Brgy. 21A,7|25|28|32|36,Brgy. 7|Brgy. 18|Brgy. 21|Brgy. 24|Brgy. 28,shared_border
+30,Brgy. 22,26|31|51|53,Brgy. 19|Brgy. 23|Brgy. 41|Brgy. 43,shared_border
+31,Brgy. 23,27|30|57|137,Brgy. 20|Brgy. 22|Brgy. 44A|Brgy. 23A,shared_border
+32,Brgy. 24,28|29|40|58|137,Brgy. 21|Brgy. 21A|Brgy. 32|Brgy. 45|Brgy. 23A,shared_border
+33,Brgy. 25,1|5|6|22|34|35,Brgy. 2|Brgy. 6|Brgy. 6A|Brgy. 15|Brgy. 26|Brgy. 27,shared_border
+34,Brgy. 26,25|33|35|36,Brgy. 18|Brgy. 25|Brgy. 27|Brgy. 28,shared_border
+35,Brgy. 27,33|34|37|38|39,Brgy. 25|Brgy. 26|Brgy. 29|Brgy. 30|Brgy. 31,shared_border
+36,Brgy. 28,29|34|37|40,Brgy. 21A|Brgy. 26|Brgy. 29|Brgy. 32,shared_border
+37,Brgy. 29,35|36|38|41,Brgy. 27|Brgy. 28|Brgy. 30|Brgy. 33,shared_border
+38,Brgy. 30,35|37|39|42,Brgy. 27|Brgy. 29|Brgy. 31|Brgy. 34,shared_border
+39,Brgy. 31,35|38|43|44,Brgy. 27|Brgy. 30|Brgy. 35|Brgy. 35A,shared_border
+40,Brgy. 32,32|36|41|58,Brgy. 24|Brgy. 28|Brgy. 33|Brgy. 45,shared_border
+41,Brgy. 33,37|40|42|59,Brgy. 29|Brgy. 32|Brgy. 34|Brgy. 46,shared_border
+42,Brgy. 34,38|41|43|60,Brgy. 30|Brgy. 33|Brgy. 35|Brgy. 47,shared_border
+43,Brgy. 35,39|42|44|61,Brgy. 31|Brgy. 34|Brgy. 35A|Brgy. 48,shared_border
+44,Brgy. 35A,39|43|125,Brgy. 31|Brgy. 35|Brgy. 48B,shared_border
+45,Brgy. 36,46|48|49|81|82,Brgy. 37|Brgy. 38|Brgy. 39|Brgy. 65|Brgy. 66,shared_border
+46,Brgy. 37,20|23|45|48|50|82,Brgy. 13|Brgy. 16|Brgy. 36|Brgy. 38|Brgy. 40|Brgy. 66,shared_border
+47,Brgy. 37A,12|19|138,Brgy. 103|Brgy. 12|Brgy. 94A,shared_border
+48,Brgy. 38,45|46|49|51,Brgy. 36|Brgy. 37|Brgy. 39|Brgy. 41,shared_border
+49,Brgy. 39,45|48|52|81|109|123,Brgy. 36|Brgy. 38|Brgy. 42|Brgy. 65|Brgy. 91|Brgy. 42A,shared_border
+50,Brgy. 40,26|46|51,Brgy. 19|Brgy. 37|Brgy. 41,shared_border
+51,Brgy. 41,30|48|50|52,Brgy. 22|Brgy. 38|Brgy. 40|Brgy. 42,shared_border
+52,Brgy. 42,49|51|53|123,Brgy. 39|Brgy. 41|Brgy. 43|Brgy. 42A,shared_border
+53,Brgy. 43,30|52|54|57,Brgy. 22|Brgy. 42|Brgy. 43A|Brgy. 44A,shared_border
+54,Brgy. 43A,53|55|56|123,Brgy. 43|Brgy. 43B|Brgy. 44|Brgy. 42A,shared_border
+55,Brgy. 43B,54|56|62|120|123,Brgy. 43A|Brgy. 44|Brgy. 49|Brgy. 110|Brgy. 42A,shared_border
+56,Brgy. 44,54|55|57|58|62,Brgy. 43A|Brgy. 43B|Brgy. 44A|Brgy. 45|Brgy. 49,shared_border
+57,Brgy. 44A,31|53|56|58|137,Brgy. 23|Brgy. 43|Brgy. 44|Brgy. 45|Brgy. 23A,shared_border
+58,Brgy. 45,32|40|56|57|59|62,Brgy. 24|Brgy. 32|Brgy. 44|Brgy. 44A|Brgy. 46|Brgy. 49,shared_border
+59,Brgy. 46,41|58|60|63,Brgy. 33|Brgy. 45|Brgy. 47|Brgy. 50,shared_border
+60,Brgy. 47,42|59|61|63|124,Brgy. 34|Brgy. 46|Brgy. 48|Brgy. 50|Brgy. 48A,shared_border
+61,Brgy. 48,43|60|124|125,Brgy. 35|Brgy. 47|Brgy. 48A|Brgy. 48B,shared_border
+62,Brgy. 49,55|56|58|63|64|65|120,Brgy. 43B|Brgy. 44|Brgy. 45|Brgy. 50|Brgy. 50A|Brgy. 50B|Brgy. 110,shared_border
+63,Brgy. 50,59|60|62|65|66|67|68|126,Brgy. 46|Brgy. 47|Brgy. 49|Brgy. 50B|Brgy. 51|Brgy. 52|Brgy. 53|Brgy. 51A,shared_border
+64,Brgy. 50A,62|65|68|70|72|120,Brgy. 49|Brgy. 50B|Brgy. 53|El Reposo|Brgy. 57|Brgy. 110,shared_border
+65,Brgy. 50B,62|63|64|68,Brgy. 49|Brgy. 50|Brgy. 50A|Brgy. 53,shared_border
+66,Brgy. 51,63|67|124|126,Brgy. 50|Brgy. 52|Brgy. 48A|Brgy. 51A,shared_border
+67,Brgy. 52,63|66|68|69|126,Brgy. 50|Brgy. 51|Brgy. 53|Brgy. 54|Brgy. 51A,shared_border
+68,Brgy. 53,63|64|65|67|69|70|71,Brgy. 50|Brgy. 50A|Brgy. 50B|Brgy. 52|Brgy. 54|El Reposo|Brgy. 56,shared_border
+69,Brgy. 54,67|68|71|127,Brgy. 52|Brgy. 53|Brgy. 56|Brgy. 54A,shared_border
+70,El Reposo,64|68|71|72,Brgy. 50A|Brgy. 53|Brgy. 56|Brgy. 57,shared_border
+71,Brgy. 56,68|69|70|72|73|128|129,Brgy. 53|Brgy. 54|El Reposo|Brgy. 57|Brgy. 58|Brgy. 56A|Brgy. 59A,shared_border
+72,Brgy. 57,64|70|71|110|120|129,Brgy. 50A|El Reposo|Brgy. 56|Brgy. 92|Brgy. 110|Brgy. 59A,shared_border
+73,Brgy. 58,71|75|76|128,Brgy. 56|Brgy. 60|Brgy. 60A|Brgy. 56A,shared_border
+74,Brgy. 59,78|110|113|129|130|132,Brgy. 62|Brgy. 92|Brgy. 95|Brgy. 59A|Brgy. 59B|Brgy. 62B,shared_border
+75,Brgy. 60,73|76|129|130,Brgy. 58|Brgy. 60A|Brgy. 59A|Brgy. 59B,shared_border
+76,Brgy. 60A,73|75|77|130,Brgy. 58|Brgy. 60|Brgy. 61|Brgy. 59B,shared_border
+77,Brgy. 61,76|78|92,Brgy. 60A|Brgy. 62|Brgy. 75,shared_border
+78,Brgy. 62,74|77|79|130|131|132,Brgy. 59|Brgy. 61|Brgy. 63|Brgy. 59B|Brgy. 62A|Brgy. 62B,shared_border
+79,Brgy. 63,78|80|92|93|131,Brgy. 62|Brgy. 64|Brgy. 75|Brgy. 76|Brgy. 62A,shared_border
+80,Brgy. 64,79|93|94|114|131,Brgy. 63|Brgy. 76|Brgy. 77|Brgy. 96|Brgy. 62A,shared_border
+81,Brgy. 65,45|49|82|109,Brgy. 36|Brgy. 39|Brgy. 66|Brgy. 91,shared_border
+82,Brgy. 66,45|46|81|83|84,Brgy. 36|Brgy. 37|Brgy. 65|Brgy. 66A|Brgy. 67,shared_border
+83,Brgy. 66A,82|84,Brgy. 66|Brgy. 67,shared_border
+84,Brgy. 67,82|83|85|109,Brgy. 66|Brgy. 66A|Brgy. 68|Brgy. 91,shared_border
+85,Brgy. 68,84|86|87|109,Brgy. 67|Brgy. 69|Brgy. 70|Brgy. 91,shared_border
+86,Brgy. 69,85|87|88,Brgy. 68|Brgy. 70|Brgy. 71,shared_border
+87,Brgy. 70,85|86,Brgy. 68|Brgy. 69,shared_border
+88,Brgy. 71,86|89|90|91|109,Brgy. 69|Brgy. 72|Brgy. 73|Brgy. 74|Brgy. 91,shared_border
+89,Brgy. 72,88|90|91,Brgy. 71|Brgy. 73|Brgy. 74,shared_border
+90,Brgy. 73,88|89|91,Brgy. 71|Brgy. 72|Brgy. 74,shared_border
+91,Brgy. 74,2|88|89|90|112,Nula-tula|Brgy. 71|Brgy. 72|Brgy. 73|Brgy. 94,shared_border
+92,Brgy. 75,77|79|93|94|101,Brgy. 61|Brgy. 63|Brgy. 76|Brgy. 77|Brgy. 83A,shared_border
+93,Brgy. 76,79|80|92|94,Brgy. 63|Brgy. 64|Brgy. 75|Brgy. 77,shared_border
+94,Brgy. 77,80|92|93|95|96|101|114|119|134,Brgy. 64|Brgy. 75|Brgy. 76|Brgy. 78|Brgy. 79|Brgy. 83A|Brgy. 96|Brgy. 109A|Brgy. 83C,shared_border
+95,Brgy. 78,94|96|97|119,Brgy. 77|Brgy. 79|Brgy. 80|Brgy. 109A,shared_border
+96,Brgy. 79,94|95|98|133|134,Brgy. 77|Brgy. 78|Brgy. 81|Brgy. 83B|Brgy. 83C,shared_border
+97,Brgy. 80,95|98|99|119,Brgy. 78|Brgy. 81|Brgy. 82|Brgy. 109A,shared_border
+98,Brgy. 81,96|97|99|133,Brgy. 79|Brgy. 80|Brgy. 82|Brgy. 83B,shared_border
+99,Brgy. 82,97|98|102|118|119|122|133,Brgy. 80|Brgy. 81|Brgy. 84|Brgy. 109|Brgy. 109A|Brgy. 36A|Brgy. 83B,shared_border
+100,Brgy. 83,101|102|103|133,Brgy. 83A|Brgy. 84|Brgy. 85|Brgy. 83B,shared_border
+101,Brgy. 83A,92|94|100|134,Brgy. 75|Brgy. 77|Brgy. 83|Brgy. 83C,shared_border
+102,Brgy. 84,99|100|103|105|133,Brgy. 82|Brgy. 83|Brgy. 85|Brgy. 87|Brgy. 83B,shared_border
+103,Brgy. 85,100|102|104|105,Brgy. 83|Brgy. 84|Brgy. 86|Brgy. 87,shared_border
+104,Brgy. 86,103|105|106,Brgy. 85|Brgy. 87|Brgy. 88,shared_border
+105,Brgy. 87,102|103|104|106|107,Brgy. 84|Brgy. 85|Brgy. 86|Brgy. 88|Brgy. 89,shared_border
+106,Brgy. 88,104|105|107,Brgy. 86|Brgy. 87|Brgy. 89,shared_border
+107,Brgy. 89,105|106|108,Brgy. 87|Brgy. 88|Brgy. 90,shared_border
+108,Brgy. 90,107,Brgy. 89,shared_border
+109,Brgy. 91,14|49|81|84|85|88|120|123,Brgy. 104|Brgy. 39|Brgy. 65|Brgy. 67|Brgy. 68|Brgy. 71|Brgy. 110|Brgy. 42A,shared_border
+110,Brgy. 92,72|74|113|120|129,Brgy. 57|Brgy. 59|Brgy. 95|Brgy. 110|Brgy. 59A,shared_border
+111,Brgy. 93,9|115|116|117,Brgy. 100|Brgy. 97|Brgy. 98|Brgy. 99,shared_border
+112,Brgy. 94,2|91|117|138,Nula-tula|Brgy. 74|Brgy. 99|Brgy. 94A,shared_border
+113,Brgy. 95,74|110|114|118|132|135,Brgy. 59|Brgy. 92|Brgy. 96|Brgy. 109|Brgy. 62B|Brgy. 95A,shared_border
+114,Brgy. 96,80|94|113|118|119|131|132,Brgy. 64|Brgy. 77|Brgy. 95|Brgy. 109|Brgy. 109A|Brgy. 62A|Brgy. 62B,shared_border
+115,Brgy. 97,15|111|116,Brgy. 105|Brgy. 93|Brgy. 98,shared_border
+116,Brgy. 98,15|111|115,Brgy. 105|Brgy. 93|Brgy. 97,shared_border
+117,Brgy. 99,9|12|111|112|138,Brgy. 100|Brgy. 103|Brgy. 93|Brgy. 94|Brgy. 94A,shared_border
+118,Brgy. 109,99|113|114|119|122|135,Brgy. 82|Brgy. 95|Brgy. 96|Brgy. 109A|Brgy. 36A|Brgy. 95A,shared_border
+119,Brgy. 109A,94|95|97|99|114|118,Brgy. 77|Brgy. 78|Brgy. 80|Brgy. 82|Brgy. 96|Brgy. 109,shared_border
+120,Brgy. 110,55|62|64|72|109|110,Brgy. 43B|Brgy. 49|Brgy. 50A|Brgy. 57|Brgy. 91|Brgy. 92,shared_border
+121,Brgy. 5A,3|4|8,Libertad|Brgy. 5|Brgy. 8,shared_border
+122,Brgy. 36A,99|118|135,Brgy. 82|Brgy. 109|Brgy. 95A,shared_border
+123,Brgy. 42A,49|52|54|55|109,Brgy. 39|Brgy. 42|Brgy. 43A|Brgy. 43B|Brgy. 91,shared_border
+124,Brgy. 48A,60|61|66|125,Brgy. 47|Brgy. 48|Brgy. 51|Brgy. 48B,shared_border
+125,Brgy. 48B,44|61|124,Brgy. 35A|Brgy. 48|Brgy. 48A,shared_border
+126,Brgy. 51A,63|66|67,Brgy. 50|Brgy. 51|Brgy. 52,shared_border
+127,Brgy. 54A,69|128,Brgy. 54|Brgy. 56A,shared_border
+128,Brgy. 56A,71|73|127,Brgy. 56|Brgy. 58|Brgy. 54A,shared_border
+129,Brgy. 59A,71|72|74|75|110|130,Brgy. 56|Brgy. 57|Brgy. 59|Brgy. 60|Brgy. 92|Brgy. 59B,shared_border
+130,Brgy. 59B,74|75|76|78|129,Brgy. 59|Brgy. 60|Brgy. 60A|Brgy. 62|Brgy. 59A,shared_border
+131,Brgy. 62A,78|79|80|114|132,Brgy. 62|Brgy. 63|Brgy. 64|Brgy. 96|Brgy. 62B,shared_border
+132,Brgy. 62B,74|78|113|114|131,Brgy. 59|Brgy. 62|Brgy. 95|Brgy. 96|Brgy. 62A,shared_border
+133,Brgy. 83B,96|98|99|100|102|134,Brgy. 79|Brgy. 81|Brgy. 82|Brgy. 83|Brgy. 84|Brgy. 83C,shared_border
+134,Brgy. 83C,94|96|101|133,Brgy. 77|Brgy. 79|Brgy. 83A|Brgy. 83B,shared_border
+135,Brgy. 95A,113|118|122,Brgy. 95|Brgy. 109|Brgy. 36A,shared_border
+136,Brgy. 8A,3|5|8|21,Libertad|Brgy. 6|Brgy. 8|Brgy. 14,shared_border
+137,Brgy. 23A,27|31|32|57,Brgy. 20|Brgy. 23|Brgy. 24|Brgy. 44A,shared_border
+138,Brgy. 94A,2|14|19|47|112|117,Nula-tula|Brgy. 104|Brgy. 12|Brgy. 37A|Brgy. 94|Brgy. 99,shared_border
