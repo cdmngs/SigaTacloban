@@ -1,0 +1,527 @@
+import { fetchRiskAreas, RISK_THRESHOLDS } from "../api/risk.js?v=2026-11-29-11";
+import { fetchBarangays } from "../api/barangays.js?v=2026-11-29-11";
+import { fetchMapIncidents } from "../api/incidentsPartA.js?v=2026-11-29-11";
+import { fetchIncidentYears } from "../api/stats.js?v=2026-11-29-11";
+import { fetchStations } from "../api/stations.js?v=2026-11-29-11";
+import { fetchWeather } from "../api/weather.js?v=2026-11-29-11";
+import { nominatimSearch } from "../api/nominatim.js?v=2026-11-29-11";
+import { MAP_CENTER } from "../api/config.js?v=2026-11-29-11";
+import { createMap } from "../maps/map-view.js?v=2026-11-29-11";
+import { addMapLayers } from "../maps/layers.js?v=2026-11-29-11";
+import { createMapModeControl } from "../ui/map-mode-control.js?v=2026-11-29-11";
+import { createRiskChip } from "../ui/risk-chip.js?v=2026-11-29-11";
+import { renderRiskDna } from "../ui/risk-dna-bars.js?v=2026-11-29-11";
+import { createEmptyState } from "../ui/empty-state.js?v=2026-11-29-11";
+import { escapeHtml } from "../utils/dom.js?v=2026-11-29-11";
+import { iconSvg } from "../ui/icons.js?v=2026-11-29-11";
+import { attachBarangaySearch } from "../ui/barangay-search.js?v=2026-11-29-11";
+import { openModal } from "../ui/overlays.js?v=2026-12-02-13";
+import {
+  APPROVED_MODEL_STALE_DAYS,
+  auditModelOutputView,
+  fetchBarangayModelPrediction,
+} from "../api/models.js?v=2026-12-02-13";
+
+const styles = ["risk-map.css", "risk-map-responsive.css", "layout-overrides.css", "model-output.css"];
+const layerOptions = [["riskZones", "Risk zones", "#F77F00"], ["incidents", "Incidents", "#941B0C"], ["hotspots", "Hotspots", "#BC3908"], ["fireStations", "Fire stations", "#220901"]];
+const riskLevels = [
+  ["Low", "#2E9E5B", `0–${RISK_THRESHOLDS.moderate - 1}`, "low"],
+  ["Moderate", "#F4C430", `${RISK_THRESHOLDS.moderate}–${RISK_THRESHOLDS.high - 1}`, "moderate"],
+  ["High", "#F77F00", `${RISK_THRESHOLDS.high}–${RISK_THRESHOLDS.veryHigh - 1}`, "high"],
+  ["Very high", "#D62828", `${RISK_THRESHOLDS.veryHigh}–100`, "veryhigh"],
+];
+const RISK_PAGE_SIZE = 5;
+function yearOptions(years, selectedYear) {
+  const availableYears = [...new Set(years.map(Number).filter(Number.isInteger))].sort((a, b) => a - b);
+  return `<option value=""${selectedYear == null ? " selected" : ""}>All</option>${availableYears.map((year) => `<option value="${year}"${year === selectedYear ? " selected" : ""}>${year}</option>`).join("")}`;
+}
+function ensureStyles() {
+  for (const file of styles) {
+    const id = `phase3-${file}`;
+    if (document.getElementById(id)) continue;
+    const link = document.createElement("link");
+    link.id = id; link.rel = "stylesheet"; link.href = `assets/css/${file}?v=2026-11-29-11`; document.head.append(link);
+  }
+}
+
+export async function mount(main) {
+  ensureStyles();
+  document.body.classList.add("risk-map-active");
+  const params = new URLSearchParams(window.location.search);
+  let selectedAreaId = params.get("area");
+  let startYear = null;
+  let endYear = null;
+  let layers = { riskZones: true, incidents: true, hotspots: true, fireStations: true };
+  let mode = "risk";
+  let showNoData = sessionStorage.getItem("risk-map-no-data-dismissed") !== "true";
+  let currentMap;
+  let resizeFrame = 0;
+  window.addEventListener("resize", () => {
+    if (resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      currentMap?.invalidateSize();
+    });
+  });
+  let layerSet;
+  let activeAreas = [];
+  let activeIncidents = [];
+  let activeStations = [];
+  let activeWeather = null;
+  let updateRiskIndex = () => {};
+  let incidentRefreshId = 0;
+  const updateAreaQuery = (areaId) => {
+    const nextParams = new URLSearchParams(window.location.search);
+    if (areaId == null) nextParams.delete("area");
+    else nextParams.set("area", String(areaId));
+    const query = nextParams.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+  };
+  const selectArea = (areaId, { updateUrl = true } = {}) => {
+    const area = activeAreas.find((item) => item.id === String(areaId));
+    if (!area) return;
+    selectedAreaId = area.id;
+    if (updateUrl) updateAreaQuery(selectedAreaId);
+    layerSet?.setSelectedArea(selectedAreaId);
+    const screen = main.querySelector(".risk-map-screen");
+    if (screen) showAreaDetails(screen, area, activeWeather);
+    updateRiskIndex({ areaId: selectedAreaId });
+  };
+  const clearAreaSelection = () => {
+    selectedAreaId = null;
+    updateAreaQuery(null);
+    layerSet?.setSelectedArea(null);
+    const screen = main.querySelector(".risk-map-screen");
+    if (screen) renderEmptySelectedArea(screen, activeAreas);
+    updateRiskIndex();
+  };
+  const buildLayers = () => addMapLayers(currentMap, {
+    areas: activeAreas,
+    incidents: activeIncidents,
+    stations: activeStations,
+    hotspots: activeAreas.map((area) => ({ lat: area.center?.[0], lng: area.center?.[1], score: area.score })),
+    selectedAreaId,
+    visibility: layers,
+    onSelectArea: (id) => selectArea(id),
+  });
+  const load = async () => {
+    try {
+      const [areas, incidents, stations, availableYears, weather, barangays] = await Promise.all([
+        fetchRiskAreas(),
+        fetchMapIncidents(startYear, endYear),
+        fetchStations(),
+        fetchIncidentYears(),
+        fetchWeather().catch((error) => {
+          console.error("Map weather is unavailable.", error);
+          return null;
+        }),
+        fetchBarangays(),
+      ]);
+      activeAreas = areas; activeIncidents = incidents; activeStations = stations;
+      activeWeather = weather;
+      render(main, { areas, incidents, stations, weather, availableYears, barangays });
+      const mapHost = main.querySelector(".risk-map-view");
+      const created = await createMap(mapHost, { interactive: true, zoom: 12.1 });
+      currentMap = created.map;
+      const zoom = created.L.control.zoom({ position: "topright" });
+      zoom.addTo(currentMap);
+      const controlsPanel = main.querySelector(".risk-map-side-panel");
+      created.L.DomEvent.disableClickPropagation(controlsPanel);
+      created.L.DomEvent.disableScrollPropagation(controlsPanel);
+      layerSet = await buildLayers();
+      main.querySelector(".map-loading-veil")?.remove();
+      if (!areas.some((area) => area.score != null)) main.querySelector(".map-empty-banner").hidden = !showNoData;
+      const selected = areas.find((area) => area.id === selectedAreaId);
+      if (selected) selectArea(selected.id, { updateUrl: false });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      currentMap.invalidateSize();
+      return { weather };
+    } catch (error) {
+      main.innerHTML = `<div class="risk-map-error"><div class="query-error" role="alert"><b>Map data could not be loaded. Retry to restore the risk layers.</b><small>${escapeHtml(error instanceof Error ? error.message : "An unexpected map error occurred.")}</small><button type="button" class="button button-primary">Retry</button></div></div>`;
+      main.querySelector("button").addEventListener("click", () => { void load(); });
+      throw error;
+    }
+  };
+  try { await load(); }
+  catch { /* Error state is rendered above; the page remains recoverable through Retry. */ }
+
+  function render(main, { areas, incidents, stations, weather, availableYears, barangays }) {
+    const computedCount = areas.filter((area) => area.score != null).length;
+    const uncomputedCount = areas.length - computedCount;
+    const layout = document.createElement("section");
+    layout.className = "risk-map-screen phase3-page";
+    layout.setAttribute("aria-label", "Tacloban fire risk map");
+    layout.innerHTML = `<div class="risk-map-layout">
+      <aside class="map-side-panel risk-map-side-panel surface-card" aria-label="Map filters">
+        <button type="button" class="map-side-panel-toggle" aria-expanded="true" aria-controls="risk-map-controls"><span>Map controls</span><span class="map-side-panel-chevron">${iconSvg("chevronDown", 16)}</span></button>
+        <div class="map-side-panel-content" id="risk-map-controls">
+        <div class="map-empty-banner" role="status" hidden>${iconSvg("info", 16)}<span>No risk data yet</span><button type="button" aria-label="Dismiss" title="Dismiss">${iconSvg("close", 16)}</button></div>
+        <section class="map-panel-section search-section" aria-labelledby="risk-panel-search"><h2 class="map-panel-eyebrow eyebrow" id="risk-panel-search">Search</h2><div class="map-search-area"><div class="map-search-wrap"><div class="map-search-box">${iconSvg("search", 16)}<input aria-label="Search barangay or address" role="combobox" aria-expanded="false" aria-controls="map-search-results" placeholder="Search barangay or address..."><button type="button" aria-label="Locate Tacloban City">${iconSvg("pin", 18)}</button></div><div class="map-search-results" id="map-search-results" role="listbox" aria-label="Search suggestions" hidden></div></div></div></section>
+        <section class="map-panel-section view-section" aria-labelledby="risk-panel-view"><h2 class="map-panel-eyebrow eyebrow" id="risk-panel-view">View</h2><div class="map-mode-slot"></div></section>
+        <section class="map-panel-section legend-section" aria-labelledby="risk-panel-legend"><h2 class="map-panel-eyebrow eyebrow" id="risk-panel-legend">Risk legend</h2><div class="map-risk-legend"><div>${riskLevels.map(([label, , range, key]) => `<span class="legend-chip risk-${key}" title="Score ${range}"><i aria-hidden="true"></i><b>${label}</b><small>${range}</small></span>`).join("")}</div></div></section>
+        <section class="map-panel-section map-year-filter" aria-label="Incident year range"><h2 class="map-panel-eyebrow eyebrow">Incident years</h2><div><label>From<select class="map-year-start">${yearOptions(availableYears, startYear)}</select></label><label>To<select class="map-year-end">${yearOptions(availableYears, endYear)}</select></label></div></section>
+        <section class="map-panel-section layers-section" aria-labelledby="risk-panel-layers"><h2 class="map-panel-eyebrow eyebrow" id="risk-panel-layers">Map layers</h2><div class="map-layer-options">${layerOptions.map(([key, label, color]) => `<label><span class="layer-dot layer-dot-${key}" style="--layer-color:${color}"></span><span>${label}</span><input type="checkbox" data-layer="${key}" checked aria-label="Toggle ${label}"></label>`).join("")}</div></section>
+        <p class="map-filter-status" role="status" aria-live="polite" hidden></p>
+      </div></aside>
+      <div class="risk-map-stage surface-card"><div class="risk-map-view"></div><div class="map-loading-veil"><span class="spinner"></span><b>Preparing Tacloban risk layers</b><small>Loading incidents, risk index and map tiles</small></div>
+        <div class="prediction-timeline glass-panel" role="status" hidden><span class="eyebrow">PREDICTION TIMELINE</span><b>No forecast available.</b></div>
+      </div></div>
+      <div class="risk-map-details">
+        <section class="surface-card computed-risk-section" aria-labelledby="risk-panel-ranked">
+          <header class="computed-risk-heading"><div><span class="eyebrow" id="risk-panel-ranked">COMPUTED RISK INDEX</span><h2>Risk estimates, not exact predictions of future fires.</h2></div><div class="risk-index-pagination"><button type="button" class="icon-button risk-page-previous" aria-label="Previous page" disabled>${iconSvg("chevronLeft", 14)}</button><span class="risk-page-indicator" aria-live="polite">0-0 of 0</span><button type="button" class="icon-button risk-page-next" aria-label="Next page" disabled>${iconSvg("chevronRight", 14)}</button></div></header>
+          <div class="risk-index-tabs" role="tablist" aria-label="Risk index categories"><button type="button" role="tab" data-risk-tab="computed" aria-controls="risk-index-list" aria-selected="true">Computed <span>${computedCount}</span></button><button type="button" role="tab" data-risk-tab="uncomputed" aria-controls="risk-index-list" aria-selected="false">Not enough data <span>${uncomputedCount}</span></button></div>
+          <div class="risk-index-tools"><label class="risk-index-search"><span class="sr-only">Search barangays in both categories</span>${iconSvg("search", 14)}<input type="search" class="risk-index-query" placeholder="Search barangays..."></label><label class="sr-only" for="risk-index-sort">Sort barangays</label><select class="risk-index-sort" id="risk-index-sort"><option value="score">Highest score</option><option value="incidents">Incident count</option></select></div>
+          <div class="computed-risk-list" id="risk-index-list" role="list" aria-live="polite"></div>
+        </section>
+        <section class="surface-card selected-area-section" aria-labelledby="risk-panel-area"><span class="eyebrow" id="risk-panel-area">SELECTED AREA</span><div class="selected-area-slot"></div></section>
+      </div>`;
+    main.replaceChildren(layout);
+    renderEmptySelectedArea(layout, areas);
+    updateRiskIndex = createRiskIndexPager(layout, areas, () => selectedAreaId);
+    updateRiskIndex(selectedAreaId == null ? {} : { areaId: selectedAreaId });
+    layout.addEventListener("click", (event) => {
+      if (event.target.closest(".area-close")) {
+        clearAreaSelection();
+        return;
+      }
+      const areaButton = event.target.closest("[data-area]");
+      if (areaButton && layout.contains(areaButton)) selectArea(areaButton.dataset.area);
+    });
+    const host = layout.querySelector(".risk-map-view");
+    host.classList.add("risk-map-view");
+    const modeControl = createMapModeControl({ value: mode, label: "Map visualization", className: "risk-map-mode-control", onChange: (next) => {
+      mode = next;
+      const visible = {
+        riskZones: layers.riskZones && next === "risk",
+        incidents: layers.incidents && next === "risk",
+        hotspots: layers.hotspots && next === "hotspots",
+        fireStations: layers.fireStations && next === "stations",
+      };
+      for (const [key, shown] of Object.entries(visible)) layerSet?.setVisibility(key, shown);
+    } });
+    layout.querySelector(".map-mode-slot").append(modeControl.element);
+    layout.querySelectorAll("[data-layer]").forEach((input) => input.addEventListener("change", () => {
+      layers[input.dataset.layer] = input.checked;
+      const modeAllows = mode === "risk" || (mode === "hotspots" && input.dataset.layer === "hotspots") || (mode === "stations" && input.dataset.layer === "fireStations");
+      layerSet?.setVisibility(input.dataset.layer, input.checked && modeAllows);
+    }));
+    layout.querySelector(".map-empty-banner button").addEventListener("click", () => {
+      showNoData = false;
+      sessionStorage.setItem("risk-map-no-data-dismissed", "true");
+      layout.querySelector(".map-empty-banner").hidden = true;
+    });
+    const filterToggle = layout.querySelector(".map-side-panel-toggle");
+    const filterContent = layout.querySelector(".map-side-panel-content");
+    filterToggle.addEventListener("click", async () => {
+      const expanded = filterToggle.getAttribute("aria-expanded") !== "true";
+      filterToggle.setAttribute("aria-expanded", String(expanded));
+      filterContent.hidden = !expanded;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      currentMap?.invalidateSize();
+    });
+    const refreshIncidents = async () => {
+      const start = layout.querySelector(".map-year-start").value;
+      const end = layout.querySelector(".map-year-end").value;
+      startYear = start ? Number(start) : null;
+      endYear = end ? Number(end) : null;
+      updateRiskIndex({ resetPage: true });
+      const refreshId = ++incidentRefreshId;
+      const status = layout.querySelector(".map-filter-status");
+      status.hidden = false;
+      status.textContent = "Updating incident layers…";
+      layout.querySelector(".map-side-panel-content").setAttribute("aria-busy", "true");
+      try {
+        const nextIncidents = await fetchMapIncidents(startYear, endYear);
+        if (refreshId !== incidentRefreshId) return;
+        activeIncidents = nextIncidents;
+        layerSet?.destroy();
+        layerSet = await buildLayers();
+      } catch (error) {
+        layout.dispatchEvent(new CustomEvent("app:toast", { bubbles: true, detail: { message: error.message || "Map incidents could not be loaded.", type: "error" } }));
+      } finally {
+        if (refreshId === incidentRefreshId) {
+          status.hidden = true;
+          layout.querySelector(".map-side-panel-content").removeAttribute("aria-busy");
+          currentMap?.invalidateSize();
+        }
+      }
+    };
+    const startSelect = layout.querySelector(".map-year-start");
+    const endSelect = layout.querySelector(".map-year-end");
+    startSelect.addEventListener("change", () => {
+      if (startSelect.value && endSelect.value && Number(startSelect.value) > Number(endSelect.value)) endSelect.value = startSelect.value;
+      void refreshIncidents();
+    });
+    endSelect.addEventListener("change", () => {
+      if (startSelect.value && endSelect.value && Number(startSelect.value) > Number(endSelect.value)) startSelect.value = endSelect.value;
+      void refreshIncidents();
+    });
+    const locate = layout.querySelector(".map-search-box button");
+    locate.addEventListener("click", () => currentMap?.setView(MAP_CENTER, 12.1));
+    const input = layout.querySelector(".map-search-box input");
+    const results = layout.querySelector(".map-search-results");
+    attachBarangaySearch({
+      input,
+      results,
+      barangays,
+      searchExtra: nominatimSearch,
+      onSelect: (suggestion) => {
+        const area = areas.find((item) => item.id === String(suggestion.id));
+        const point = Number.isFinite(suggestion.lat) && Number.isFinite(suggestion.lng)
+          ? [suggestion.lat, suggestion.lng]
+          : area?.center;
+        if (Array.isArray(point)) currentMap?.setView(point, 15);
+        input.value = "";
+      },
+      onError: (error) => layout.dispatchEvent(new CustomEvent("app:toast", {
+        bubbles: true,
+        detail: { message: error.message || "Place search is unavailable.", type: "error" },
+      })),
+    });
+    if (!areas.some((area) => area.score != null)) {
+      layout.querySelector(".map-empty-banner").hidden = !showNoData;
+    }
+    void weather;
+  }
+}
+
+function createRiskIndexPager(layout, areas, getSelectedAreaId) {
+  const computed = areas.filter((area) => area.score != null);
+  const uncomputed = areas.filter((area) => area.score == null);
+  const list = layout.querySelector(".computed-risk-list");
+  const search = layout.querySelector(".risk-index-query");
+  const sort = layout.querySelector(".risk-index-sort");
+  let activeTab = "computed";
+  let currentPage = 1;
+  let query = "";
+  let sortBy = sort.value;
+
+  const getItems = (tab) => {
+    const items = (tab === "computed" ? computed : uncomputed).slice();
+    items.sort((a, b) => {
+      if (sortBy === "incidents") {
+        const difference = (Number(b.incidentCount) || 0) - (Number(a.incidentCount) || 0);
+        if (difference) return difference;
+      } else if (tab === "computed") {
+        const difference = (Number(b.score) || 0) - (Number(a.score) || 0);
+        if (difference) return difference;
+      }
+      return String(a.name).localeCompare(String(b.name));
+    });
+    const normalizedQuery = query.trim().toLocaleLowerCase();
+    return normalizedQuery
+      ? items.filter((area) => `${area.name} ${area.id} ${area.incidentCount ?? ""}`.toLocaleLowerCase().includes(normalizedQuery))
+      : items;
+  };
+  const render = () => {
+    let items = getItems(activeTab);
+    if (query && items.length === 0) {
+      const otherTab = activeTab === "computed" ? "uncomputed" : "computed";
+      if (getItems(otherTab).length) {
+        activeTab = otherTab;
+        items = getItems(activeTab);
+      }
+    }
+    const pageCount = Math.max(1, Math.ceil(items.length / RISK_PAGE_SIZE));
+    currentPage = Math.max(1, Math.min(currentPage, pageCount));
+    const start = items.length ? (currentPage - 1) * RISK_PAGE_SIZE : 0;
+    const pageItems = items.slice(start, start + RISK_PAGE_SIZE);
+    layout.querySelectorAll("[data-risk-tab]").forEach((tab) => {
+      tab.setAttribute("aria-selected", String(tab.dataset.riskTab === activeTab));
+      tab.classList.toggle("is-active", tab.dataset.riskTab === activeTab);
+    });
+    layout.querySelector(".risk-page-indicator").textContent = items.length
+      ? `${start + 1}-${Math.min(start + RISK_PAGE_SIZE, items.length)} of ${items.length}`
+      : "0-0 of 0";
+    layout.querySelector(".risk-page-previous").disabled = currentPage <= 1;
+    layout.querySelector(".risk-page-next").disabled = currentPage >= pageCount;
+    list.innerHTML = pageItems.length
+      ? pageItems.map((area, index) => {
+        const level = getRiskLevel(area.score);
+        const selected = area.id === getSelectedAreaId();
+        const incidentCount = area.incidentCount == null ? "Not enough data" : formatIncidentCount(area.incidentCount);
+        const window = area.analysisWindow;
+        const period = window?.start_year != null && window?.end_year != null
+          ? `${window.start_year}–${window.end_year}`
+          : "analysis period unavailable";
+        const scoreLabel = area.score == null ? "—" : String(area.score);
+        const levelLabel = level === "unknown" ? "Not enough data" : riskLevelLabel(level);
+        return `<button type="button" class="computed-risk-item surface-card${selected ? " is-selected" : ""}" data-area="${escapeHtml(area.id)}" aria-pressed="${selected}">
+          <span class="computed-risk-identity"><span class="computed-risk-rank">${start + index + 1}</span><span class="computed-risk-copy"><b class="ranking-name">${escapeHtml(area.name)}</b><small class="ranking-subtext">Based on ${escapeHtml(incidentCount)} · ${escapeHtml(period)}</small></span></span>
+          <span class="computed-risk-badge risk-chip risk-${level} risk-level-${level}"><i aria-hidden="true"></i><span>${escapeHtml(levelLabel)}</span></span>
+          <strong class="ranking-score risk-level-${level}">${escapeHtml(scoreLabel)}</strong>
+        </button>`;
+      }).join("")
+      : `<p class="risk-list-empty">${query ? "No barangays match your search." : activeTab === "computed" ? "No areas have a computed risk score." : "All barangays have enough data."}</p>`;
+  };
+
+  layout.querySelectorAll("[data-risk-tab]").forEach((tab) => tab.addEventListener("click", () => {
+    activeTab = tab.dataset.riskTab;
+    currentPage = 1;
+    render();
+  }));
+  search.addEventListener("input", () => {
+    query = search.value;
+    currentPage = 1;
+    render();
+  });
+  sort.addEventListener("change", () => {
+    sortBy = sort.value;
+    currentPage = 1;
+    render();
+  });
+  layout.querySelector(".risk-page-previous").addEventListener("click", () => {
+    currentPage -= 1;
+    render();
+  });
+  layout.querySelector(".risk-page-next").addEventListener("click", () => {
+    currentPage += 1;
+    render();
+  });
+
+  return ({ areaId, resetPage = false } = {}) => {
+    if (areaId != null) {
+      const area = areas.find((item) => item.id === String(areaId));
+      if (area) {
+        activeTab = area.score == null ? "uncomputed" : "computed";
+        query = "";
+        search.value = "";
+        const areaIndex = getItems(activeTab).findIndex((item) => item.id === area.id);
+        currentPage = areaIndex < 0 ? 1 : Math.floor(areaIndex / RISK_PAGE_SIZE) + 1;
+      }
+    } else if (resetPage) currentPage = 1;
+    render();
+  };
+}
+
+function formatIncidentCount(value) {
+  const count = Number(value);
+  if (!Number.isFinite(count)) return "Incident count unavailable";
+  return `${count} ${count === 1 ? "incident" : "incidents"}`;
+}
+
+function getRiskLevel(score) {
+  const value = Number(score);
+  if (!Number.isFinite(value)) return "unknown";
+  if (value >= RISK_THRESHOLDS.veryHigh) return "veryhigh";
+  if (value >= RISK_THRESHOLDS.high) return "high";
+  if (value >= RISK_THRESHOLDS.moderate) return "moderate";
+  return "low";
+}
+
+function riskLevelLabel(level) {
+  return riskLevels.find(([, , , key]) => key === level)?.[0] ?? "Not enough data";
+}
+
+function renderEmptySelectedArea(screen, areas) {
+  const slot = screen.querySelector(".selected-area-slot");
+  if (!slot) return;
+  const emptyState = createEmptyState("No area selected", "Select an area on the map or in the ranked list to see its incident basis.", "pin");
+  const title = document.createElement("h2");
+  title.textContent = emptyState.querySelector("strong").textContent;
+  emptyState.querySelector("strong").replaceWith(title);
+  slot.replaceChildren(emptyState);
+  const topAreas = areas.filter((area) => area.score != null)
+    .sort((a, b) => Number(b.score) - Number(a.score))
+    .slice(0, 3);
+  if (!topAreas.length) return;
+  const quickLinks = document.createElement("div");
+  quickLinks.className = "selected-area-quick-links";
+  quickLinks.innerHTML = `<span class="eyebrow">TOP RISK AREAS</span>${topAreas.map((area) => `
+    <button type="button" data-area="${escapeHtml(area.id)}">
+    <span class="ranking-name">${escapeHtml(area.name)}</span><strong class="ranking-score risk-level-${getRiskLevel(area.score)}">${escapeHtml(String(area.score))}</strong>
+    </button>`).join("")}`;
+  slot.append(quickLinks);
+}
+
+function showAreaDetails(screen, area, weather) {
+  const slot = screen.querySelector(".selected-area-slot");
+  if (!slot) return;
+  const areaWindow = area.analysisWindow;
+  const period = areaWindow?.start_year != null && areaWindow?.end_year != null
+    ? `${areaWindow.start_year}–${areaWindow.end_year}`
+    : "analysis period unavailable";
+  if (area.score == null) {
+    slot.innerHTML = `    <aside class="area-detail-panel area-detail-inline" aria-label="Selected area: ${escapeHtml(area.name)}">
+      <div class="area-panel-heading"><div><span class="eyebrow">RISK INDEX</span><h2>${escapeHtml(area.name)}</h2></div><button type="button" class="area-close icon-button" aria-label="Clear selected area" title="Clear selected area">${iconSvg("close", 16)}</button></div>
+      <div class="selected-area-no-data"><b>Not enough data</b><span>Risk score unavailable for ${escapeHtml(period)}.</span></div>
+    </aside>`;
+    void renderSelectedAreaModelOutput(slot, area.id);
+    return;
+  }
+  const incidents = escapeHtml(formatIncidentCount(area.incidentCount));
+  const level = area.level ?? getRiskLevel(area.score);
+  slot.innerHTML = `<aside class="area-detail-panel area-detail-inline" aria-label="Selected area: ${escapeHtml(area.name)}">
+    <div class="area-panel-heading"><div><span class="eyebrow">HISTORICAL RISK INDEX</span><h2>${escapeHtml(area.name)}</h2><p class="ranking-subtext">${incidents} recorded · ${escapeHtml(period)}</p></div><button type="button" class="area-close icon-button" aria-label="Clear selected area" title="Clear selected area">${iconSvg("close", 16)}</button></div>
+    <div class="area-risk-note surface-card"><div class="selected-risk-summary"><span class="area-risk-chip"></span><span class="selected-risk-number trend-kpi"><strong class="risk-level-${level}">${escapeHtml(String(area.score))}/100</strong></span></div><p class="ranking-subtext">Based on ${incidents} · ${escapeHtml(period)}.</p></div>
+    <section class="area-factors"><span class="eyebrow">COMPUTED COMPONENTS</span><h3>Risk index basis</h3><div class="area-dna"></div></section>
+    <div class="area-weather-row"><span><b>${weather?.temperatureC ?? "—"}°</b><small>Temp</small></span><span><b>${weather?.humidityPercent ?? "—"}%</b><small>Humidity</small></span><span><b>${weather?.windKph ?? "—"}</b><small>km/h ${escapeHtml(weather?.windDirection ?? "")}</small></span></div>
+    <div class="area-actions"><a class="button button-primary" href="what-if.html?area=${encodeURIComponent(area.id)}">Run What-If</a><a class="button button-secondary" href="reports.html?area=${encodeURIComponent(area.id)}">Generate report</a></div>
+  </aside>`;
+  const chip = createRiskChip(level);
+  slot.querySelector(".area-risk-chip").append(chip);
+  const dna = slot.querySelector(".area-dna");
+  renderRiskDna(dna, area.factors);
+  dna.querySelectorAll(".dna-row").forEach((row) => {
+    const identity = document.createElement("span");
+    identity.className = "dna-identity";
+    identity.append(row.querySelector(".dna-icon"), row.querySelector(".dna-label"));
+    row.prepend(identity);
+  });
+
+  void renderSelectedAreaModelOutput(slot, area.id);
+}
+
+async function renderSelectedAreaModelOutput(slot, barangayId) {
+  try {
+    const payload = await fetchBarangayModelPrediction(barangayId);
+    if (!payload) return;
+    const existing = slot.querySelector(".ml-selected-output");
+    existing?.remove();
+    const card = document.createElement("section");
+    card.className = "ml-selected-output surface-card";
+    card.setAttribute("aria-label", "Model output, experimental");
+    const value = payload.relative_score != null
+      ? `${escapeHtml(String(payload.relative_score))}`
+      : payload.rank != null
+        ? `Rank ${escapeHtml(String(payload.rank))}`
+        : "Relative output unavailable";
+    const stale = approvedModelIsStale(payload.approved_at);
+    card.innerHTML = `<span class="eyebrow">MODEL OUTPUT (EXPERIMENTAL)</span>
+      <div class="ml-selected-output-value"><strong>${value}</strong><span class="ui-neutral-pill">Experimental</span></div>
+      <p class="ranking-subtext">${escapeHtml(payload.window || "Next 30 days")} · ${escapeHtml(payload.model_version || "Unknown version")}</p>
+      ${payload.evaluation_date ? `<p class="ranking-subtext">Evaluated ${escapeHtml(payload.evaluation_date)}</p>` : ""}
+      ${payload.baseline_comparison ? `<p class="ranking-subtext">${escapeHtml(payload.baseline_comparison)}</p>` : ""}
+      ${stale ? '<p class="ml-stale-warning" role="status">Approved model version is older than 90 days.</p>' : ""}
+      <button type="button" class="button button-secondary ml-model-card-button">Model card</button>
+      <small class="ml-output-label">${escapeHtml(payload.label)}</small>`;
+    slot.append(card);
+    card.querySelector(".ml-model-card-button").addEventListener("click", () => openModelCardModal(payload.model_card_summary));
+    void auditModelOutputView();
+  } catch (error) {
+    console.warn("Approved model output could not be loaded.", error);
+  }
+}
+
+function approvedModelIsStale(approvedAt) {
+  if (!approvedAt) return false;
+  const timestamp = Date.parse(approvedAt);
+  if (!Number.isFinite(timestamp)) return false;
+  return Date.now() - timestamp > APPROVED_MODEL_STALE_DAYS * 24 * 60 * 60 * 1000;
+}
+
+function openModelCardModal(card) {
+  const content = document.createElement("div");
+  content.className = "ml-model-card";
+  content.innerHTML = `<dl>
+    <dt>Purpose</dt><dd>${escapeHtml(card?.purpose || "Experimental model evaluation")}</dd>
+    <dt>Data used</dt><dd>${escapeHtml(JSON.stringify(card?.row_counts || {}))}</dd>
+    <dt>Features used</dt><dd>${escapeHtml((card?.features_used || []).join(", ") || "—")}</dd>
+    <dt>Features excluded</dt><dd>${escapeHtml((card?.features_excluded || []).join(", ") || "None")}</dd>
+    <dt>Split</dt><dd>${escapeHtml(card?.split || "—")}</dd>
+    <dt>Metrics versus baseline</dt><dd>${escapeHtml(JSON.stringify(card?.metrics || {}))}<br>${escapeHtml(JSON.stringify(card?.baseline_metrics || {}))}</dd>
+    <dt>Limitations</dt><dd>${escapeHtml((card?.known_limitations || []).join("; ") || "—")}</dd>
+    <dt>Evaluation date</dt><dd>${escapeHtml(card?.evaluation_date || "—")}</dd>
+  </dl>`;
+  openModal({ title: "Model card", content, initialFocus: ".modal-panel" });
+}

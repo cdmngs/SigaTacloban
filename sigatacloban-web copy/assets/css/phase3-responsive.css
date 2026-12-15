@@ -1,0 +1,6 @@
+.phase3-page .chart-card{min-width:0;overflow:hidden}
+.weather-chart-wrap,.trend-line-wrap,
+.phase3-page .chart-card canvas{display:block;max-width:100%!important}
+.weather-hero-stats,.weather-hero-stats>div{min-width:0}
+.phase3-page .chart-card canvas{width:100%!important}
+@media(max-width:1000px){.phase3-page .trend-charts-grid{grid-template-columns:minmax(0,1fr)!important}}

@@ -1,0 +1,89 @@
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay{
+  position:absolute;
+  z-index:var(--z-map-floating);
+  left:16px;
+  bottom:16px;
+  max-width:calc(100% - 32px);
+  margin:0;
+  padding:8px 10px;
+  border:1px solid var(--ui-color-border-contrast)!important;
+  border-radius:var(--ui-card-radius)!important;
+  background:var(--ui-color-surface)!important;
+  box-shadow:var(--ui-card-shadow)!important;
+  color:var(--color-text-primary);
+  font-size:12px;
+  pointer-events:none;
+}
+
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay>div,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay>div{
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+  border:0;
+}
+
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay span.legend-chip,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay span.legend-chip{
+  min-height:0;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay span.legend-chip i,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay span.legend-chip i{
+  width:8px;
+  height:8px;
+  flex:none;
+  border-radius:50%;
+}
+
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay span.legend-chip b,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay span.legend-chip b{
+  color:var(--color-text-primary);
+  font-size:12px;
+  font-weight:var(--ui-weight-medium);
+}
+
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay .risk-low i,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay .risk-low i{background-color:var(--color-risk-low)!important}
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay .risk-moderate i,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay .risk-moderate i{background-color:var(--color-risk-moderate)!important}
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay .risk-high i,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay .risk-high i{background-color:var(--color-risk-high)!important}
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay .risk-veryhigh i,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay .risk-veryhigh i{background-color:var(--color-risk-very-high)!important}
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay .risk-unknown i,
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay .risk-unknown i{background-color:var(--color-text-muted)!important}
+
+body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay[hidden],
+body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay[hidden]{display:none}
+
+@media(max-width:759px){
+  body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay,
+  body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay{
+    left:10px;
+    bottom:10px;
+    max-width:calc(100% - 20px);
+    padding:6px 9px;
+  }
+  body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay>div,
+  body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay>div{gap:5px 8px}
+  body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay span.legend-chip,
+  body[data-page="risk-map"] #app-shell .app-frame .page-content.page-map .risk-map-screen .map-risk-legend-overlay span.legend-chip b,
+  body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay span.legend-chip,
+  body[data-page="incidents"] #app-shell .app-frame .page-content .incidents-page .map-risk-legend-overlay span.legend-chip b{
+    font-size:10px;
+  }
+}

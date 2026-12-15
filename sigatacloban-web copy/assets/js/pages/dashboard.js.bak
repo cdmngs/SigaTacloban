@@ -1,0 +1,274 @@
+import { fetchRiskAreas } from "../api/risk.js?v=2026-11-28-4";
+import { fetchIncidents } from "../api/incidents.js?v=2026-11-28-4";
+import { fetchDashboardStats } from "../api/stats.js?v=2026-11-28-4";
+import { fetchWeather } from "../api/weather.js?v=2026-11-28-4";
+import { createMap } from "../maps/map-view.js?v=2026-11-28-4";
+import { addMapLayers } from "../maps/layers.js?v=2026-11-28-4";
+import { loadChartJs, chartColors, chartBaseOptions, chartGradient, describeChart } from "../charts/theme.js?v=2026-11-28-4";
+import { renderGauge } from "../ui/gauge.js?v=2026-11-28-4";
+import { createWeatherStat } from "../ui/weather-stat.js?v=2026-11-28-4";
+import { createEmptyState } from "../ui/empty-state.js?v=2026-11-28-4";
+import { iconSvg } from "../ui/icons.js?v=2026-11-28-4";
+import { escapeHtml } from "../utils/dom.js?v=2026-11-28-4";
+import { canAccessRoute } from "../core/permissions.js?v=2026-11-28-4";
+
+const styles = ["dashboard.css", "dashboard-responsive.css", "layout-overrides.css"];
+let monthlyChart;
+
+function incidentTimestamp(incident) {
+  const date = String(incident?.date || "");
+  const time = String(incident?.time || "00:00");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return Date.parse(`${date}T${time}:00+08:00`);
+  }
+  const raw = incident?.incident_datetime_utc || incident?.incident_datetime || incident?.occurredAt || incident?.createdAt;
+  return raw ? new Date(raw).getTime() : Number.NaN;
+}
+
+function formatIncidentDate(incident) {
+  const timestamp = incidentTimestamp(incident);
+  if (!Number.isFinite(timestamp)) return "Date unavailable";
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Manila",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(timestamp);
+}
+
+function formatWeatherTimestamp(value) {
+  if (!value) return "Timestamp unavailable";
+  const timestamp = new Date(value);
+  if (Number.isNaN(timestamp.getTime())) return "Timestamp unavailable";
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Manila",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(timestamp).replace(/\b(am|pm)\b/i, (suffix) => suffix.toUpperCase());
+}
+
+function severityPresentation(incident) {
+  const key = String(incident?.severity || incident?.severityLabel || "").toLowerCase().replace(/[\s_-]+/g, "");
+  const labels = { low: "Low", moderate: "Moderate", high: "High", veryhigh: "Very high" };
+  return {
+    className: labels[key] ? `risk-${key}` : "risk-unknown",
+    label: labels[key] || String(incident?.severityLabel || incident?.severity || "Unknown"),
+  };
+}
+
+function dashboardQualityMessage(highRiskCount, activeStations, stats) {
+  const stations = activeStations == null ? "—" : activeStations;
+  const summary = `${highRiskCount} high-risk barangays · ${stations} active stations`;
+  if (!stats.includes_mock_fields) return summary;
+  return `${summary}. ${stats.note || "Some incident fields are mock data and are not verified observations."}`;
+}
+
+async function ensureStyles() {
+  const pending = [];
+  for (const file of styles) {
+    const id = `phase3-${file}`;
+    let link = document.getElementById(id);
+    if (link?.sheet) continue;
+    if (!link) {
+      link = document.createElement("link");
+      link.id = id;
+      link.rel = "stylesheet";
+      link.href = file === "dashboard.css"
+        ? `assets/css/${file}?v=2026-11-28-4`
+        : `assets/css/${file}?v=2026-11-28-4`;
+    }
+    const loaded = new Promise((resolve, reject) => {
+      link.addEventListener("load", resolve, { once: true });
+      link.addEventListener("error", () => reject(new Error(`Unable to load Dashboard stylesheet: ${file}`)), { once: true });
+    });
+    pending.push(loaded);
+    if (!link.isConnected) document.head.append(link);
+  }
+  await Promise.all(pending);
+}
+
+function firstName(name) { return String(name || "Chief").split(" ")[0]; }
+function greeting(hour) { return hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"; }
+
+function renderError(main, retry) {
+  main.innerHTML = `<div class="dashboard-content"><div class="query-error" role="alert"><b>Dashboard data could not be loaded. Check the connection and retry.</b><button type="button" class="button button-primary">Retry</button></div></div>`;
+  main.querySelector("button").addEventListener("click", retry);
+}
+
+export async function mount(main, user) {
+  await ensureStyles();
+  main.innerHTML = `<div class="dashboard-skeleton"><div class="skeleton skeleton-title"></div><div class="skeleton-kpis">${Array.from({ length: 6 }, () => '<div class="skeleton"></div>').join("")}</div><div class="skeleton-row">${Array.from({ length: 3 }, () => '<div class="skeleton"></div>').join("")}</div><div class="skeleton skeleton-map"></div></div>`;
+  let requests;
+  const load = async () => {
+    try {
+      requests = await Promise.all([
+        fetchRiskAreas(),
+        fetchIncidents(),
+        fetchWeather().catch((error) => {
+          console.error("Dashboard weather is unavailable.", error);
+          return null;
+        }),
+        fetchDashboardStats(),
+      ]);
+      render(main, user, requests);
+    } catch (error) {
+      console.error("Unable to load dashboard data.", error);
+      renderError(main, load);
+    }
+  };
+  await load();
+}
+
+function render(main, user, [areas, incidents, weather, stats]) {
+  const canCreateReports = canAccessRoute(user?.role, "/reports");
+  const canViewIncidents = canAccessRoute(user?.role, "/incidents");
+  const ranked = areas.filter((area) => area.score != null).sort((a, b) => b.score - a.score);
+  const dateLabel = formatIncidentDate({ date: new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()) });
+  const highRiskCount = ranked.filter((area) => area.score >= 60).length;
+  const activeStations = stats.active_stations;
+  const monthly = stats.monthly_incidents ?? [];
+  const recentIncidents = [...incidents]
+    .sort((a, b) => {
+      const first = incidentTimestamp(a);
+      const second = incidentTimestamp(b);
+      return (Number.isFinite(second) ? second : 0) - (Number.isFinite(first) ? first : 0);
+    })
+    .slice(0, 5);
+  const count = (value) => value == null ? "—" : String(value);
+  const money = (value) => value == null ? "—" : new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 }).format(value);
+  const metrics = [
+    ["incidents", "Total incidents", count(stats.total_incidents), "Selected time window", "flame", "accent"],
+    ["areas", "High-risk areas", count(highRiskCount), "Computed risk index ≥ 60", "flame", "accent"],
+    ["damage", "Total damage", money(stats.total_damage_php), "Reported property damage", "activity", "info"],
+    ["casualties", "Total casualties", count(stats.total_casualties), "Injuries and fatalities", "shield", "accent"],
+    ["hotspots", "Risk hotspots", count(highRiskCount), "Computed risk index ≥ 60", "map", "info"],
+    ["stations", "Active stations", count(activeStations), "Confirmed operational stations", "shield", "success"],
+  ];
+  const hour = Number(new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+  main.innerHTML = `<div class="dashboard-content">
+    <div class="dashboard-heading"><div><span class="eyebrow">${dateLabel}</span><h1>${greeting(hour)}, ${escapeHtml(firstName(user?.name))}</h1><p>Here is Tacloban City’s fire risk outlook and operational picture.</p></div>${canCreateReports?`<a class="button button-secondary create-report-button" href="reports.html">${iconSvg("file", 15)}Create report</a>`:""}</div>
+    <div class="dashboard-kpis">${metrics.map(([key, label, value, detail, icon, color]) => `<article data-metric="${key}" class="surface-card stat-card stat-${color}"><div class="stat-copy"><span class="stat-icon">${iconSvg(icon, 16)}</span><div><small>${label}</small><strong data-value>${value}</strong><span class="stat-detail">${detail}</span></div></div><svg class="stat-spark" viewBox="0 0 112 34" aria-hidden="true"><polyline points="0,14 12.4,18 24.8,16 37.2,21 49.6,18 62,24 74.4,21 86.8,26 99.2,23 111.6,28"></polyline></svg></article>`).join("")}</div>
+    <div class="dashboard-middle-grid">
+      <section class="surface-card city-risk-card"><div class="risk-title-row"><div><span class="eyebrow">RISK ESTIMATE · NEXT 24 HOURS</span><h2>Overall city risk</h2></div></div><div class="gauge-slot"></div></section>
+      <div class="weather-trend-stack">
+        <section class="surface-card dashboard-weather"><div class="weather-card-top"><h2>Live weather</h2></div><div class="weather-conditions"><div class="weather-primary"><span class="weather-sun-icon" aria-hidden="true">${iconSvg(weather?.icon === "rain" ? "rain" : "sun", 40)}</span><div class="weather-current"><strong>${weather ? `${escapeHtml(weather.temperatureC)}°` : "—"}</strong><b>${weather ? escapeHtml(weather.condition) : "Weather unavailable"}</b><small>Feels like ${weather ? `${escapeHtml(weather.feelsLikeC)}°` : "—"}</small></div></div><div class="weather-meta"><span class="live-pill"><i></i>${weather ? (weather.stale ? "STALE" : "LIVE") : "UNAVAILABLE"}</span><small>${weather ? escapeHtml(weather.source || "Open-Meteo") : "Tacloban City"}</small><time>${weather?.fetchedAt ? escapeHtml(formatWeatherTimestamp(weather.fetchedAt)) : "Timestamp unavailable"}</time></div></div>${weather?.stale ? '<p class="weather-stale-badge">Stale — using the last cached reading</p>' : ""}<div class="weather-metrics"></div></section>
+        <section class="surface-card monthly-card"><div class="monthly-heading"><h2>Monthly incidents</h2><label class="year-select"><span class="sr-only">Dashboard year</span><select class="dashboard-year">${yearOptions(stats.window?.year, stats.available_years)}</select></label></div><div class="monthly-chart"><canvas aria-label="Monthly incidents" role="img"></canvas></div>${monthly.length ? "" : '<div class="dashboard-monthly-empty"></div>'}</section>
+      </div>
+      <section class="surface-card top-risk-card"><div class="panel-heading"><h2>Highest-risk barangays</h2><a href="risk-map.html">View map ${iconSvg("arrow", 11)}</a></div>${ranked.length ? `<ol class="top-risk-list">${ranked.slice(0, 5).map((area, index) => `<li><button type="button"><span class="risk-rank">${index + 1}</span><span class="risk-name"><b>${escapeHtml(area.name)}</b><small>Risk ${escapeHtml(area.trend)}</small></span><span class="risk-chip risk-${escapeHtml(area.level)}"><i></i><span>${escapeHtml(area.level)}</span></span><strong>${area.score}</strong></button></li>`).join("")}</ol>` : '<div class="dashboard-top-risk-empty"></div>'}</section>
+    </div>
+    <div class="dashboard-lower-grid"><section class="surface-card risk-overview-card"><div class="panel-heading"><h2>Risk overview</h2><a href="risk-map.html">${iconSvg("map", 12)}Open map</a></div><div class="mini-map-frame"><div class="dashboard-mini-map"></div></div></section>
+      <section class="surface-card recent-incidents-card"><div class="panel-heading"><div class="recent-heading-title"><h2>Recent incidents</h2><span class="recent-window">Latest 5</span></div>${canViewIncidents?`<a href="incidents.html">View all ${iconSvg("arrow", 11)}</a>`:""}</div><div class="recent-incident-list">${recentIncidents.length ? recentIncidents.map((incident, index) => { const severity = severityPresentation(incident); const date = formatIncidentDate(incident); return `${canViewIncidents?'<a href="incidents.html?incident='+encodeURIComponent(incident.id)+'"':'<div'} class="recent-incident"><span class="recent-incident-icon recent-${index}">${iconSvg("flame", 14)}</span><span class="recent-incident-copy"><b>${escapeHtml(incident.barangay)}</b><small>${escapeHtml(incident.class)}</small></span><time>${escapeHtml(date)}</time><span class="risk-chip ${severity.className}" title="${escapeHtml(severity.label)}"><i></i><span>${escapeHtml(severity.label)}</span></span>${canViewIncidents?'</a>':'</div>'}`; }).join("") : '<div class="dashboard-recent-empty"></div>'}</div></section></div>
+    <aside class="dashboard-quality-note" aria-label="Dashboard data quality">${iconSvg("info", 16)}<p>${escapeHtml(dashboardQualityMessage(highRiskCount, activeStations, stats))}</p></aside>
+  </div>`;
+  main.querySelector(".dashboard-monthly-empty")?.replaceChildren(createEmptyState("No data yet", "Monthly incident data is not available.", "chart"));
+  main.querySelector(".dashboard-top-risk-empty")?.replaceWith(createEmptyState("No barangays to rank", "Highest-risk areas appear when risk data is available.", "map"));
+  main.querySelector(".dashboard-recent-empty")?.replaceWith(createEmptyState("No recent incidents", "New incidents will appear here when available.", "activity"));
+  if (ranked[0] && ranked[0].score >= 40) {
+    const riskWarning = document.createElement("div");
+    riskWarning.className = "risk-warning";
+    const copy = document.createElement("span");
+    const title = document.createElement("b");
+    const detail = document.createElement("small");
+    title.textContent = "Elevated conditions detected in Tacloban City.";
+    detail.textContent = `Current outlook: ${ranked[0].score}/100.`;
+    copy.append(title, detail);
+    riskWarning.append(document.createRange().createContextualFragment(iconSvg("flame", 15)), copy);
+    main.querySelector(".city-risk-card").append(riskWarning);
+  }
+  renderGauge(main.querySelector(".gauge-slot"), ranked[0]?.score ?? null);
+  const metricElements = main.querySelector(".weather-metrics");
+  metricElements.append(
+    createWeatherStat({ icon: document.createRange().createContextualFragment(iconSvg("droplets", 20)), value: weather?.humidityPercent ?? null, suffix: "%", label: "Humidity" }),
+    createWeatherStat({ icon: document.createRange().createContextualFragment(iconSvg("rain", 20)), value: weather?.precipitationMm ?? weather?.rainfallMm ?? null, suffix: "mm", label: "Precipitation" }),
+    createWeatherStat({ icon: document.createRange().createContextualFragment(iconSvg("wind", 20)), value: weather?.windKph ?? null, suffix: "km/h", label: "Wind" }),
+  );
+  monthlyChart?.destroy();
+  void renderMonthlyChart(main.querySelector(".monthly-chart canvas"), monthly, stats.window?.year ?? null);
+  main.querySelector(".dashboard-year").addEventListener("change", async (event) => {
+    const select = event.currentTarget;
+    select.disabled = true;
+    try {
+      const next = await fetchDashboardStats(select.value);
+      updateDashboardStats(main, next, highRiskCount);
+    } catch (error) {
+      console.error("Unable to load dashboard year.", error);
+      main.dispatchEvent(new CustomEvent("app:toast", { bubbles: true, detail: { message: error.message || "Dashboard data could not be loaded.", type: "error" } }));
+    } finally {
+      select.disabled = false;
+    }
+  });
+  void renderMap(main.querySelector(".dashboard-mini-map"), areas, incidents);
+}
+
+function yearOptions(selectedYear, availableYears = []) {
+  const years = [...new Set(availableYears.map(Number).filter(Number.isInteger))].sort((a, b) => a - b);
+  if (selectedYear != null && selectedYear !== "all" && Number.isInteger(Number(selectedYear)) && !years.includes(Number(selectedYear))) {
+    years.push(Number(selectedYear));
+    years.sort((a, b) => a - b);
+  }
+  return `<option value="all"${selectedYear == null ? " selected" : ""}>All time</option>${years.map((year) => `<option value="${year}"${Number(selectedYear) === year ? " selected" : ""}>${year}</option>`).join("")}`;
+}
+
+function updateDashboardStats(main, stats, highRiskCount) {
+  const count = (value) => value == null ? "—" : String(value);
+  const money = (value) => value == null ? "—" : new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 }).format(value);
+  const values = {
+    incidents: count(stats.total_incidents),
+    areas: String(highRiskCount),
+    damage: money(stats.total_damage_php),
+    casualties: count(stats.total_casualties),
+    hotspots: String(highRiskCount),
+    stations: count(stats.active_stations),
+  };
+  for (const [key, value] of Object.entries(values)) {
+    const target = main.querySelector(`[data-metric="${key}"] [data-value]`);
+    if (target) target.textContent = value;
+  }
+  main.querySelector(".dashboard-quality-note p").textContent = dashboardQualityMessage(highRiskCount, stats.active_stations, stats);
+  const select = main.querySelector(".dashboard-year");
+  select.innerHTML = yearOptions(stats.window?.year, stats.available_years);
+  monthlyChart?.destroy();
+  const points = stats.monthly_incidents ?? [];
+  const empty = main.querySelector(".dashboard-monthly-empty");
+  if (!points.length && !empty) {
+    const wrapper = main.querySelector(".monthly-card");
+    const element = document.createElement("div");
+    element.className = "dashboard-monthly-empty";
+    wrapper.append(element);
+    element.replaceChildren(createEmptyState("No data yet", "Monthly incident data is not available.", "chart"));
+  } else if (points.length && empty) {
+    empty.remove();
+  }
+  void renderMonthlyChart(main.querySelector(".monthly-chart canvas"), points, stats.window?.year ?? null);
+}
+
+async function renderMonthlyChart(canvas, points, selectedYear) {
+  const Chart = await loadChartJs();
+  const summary = points.length
+    ? points.map((point) => `${point.month ?? "Month"}: ${point.count == null ? "unknown" : Number.isFinite(Number(point.count)) ? Number(point.count) : "unavailable"} incidents`).join("; ")
+    : "No monthly incident data is available.";
+  describeChart(canvas, "Monthly incidents by month", summary);
+  const options = {
+    ...chartBaseOptions,
+    plugins: { ...chartBaseOptions.plugins, legend: { display: false } },
+    scales: {
+      x: { ...chartBaseOptions.scales.x, ticks: { ...chartBaseOptions.scales.x.ticks, font: { size: 8 } } },
+      y: { ...chartBaseOptions.scales.y, beginAtZero: true, ticks: { ...chartBaseOptions.scales.y.ticks, maxTicksLimit: 4 } },
+    },
+  };
+  const current = selectedYear == null ? points : points.filter((point) => point.year === selectedYear);
+  monthlyChart = new Chart(canvas, {
+    type: "line",
+    data: { labels: current.map((point) => selectedYear == null ? `${point.year}-${String(point.month).padStart(2, "0")}` : point.month), datasets: [{ label: "Incidents", data: current.map((point) => point.count), fill: true, tension: 0.34, borderColor: chartColors.brandAccent, borderWidth: 2, pointRadius: 0, backgroundColor: (context) => chartGradient(context, chartColors.brandAccent, 0.2) }] },
+    options,
+  });
+}
+
+async function renderMap(container, areas, incidents) {
+  const { map } = await createMap(container, { interactive: false, zoom: 12.1 });
+  await addMapLayers(map, { areas, incidents, hotspots: [], stations: [], visibility: { riskZones: true, incidents: true, hotspots: true, fireStations: false } });
+}

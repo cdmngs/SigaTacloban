@@ -1,0 +1,1921 @@
+#app-shell .app-frame .whatif-page{
+	display:flex;
+	flex-direction:column;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page>.phase3-heading{margin-bottom:0}
+#app-shell .app-frame .whatif-picker{min-width:0}
+#app-shell .app-frame .whatif-picker-header{
+	display:flex;
+	align-items:flex-start;
+	justify-content:space-between;
+	gap:var(--space-4);
+}
+#app-shell .app-frame .whatif-picker-title{
+	min-width:0;
+	flex:0 1 20%;
+}
+#app-shell .app-frame .whatif-picker-title h2{
+	margin:var(--space-1) 0 0;
+	color:var(--ui-color-text-muted);
+	font-family:var(--ui-font-family-body);
+	font-size:var(--ui-text-body);
+	font-weight:var(--ui-weight-regular);
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-picker-controls{
+	min-width:0;
+	display:flex;
+	align-items:flex-end;
+	justify-content:flex-end;
+	gap:var(--space-2);
+	flex:1 1 80%;
+}
+#app-shell .app-frame .whatif-picker-field{
+	min-width:0;
+	flex:1 1 0;
+}
+#app-shell .app-frame .whatif-picker-field>.ui-search-control,
+#app-shell .app-frame .whatif-picker-field>.ui-form-control{
+	width:100%;
+	box-sizing:border-box;
+}
+#app-shell .app-frame .whatif-picker-meta{
+	min-width:0;
+	margin-top:var(--space-3);
+}
+#app-shell .app-frame .whatif-picker-meta>p{margin:0}
+#app-shell .app-frame .whatif-risk-meta{
+	min-width:0;
+	margin-top:var(--space-2);
+	display:flex;
+	align-items:flex-start;
+	justify-content:flex-start;
+	flex-wrap:wrap;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-risk-meta>span{align-self:center}
+#app-shell .app-frame .whatif-risk-meta .risk-chip,
+#app-shell .app-frame .whatif-risk-meta .ui-neutral-pill{
+	max-width:100%;
+	white-space:normal;
+}
+#app-shell .app-frame #scenario-content{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-selection-empty .chart-card-heading h2{
+	margin:0;
+}
+#app-shell .app-frame .whatif-selection-empty .ranking-subtext{margin:var(--space-1) 0 0}
+#app-shell .app-frame .whatif-baseline-grid{
+	display:grid;
+	grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+	align-items:stretch;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-stage2-card{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-card-heading{
+	min-width:0;
+	margin:0;
+	display:flex;
+	align-items:flex-end;
+	justify-content:space-between;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-card-heading>div{min-width:0}
+#app-shell .app-frame .whatif-card-heading h2{margin:var(--space-1) 0 0}
+#app-shell .app-frame .whatif-card-date{
+	flex:none;
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-condition-list{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+}
+#app-shell .app-frame .whatif-condition-row{
+	min-width:0;
+	padding-block:var(--space-2);
+	display:grid;
+	grid-template-columns:minmax(0,1fr) auto auto;
+	align-items:center;
+	gap:var(--space-3);
+	border-bottom:var(--ui-border-width) solid var(--color-border);
+}
+#app-shell .app-frame .whatif-condition-row:last-child{border-bottom:0}
+#app-shell .app-frame .whatif-condition-copy{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-1);
+}
+#app-shell .app-frame .whatif-condition-copy .ranking-name,
+#app-shell .app-frame .whatif-condition-copy .ranking-subtext{
+	overflow-wrap:anywhere;
+	white-space:normal;
+}
+#app-shell .app-frame .whatif-condition-value{
+	color:var(--ui-color-text-primary);
+	font-size:12px;
+	font-weight:var(--ui-weight-semibold);
+	font-variant-numeric:tabular-nums;
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-condition-copy .ranking-name{
+	font-size:12px;
+	font-weight:var(--ui-weight-semibold);
+}
+#app-shell .app-frame .whatif-condition-pill{
+	width:max-content;
+	max-width:100%;
+	justify-self:end;
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-condition-pill.is-met{
+	background:color-mix(in srgb,var(--color-brand-accent) 10%,var(--ui-color-surface));
+	color:var(--color-brand-primary);
+}
+#app-shell .app-frame .whatif-conditions-summary,
+#app-shell .app-frame .whatif-risk-footnote{
+	margin:0;
+}
+#app-shell .app-frame .whatif-card-error{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:var(--space-3);
+	flex-wrap:wrap;
+}
+#app-shell .app-frame .whatif-card-error p{margin:0}
+#app-shell .app-frame .whatif-risk-summary{
+	min-width:0;
+	display:flex;
+	align-items:center;
+	justify-content:flex-start;
+	flex-wrap:wrap;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-risk-number.trend-kpi{
+	min-height:0;
+	padding:0;
+	gap:0;
+}
+#app-shell .app-frame .whatif-risk-number>strong.risk-level-low{color:var(--ui-risk-low)}
+#app-shell .app-frame .whatif-risk-number>strong.risk-level-moderate{color:var(--ui-risk-moderate)}
+#app-shell .app-frame .whatif-risk-number>strong.risk-level-high{color:var(--ui-risk-high)}
+#app-shell .app-frame .whatif-risk-number>strong.risk-level-veryhigh{color:var(--ui-risk-very-high)}
+#app-shell .app-frame .whatif-risk-components{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-component-row.dna-row{
+	min-width:0;
+	margin:0;
+	display:grid;
+	grid-template-columns:minmax(0,1fr) minmax(0,2fr) 48px;
+	align-items:center;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-component-label{
+	min-width:0;
+	overflow-wrap:anywhere;
+	white-space:normal;
+	font-size:12px;
+	font-weight:var(--ui-weight-semibold);
+}
+#app-shell .app-frame .whatif-component-row .dna-track{
+	min-width:0;
+	height:var(--space-2);
+	background:var(--color-border);
+}
+#app-shell .app-frame .whatif-component-row .dna-track i{
+	background:var(--color-brand-accent);
+}
+#app-shell .app-frame .whatif-component-row>b{
+	width:auto;
+	color:var(--ui-color-text-primary);
+	font-size:12px;
+	font-weight:var(--ui-weight-semibold);
+	font-variant-numeric:tabular-nums;
+	text-align:right;
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-risk-incidents,
+#app-shell .app-frame .whatif-no-risk-caption{margin:0}
+#app-shell .app-frame .whatif-skeleton-rows{gap:0}
+#app-shell .app-frame .whatif-skeleton-label{width:55%}
+#app-shell .app-frame .whatif-skeleton-caption{width:72%}
+#app-shell .app-frame .whatif-skeleton-value{width:64px}
+#app-shell .app-frame .whatif-skeleton-pill{width:100%;height:var(--ui-control-compact-height)}
+#app-shell .app-frame .whatif-skeleton-summary{width:38%;margin-top:var(--space-3)}
+#app-shell .app-frame .whatif-risk-skeleton{
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-4);
+}
+#app-shell .app-frame .whatif-skeleton-score{width:38%;height:var(--ui-control-height)}
+#app-shell .app-frame .whatif-skeleton-bar{height:var(--space-2)}
+#app-shell .app-frame .whatif-skeleton-percent{width:48px}
+#app-shell .app-frame .whatif-week-outlook{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-outlook-days{
+	min-width:0;
+	display:grid;
+	grid-template-columns:repeat(7,minmax(0,1fr));
+	grid-auto-rows:1fr;
+	align-items:stretch;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-outlook-day{
+	min-width:0;
+	padding:var(--space-2);
+	display:grid;
+	grid-template-rows:calc(var(--ui-control-height) + var(--space-1)) var(--ui-control-compact-height);
+	align-items:center;
+	gap:var(--space-1);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--ui-color-surface);
+}
+#app-shell .app-frame .whatif-outlook-day-heading{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	gap:var(--space-1);
+	text-align:center;
+}
+#app-shell .app-frame .whatif-outlook-day-heading .ranking-name,
+#app-shell .app-frame .whatif-outlook-day-heading .ranking-subtext{
+	max-width:100%;
+	overflow-wrap:anywhere;
+	white-space:normal;
+}
+#app-shell .app-frame .whatif-outlook-count{
+	justify-content:center;
+}
+#app-shell .app-frame .whatif-outlook-footer{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	flex-wrap:wrap;
+	gap:var(--space-2) var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-outlook-legend{
+	justify-content:flex-start;
+	gap:var(--space-1);
+}
+#app-shell .app-frame .whatif-outlook-legend .weather-barangay-legend-item{
+	gap:var(--space-1);
+}
+#app-shell .app-frame .whatif-highlights-card{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-highlights-rows{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+}
+#app-shell .app-frame .whatif-highlight-row{
+	min-width:0;
+	padding-block:var(--space-2);
+	display:grid;
+	grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);
+	align-items:center;
+	gap:var(--ui-card-gap);
+	border-bottom:var(--ui-border-width) solid var(--color-border);
+}
+#app-shell .app-frame .whatif-highlight-row:last-child{border-bottom:0}
+#app-shell .app-frame .whatif-highlight-label,
+#app-shell .app-frame .whatif-highlight-value,
+#app-shell .app-frame .whatif-highlight-context{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-1);
+}
+#app-shell .app-frame .whatif-highlight-label .ranking-name,
+#app-shell .app-frame .whatif-highlight-value,
+#app-shell .app-frame .whatif-highlight-value>strong{
+	font-size:12px;
+	font-weight:var(--ui-weight-semibold);
+}
+#app-shell .app-frame .whatif-highlight-value>span{
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-caption);
+	font-weight:var(--ui-weight-regular);
+}
+#app-shell .app-frame .whatif-highlight-value>strong{
+	color:var(--ui-color-text-primary);
+	font-variant-numeric:tabular-nums;
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-highlight-context{
+	display:flex;
+	align-items:flex-start;
+	justify-content:flex-end;
+	flex-direction:row;
+	flex-wrap:wrap;
+	gap:var(--space-1);
+}
+#app-shell .app-frame .whatif-highlight-context .ranking-subtext{
+	min-width:0;
+	text-align:right;
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-highlight-context .whatif-condition-pill{
+	width:max-content;
+	max-width:100%;
+	flex:none;
+}
+#app-shell .app-frame .whatif-model-output{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-model-output-value,
+#app-shell .app-frame .ml-selected-output-value{
+	display:flex;
+	align-items:center;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-model-output-value>strong,
+#app-shell .app-frame .ml-selected-output-value>strong{
+	color:var(--ui-color-text-primary);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-semibold);
+}
+#app-shell .app-frame .whatif-model-output p,
+#app-shell .app-frame .ml-selected-output p{margin:0}
+#app-shell .app-frame .whatif-skeleton-day-heading{width:72%;height:var(--ui-text-body);justify-self:center}
+#app-shell .app-frame .whatif-skeleton-day-count{
+	width:var(--ui-control-compact-height);
+	height:var(--ui-control-compact-height);
+	justify-self:center;
+	border-radius:var(--ui-control-radius);
+}
+#app-shell .app-frame .whatif-skeleton-highlight-label{width:70%;height:var(--ui-text-body)}
+#app-shell .app-frame .whatif-skeleton-highlight-value{width:65%;height:var(--ui-text-body)}
+#app-shell .app-frame .whatif-skeleton-highlight-context{width:80%;height:var(--ui-text-body)}
+@media(max-width:1099px){
+	#app-shell .app-frame .whatif-outlook-days{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:899px){
+	#app-shell .app-frame .whatif-baseline-grid{
+		grid-template-columns:minmax(0,1fr);
+	}
+	#app-shell .app-frame .whatif-picker-header{
+		flex-direction:column;
+	}
+	#app-shell .app-frame .whatif-picker-controls{
+		width:100%;
+		justify-content:flex-start;
+	}
+	#app-shell .app-frame .whatif-picker-title{flex-basis:auto}
+}
+#app-shell .app-frame .whatif-saved-section{
+	min-width:0;
+	margin-top:var(--space-4);
+	padding-top:var(--space-3);
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-2);
+	border-top:var(--ui-border-width) solid var(--color-border);
+}
+#app-shell .app-frame .whatif-saved-heading,
+#app-shell .app-frame .whatif-save-row{
+	min-width:0;
+	display:flex;
+	align-items:flex-end;
+	justify-content:space-between;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-saved-heading h2{
+	margin:var(--space-1) 0 0;
+	font-size:var(--ui-text-card-title);
+}
+#app-shell .app-frame .whatif-unsaved-indicator{
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-caption);
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-save-name{
+	min-width:0;
+	flex:1 1 320px;
+}
+#app-shell .app-frame .whatif-save-name input{width:100%}
+#app-shell .app-frame .whatif-save-button{
+	flex:none;
+	min-height:var(--ui-control-height);
+}
+#app-shell .app-frame .whatif-saved-error,
+#app-shell .app-frame .whatif-rename-error{
+	padding:var(--space-2) var(--space-3);
+	border:var(--ui-border-width) solid var(--color-status-danger);
+	border-radius:var(--ui-control-radius);
+	background:color-mix(in srgb,var(--color-status-danger) 7%,white);
+	color:var(--color-status-danger);
+	font-size:var(--ui-text-modal-body);
+}
+#app-shell .app-frame .whatif-saved-error[hidden]{display:none}
+#app-shell .app-frame .whatif-saved-list,
+#app-shell .app-frame .whatif-saved-loading{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-saved-loading .skeleton{
+	width:100%;
+	height:52px;
+	border-radius:var(--ui-control-radius);
+}
+#app-shell .app-frame .whatif-saved-empty{
+	min-height:72px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	flex-direction:column;
+	gap:var(--space-1);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	color:var(--ui-color-text-muted);
+	text-align:center;
+}
+#app-shell .app-frame .whatif-saved-row{
+	min-width:0;
+	padding:var(--space-2) var(--space-3);
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:var(--space-3);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+}
+#app-shell .app-frame .whatif-saved-row.is-active{
+	border-color:var(--color-brand-accent);
+	background:color-mix(in srgb,var(--color-brand-accent) 5%,white);
+}
+#app-shell .app-frame .whatif-saved-row>div:first-child{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+}
+#app-shell .app-frame .whatif-saved-row b,
+#app-shell .app-frame .whatif-saved-row small{
+	overflow:hidden;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-saved-row small{
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-caption);
+}
+#app-shell .app-frame .whatif-saved-actions{
+	flex:none;
+	display:flex;
+	gap:var(--space-1);
+}
+#app-shell .app-frame .whatif-scenario-modal{
+	width:min(520px,96vw);
+}
+#app-shell .app-frame .whatif-rename-content{
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-rename-content input{width:100%}
+@media(max-width:599px){
+	#app-shell .app-frame .whatif-outlook-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+	#app-shell .app-frame .whatif-picker-controls{
+		align-items:stretch;
+		flex-direction:column;
+	}
+	#app-shell .app-frame .whatif-picker-field{
+		width:100%;
+		min-width:0;
+	}
+	#app-shell .app-frame .whatif-highlight-row{
+		grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+		align-items:start;
+	}
+	#app-shell .app-frame .whatif-highlight-context{
+		grid-column:1/-1;
+		justify-content:flex-start;
+	}
+	#app-shell .app-frame .whatif-highlight-context .ranking-subtext{
+		text-align:left;
+	}
+	#app-shell .app-frame .whatif-risk-meta{
+		align-items:flex-start;
+	}
+	#app-shell .app-frame .whatif-save-row{
+		align-items:stretch;
+		flex-direction:column;
+	}
+	#app-shell .app-frame .whatif-save-name{
+		flex-basis:auto;
+	}
+	#app-shell .app-frame .whatif-save-button{
+		width:100%;
+	}
+	#app-shell .app-frame .whatif-saved-heading{
+		align-items:flex-start;
+		flex-direction:column;
+	}
+	#app-shell .app-frame .whatif-saved-row{
+		align-items:flex-start;
+		flex-direction:column;
+	}
+	#app-shell .app-frame .whatif-saved-actions{
+		width:100%;
+		flex-wrap:wrap;
+	}
+	#app-shell .app-frame .whatif-saved-actions .button{
+		flex:1 1 80px;
+	}
+}
+
+/* ===== What-If page ===== */
+#app-shell .app-frame .whatif-page{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page>.phase3-heading{margin-bottom:0}
+#app-shell .app-frame .whatif-page .whatif-top-row{
+	min-width:0;
+	display:grid;
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	align-items:stretch;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page .whatif-picker,
+#app-shell .app-frame .whatif-page .whatif-saved-card{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-4);
+}
+#app-shell .app-frame .whatif-page .whatif-picker-header{
+	min-width:0;
+	display:flex;
+	align-items:flex-start;
+	justify-content:space-between;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-page .whatif-picker-title{min-width:0}
+#app-shell .app-frame .whatif-page .whatif-picker-title h2{
+	margin:var(--space-1) 0 0;
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-page .whatif-risk-meta{
+	min-width:0;
+	margin-top:var(--space-3);
+	display:flex;
+	align-items:center;
+	flex-wrap:wrap;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-page .whatif-picker-controls{
+	min-width:0;
+	display:grid;
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	align-items:end;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page .whatif-picker-field{min-width:0}
+#app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control,
+#app-shell .app-frame .whatif-page .whatif-picker-field .ui-form-control{width:100%}
+#app-shell .app-frame .whatif-page .whatif-picker-meta{
+	min-height:var(--ui-text-caption);
+	margin:calc(-1 * var(--space-2)) 0 0;
+	color:var(--ui-color-text-muted);
+}
+#app-shell .app-frame .whatif-page .whatif-saved-section{
+	min-width:0;
+	margin:0;
+	padding:0;
+	border:0;
+}
+#app-shell .app-frame .whatif-page .whatif-saved-heading{
+	min-width:0;
+	display:flex;
+	align-items:flex-start;
+	justify-content:space-between;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-page .whatif-saved-heading h2{margin-top:var(--space-1)}
+#app-shell .app-frame .whatif-page .whatif-unsaved-indicator{
+	padding-top:var(--space-2);
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-caption);
+	text-align:right;
+	white-space:normal;
+}
+#app-shell .app-frame .whatif-page .whatif-save-row{
+	min-width:0;
+	margin-top:var(--space-3);
+	display:grid;
+	grid-template-columns:minmax(0,1fr) auto;
+	align-items:end;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-page .whatif-save-name{min-width:0}
+#app-shell .app-frame .whatif-page .whatif-save-name input{width:100%}
+#app-shell .app-frame .whatif-page .whatif-save-button{white-space:nowrap}
+#app-shell .app-frame .whatif-page .whatif-saved-error{margin-top:var(--space-2)}
+#app-shell .app-frame .whatif-page .whatif-saved-list{margin-top:var(--space-3)}
+#app-shell .app-frame .whatif-page .whatif-saved-empty-state{
+	min-height:100px;
+	padding:var(--space-3);
+	border:var(--ui-border-width) dashed var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--ui-color-canvas);
+}
+#app-shell .app-frame .whatif-page .whatif-saved-empty-state strong{
+	color:var(--ui-color-text-primary);
+	font-size:var(--ui-text-empty-title);
+}
+#app-shell .app-frame .whatif-page .whatif-saved-empty-state small{
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-empty-detail);
+}
+#app-shell .app-frame .whatif-page .whatif-card-heading{
+	min-width:0;
+	margin:0;
+	display:flex;
+	align-items:flex-end;
+	justify-content:space-between;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-page .whatif-card-heading>div{min-width:0}
+#app-shell .app-frame .whatif-page .whatif-card-heading h2{
+	margin:var(--space-1) 0 0;
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-page .whatif-card-date{
+	flex:none;
+	color:var(--ui-color-text-muted);
+	font-size:var(--ui-text-caption);
+	text-align:right;
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-page .whatif-baseline-card,
+#app-shell .app-frame .whatif-page .whatif-risk-basis,
+#app-shell .app-frame .whatif-page .whatif-week-outlook,
+#app-shell .app-frame .whatif-page .whatif-highlights-card{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-4);
+}
+#app-shell .app-frame .whatif-page .whatif-condition-list{
+	min-width:0;
+	display:grid;
+	grid-template-columns:repeat(4,minmax(0,1fr));
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page .whatif-condition-tile{
+	min-width:0;
+	padding:var(--space-4);
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	gap:var(--space-3);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--ui-color-surface);
+}
+#app-shell .app-frame .whatif-page .whatif-condition-tile-heading{
+	width:100%;
+	min-width:0;
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-page .whatif-condition-tile-heading .ranking-name{
+	min-width:0;
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-page .whatif-condition-pill{
+	position:static;
+	flex:none;
+	color:var(--ui-color-text-muted);
+}
+#app-shell .app-frame .whatif-page .whatif-condition-pill.is-met{
+	background:color-mix(in srgb,var(--color-brand-accent) 10%,var(--ui-color-surface));
+	color:var(--color-brand-primary);
+}
+#app-shell .app-frame .whatif-page .whatif-condition-value{
+	color:var(--ui-color-text-primary);
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-semibold);
+	font-variant-numeric:tabular-nums;
+	line-height:1.1;
+}
+#app-shell .app-frame .whatif-page .whatif-condition-tile>.ranking-subtext{
+	margin-top:calc(-1 * var(--space-2));
+	min-height:0;
+}
+#app-shell .app-frame .whatif-page .whatif-conditions-summary,
+#app-shell .app-frame .whatif-page .whatif-risk-incidents,
+#app-shell .app-frame .whatif-page .whatif-risk-footnote{margin:0}
+#app-shell .app-frame .whatif-page .whatif-risk-layout{
+	min-width:0;
+	display:grid;
+	grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+	align-items:center;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page .whatif-risk-primary{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-page .whatif-risk-summary{
+	min-width:0;
+	display:flex;
+	align-items:center;
+	flex-wrap:wrap;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-page .whatif-risk-number.trend-kpi{
+	min-height:0;
+	padding:0;
+}
+#app-shell .app-frame .whatif-page .whatif-risk-number>strong{
+	color:var(--ui-color-text-primary);
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-display);
+	font-weight:var(--ui-weight-semibold);
+	font-variant-numeric:tabular-nums;
+}
+#app-shell .app-frame .whatif-page .whatif-risk-components{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-4);
+}
+#app-shell .app-frame .whatif-page .whatif-component-row.dna-row{
+	min-width:0;
+	margin:0;
+	display:grid;
+	grid-template-columns:minmax(110px,1fr) minmax(0,1.6fr) 48px;
+	align-items:center;
+	gap:var(--space-3);
+}
+#app-shell .app-frame .whatif-page .whatif-component-label{
+	min-width:0;
+	overflow-wrap:anywhere;
+	font-weight:var(--ui-weight-medium);
+}
+#app-shell .app-frame .whatif-page .whatif-component-row .dna-track{
+	min-width:0;
+	height:var(--space-2);
+	overflow:hidden;
+	border-radius:var(--ui-chip-radius);
+	background:var(--color-bg-tint);
+}
+#app-shell .app-frame .whatif-page .whatif-component-row .dna-track i{
+	background:var(--color-brand-accent);
+}
+#app-shell .app-frame .whatif-page .whatif-component-row>b{
+	color:var(--ui-color-text-primary);
+	font-size:var(--ui-text-body);
+	font-variant-numeric:tabular-nums;
+	text-align:right;
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-page .whatif-week-outlook{overflow:hidden}
+#app-shell .app-frame .whatif-page .whatif-updated-label{
+	display:inline-flex;
+	align-items:center;
+	gap:var(--space-1);
+}
+#app-shell .app-frame .whatif-page .whatif-updated-label svg{
+	width:var(--ui-icon-small);
+	height:var(--ui-icon-small);
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-scroll{
+	width:100%;
+	max-width:100%;
+	min-width:0;
+	overflow-x:auto;
+	overflow-y:hidden;
+	overscroll-behavior-x:contain;
+	scrollbar-color:var(--color-border) transparent;
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-days{
+	width:max(100%,700px);
+	min-width:0;
+	display:grid;
+	grid-template-columns:repeat(7,minmax(0,1fr));
+	align-items:stretch;
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-day{
+	min-width:0;
+	padding:var(--space-2);
+	display:grid;
+	grid-template-rows:minmax(2lh,auto) auto;
+	align-items:center;
+	gap:var(--space-2);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--ui-color-surface);
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-day-heading{
+	min-width:0;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	text-align:center;
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-day-heading .ranking-name{
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-count{
+	width:100%;
+	justify-content:center;
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-count .weather-day-count{
+	min-height:var(--ui-control-height);
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-footer{
+	min-width:0;
+	display:flex;
+	align-items:center;
+	justify-content:flex-end;
+	flex-wrap:wrap;
+	gap:var(--space-2) var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page .whatif-outlook-legend{
+	margin-left:auto;
+	justify-content:flex-end;
+}
+#app-shell .app-frame .whatif-page .whatif-highlights-rows{
+	min-width:0;
+	display:grid;
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	gap:var(--ui-card-gap);
+}
+#app-shell .app-frame .whatif-page .whatif-highlight-card{
+	min-width:0;
+	padding:var(--space-3);
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	gap:var(--space-2);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--ui-color-surface);
+}
+#app-shell .app-frame .whatif-page .whatif-highlight-heading{
+	width:100%;
+	min-width:0;
+	display:flex;
+	align-items:flex-start;
+	justify-content:space-between;
+	gap:var(--space-2);
+}
+#app-shell .app-frame .whatif-page .whatif-highlight-heading>div{
+	min-width:0;
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-1);
+}
+#app-shell .app-frame .whatif-page .whatif-highlight-heading .ranking-name{
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-page .whatif-highlight-heading .ranking-subtext{
+	white-space:nowrap;
+}
+#app-shell .app-frame .whatif-page .whatif-highlight-value{
+	color:var(--ui-color-text-primary);
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-semibold);
+	font-variant-numeric:tabular-nums;
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-page .whatif-highlight-caption,
+#app-shell .app-frame .whatif-page .whatif-highlight-context{
+	overflow-wrap:anywhere;
+}
+#app-shell .app-frame .whatif-page .whatif-selection-empty{
+	min-height:180px;
+	display:grid;
+	place-items:center;
+	text-align:center;
+}
+#app-shell .app-frame .whatif-page .whatif-selection-empty .shared-empty-state{
+	width:100%;
+	min-height:140px;
+}
+#app-shell .app-frame .whatif-page .whatif-skeleton-rows{
+	margin:0;
+}
+#app-shell .app-frame .whatif-page .whatif-skeleton-label{width:60%;height:var(--ui-text-body)}
+#app-shell .app-frame .whatif-page .whatif-skeleton-caption{width:78%;height:var(--ui-text-caption)}
+#app-shell .app-frame .whatif-page .whatif-skeleton-value{width:64px;height:var(--ui-text-stat-number)}
+#app-shell .app-frame .whatif-page .whatif-skeleton-pill{width:56px;height:var(--ui-control-compact-height)}
+#app-shell .app-frame .whatif-page .whatif-skeleton-score{width:150px;height:var(--ui-text-display)}
+#app-shell .app-frame .whatif-page .whatif-skeleton-highlight-label{width:65%;height:var(--ui-text-body)}
+#app-shell .app-frame .whatif-page .whatif-skeleton-highlight-value{width:58%;height:var(--ui-text-stat-number)}
+#app-shell .app-frame .whatif-page .whatif-skeleton-highlight-context{width:85%;height:var(--ui-text-caption)}
+@media(max-width:899px){
+	#app-shell .app-frame .whatif-page .whatif-top-row{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:699px){
+	#app-shell .app-frame .whatif-page .whatif-risk-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:599px){
+	#app-shell .app-frame .whatif-page .whatif-condition-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+	#app-shell .app-frame .whatif-page .whatif-save-row{
+		grid-template-columns:minmax(0,1fr);
+		align-items:stretch;
+	}
+	#app-shell .app-frame .whatif-page .whatif-save-button{width:100%}
+	#app-shell .app-frame .whatif-page .whatif-saved-heading{
+		align-items:flex-start;
+		flex-direction:column;
+	}
+	#app-shell .app-frame .whatif-page .whatif-unsaved-indicator{
+		padding-top:0;
+		text-align:left;
+	}
+	#app-shell .app-frame .whatif-page .whatif-card-heading{
+		align-items:flex-start;
+		flex-direction:column;
+	}
+	#app-shell .app-frame .whatif-page .whatif-card-date{text-align:left}
+	#app-shell .app-frame .whatif-page .whatif-outlook-days{width:max(100%,700px)}
+	#app-shell .app-frame .whatif-page .whatif-component-row.dna-row{
+		grid-template-columns:minmax(110px,1fr) minmax(0,1.5fr) 48px;
+	}
+}
+@media(max-width:359px){
+	#app-shell .app-frame .whatif-page .whatif-picker-controls{grid-template-columns:minmax(0,1fr)}
+	#app-shell .app-frame .whatif-page .whatif-highlights-rows{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== What-If saved scenarios ===== */
+body[data-page="what-if"] #app-shell .app-frame .page-content{
+	overflow:visible;
+}
+html:has(> body[data-page="what-if"]){
+	scrollbar-gutter:auto;
+	scrollbar-width:auto;
+	scrollbar-color:auto;
+}
+#app-shell .app-frame .whatif-page .whatif-top-row{align-items:start}
+#app-shell .app-frame .whatif-page .whatif-saved-card{height:auto;align-self:start}
+#app-shell .app-frame .whatif-page .whatif-saved-list{max-height:none;overflow:visible;overscroll-behavior:contain}
+#app-shell .app-frame .whatif-page .whatif-saved-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#app-shell .app-frame .whatif-page .whatif-saved-row b{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app-shell .app-frame .whatif-page .whatif-saved-actions{min-width:0;flex-wrap:nowrap;white-space:nowrap}
+#app-shell .app-frame .whatif-page .whatif-save-row{grid-template-columns:minmax(0,1fr) auto}
+#app-shell .app-frame .whatif-page .whatif-save-name{min-width:0}
+#app-shell .app-frame .whatif-page .whatif-save-name input{min-width:0}
+#app-shell .app-frame .whatif-page .whatif-save-button{width:auto;min-width:0}
+#app-shell .app-frame .whatif-page .whatif-risk-meta .risk-chip,
+#app-shell .app-frame .whatif-page .whatif-risk-meta .ui-neutral-pill{width:fit-content;max-width:100%;white-space:nowrap}
+@media(max-width:599px){
+	#app-shell .app-frame .whatif-page .whatif-saved-row{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2)}
+	#app-shell .app-frame .whatif-page .whatif-saved-actions{gap:4px}
+	#app-shell .app-frame .whatif-page .whatif-saved-actions .button{min-width:0;padding-inline:6px}
+	#app-shell .app-frame .whatif-page .whatif-save-row{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2)}
+	#app-shell .app-frame .whatif-page .whatif-save-button{padding-inline:8px;font-size:var(--ui-text-caption)}
+}
+
+/* ===== Delete planning scenario modal ===== */
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal{
+	width:min(440px,calc(100vw - 32px));
+	padding:0;
+	overflow:hidden;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal>header{
+	min-height:0;
+	margin:0 20px;
+	padding:14px 0;
+	gap:12px;
+	border-bottom:1px solid var(--color-border);
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .modal-heading-copy{
+	min-width:0;
+	flex:1;
+	display:flex;
+	flex-direction:column;
+	gap:4px;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal>header h2{
+	margin:0;
+	font-family:var(--ui-font-family-body);
+	font-size:10px;
+	font-weight:700;
+	letter-spacing:.08em;
+	line-height:1.4;
+	text-transform:uppercase;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .modal-heading-copy p{
+	margin:0;
+	color:var(--color-text-muted);
+	font-size:12px;
+	line-height:1.4;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal>header .icon-button{
+	width:36px;
+	min-width:36px;
+	height:36px;
+	min-height:36px;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal>.dialog-copy{
+	margin:0;
+	padding:20px;
+	color:var(--color-text-primary);
+	font-size:13px;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .whatif-delete-message{
+	margin:0;
+	display:flex;
+	align-items:center;
+	gap:12px;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .whatif-delete-warning{
+	width:34px;
+	height:34px;
+	flex:none;
+	display:grid;
+	place-items:center;
+	border-radius:9px;
+	background:color-mix(in srgb,var(--color-status-danger) 9%,white);
+	color:var(--color-status-danger);
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .whatif-delete-warning svg{
+	width:16px;
+	height:16px;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .whatif-delete-message b{
+	color:var(--color-text-primary);
+	font-weight:700;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal>.dialog-actions{
+	margin:0 20px;
+	padding:14px 0 20px;
+	gap:10px;
+	border-top:1px solid var(--color-border);
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .dialog-actions .button{
+	min-width:96px;
+	min-height:40px;
+	padding-inline:16px;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .whatif-delete-confirm{
+	border-color:var(--color-status-danger);
+	background:var(--color-status-danger);
+	color:#fff;
+	box-shadow:none;
+}
+.modal-backdrop .modal-panel.whatif-delete-scenario-modal .whatif-delete-confirm:hover:not(:disabled){
+	border-color:color-mix(in srgb,var(--color-status-danger) 88%,black);
+	background:color-mix(in srgb,var(--color-status-danger) 88%,black);
+}
+
+/* === WHAT-IF UI FIX (scoped) === */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill{
+	width:fit-content;
+	max-width:100%;
+	min-height:24px;
+	padding:0 var(--space-2);
+	display:inline-flex;
+	align-items:center;
+	justify-content:flex-start;
+	gap:var(--space-1);
+	white-space:nowrap;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill>i{
+	width:6px;
+	height:6px;
+	flex:0 0 6px;
+	border-radius:50%;
+	background:var(--color-text-muted);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill.is-met{
+	background:#FFF5D6;
+	color:var(--color-status-warning);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill.is-met>i{
+	background:var(--color-risk-moderate);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill:not(.is-met){
+	background:var(--color-bg-tint);
+	color:var(--color-text-muted);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-heading{
+	align-items:center;
+	flex-direction:row;
+	justify-content:space-between;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-heading h2{
+	margin:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-window{
+	margin:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-value>strong.whatif-model-output-placeholder{
+	color:var(--color-text-muted);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .ml-model-card-button{
+	width:auto;
+	min-width:0;
+	height:40px;
+	min-height:40px;
+	align-self:flex-start;
+	padding-inline:var(--space-4);
+	border:1px solid var(--color-border);
+	background:var(--color-bg-surface);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-button{
+	height:40px;
+	min-height:40px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-button:disabled{
+	opacity:.55;
+	box-shadow:none;
+	cursor:not-allowed;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button{
+	box-sizing:border-box;
+	height:32px;
+	min-height:32px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button-danger{
+	border:1px solid var(--color-status-danger);
+	background:var(--color-bg-surface);
+	color:var(--color-status-danger);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button-danger:hover:not(:disabled){
+	background:color-mix(in srgb,var(--color-status-danger) 5%,var(--color-bg-surface));
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control{
+	box-sizing:border-box;
+	height:40px;
+	min-height:40px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control:focus-within{
+	border-color:var(--color-brand-accent);
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:2px;
+	box-shadow:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control input:focus-visible{
+	outline:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field{
+	position:relative;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field::after{
+	width:7px;
+	height:7px;
+	position:absolute;
+	right:13px;
+	bottom:15px;
+	transform:rotate(45deg);
+	border-right:1.5px solid var(--color-text-secondary);
+	border-bottom:1.5px solid var(--color-text-secondary);
+	content:"";
+	pointer-events:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field .ui-form-control{
+	box-sizing:border-box;
+	height:40px;
+	min-height:40px;
+	padding-right:34px;
+	appearance:none;
+	background:var(--color-bg-surface);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field:focus-within{
+	border-radius:var(--ui-control-radius);
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:2px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field .ui-form-control:focus-visible{
+	outline:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-name input{
+	box-sizing:border-box;
+	height:40px;
+	min-height:40px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-name:focus-within{
+	border-radius:var(--ui-control-radius);
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:2px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-name input:focus-visible{
+	outline:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page :is(button,input,select,textarea):focus-visible,
+body[data-page="what-if"] #app-shell .app-frame [role="banner"] :is(button,a):focus-visible{
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:2px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-picker-field .ui-search-control input:focus-visible,
+body[data-page="what-if"] #app-shell .app-frame .whatif-select-field .ui-form-control:focus-visible,
+body[data-page="what-if"] #app-shell .app-frame .whatif-save-name input:focus-visible{
+	outline:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-scenario-modal :is(button,input):focus-visible{
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:2px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-scenario-modal .whatif-rename-content .ui-form-control{
+	height:40px;
+	min-height:40px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-scenario-modal .whatif-rename-content .ui-form-label:focus-within{
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:2px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-scenario-modal .whatif-rename-content input:focus-visible{
+	outline:0;
+}
+@media(max-width:1099px){
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-top-row{
+		grid-template-columns:minmax(0,1fr);
+	}
+}
+@media(max-width:767px){
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-list{
+		grid-template-columns:repeat(2,minmax(0,1fr));
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlights-rows{
+		grid-template-columns:minmax(0,1fr);
+	}
+}
+@media(max-width:599px){
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-list{
+		grid-template-columns:minmax(0,1fr);
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-days{
+		width:100%;
+		grid-template-columns:repeat(2,minmax(0,1fr));
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-row{
+		grid-template-columns:minmax(0,1fr);
+		align-items:start;
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions{
+		width:100%;
+		flex-wrap:wrap;
+	}
+}
+
+body[data-page="what-if"]{
+	--whatif-text-primary:var(--color-text-primary);
+	--whatif-text-secondary:var(--color-text-muted);
+	--whatif-card-border:color-mix(in srgb,var(--color-brand-accent) 16%,var(--color-border));
+	--whatif-card-shadow:0 8px 22px rgba(127,35,4,.07);
+	--whatif-badge-met:var(--color-orange-900);
+	--whatif-badge-partial:color-mix(in srgb,var(--color-orange-500) 14%,var(--color-bg-tint));
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-week-outlook,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlights-card{
+	--ui-color-border-contrast:var(--whatif-card-border);
+	--ui-card-shadow:var(--whatif-card-shadow);
+	border:1px solid var(--whatif-card-border);
+	box-shadow:var(--whatif-card-shadow);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-week-outlook .whatif-card-heading h2,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlights-card .whatif-card-heading h2,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-heading .ranking-name,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-value{
+	color:var(--whatif-text-primary);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-week-outlook .eyebrow,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlights-card .eyebrow,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-week-outlook .ranking-subtext,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day-heading .ranking-name,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlights-card .ranking-subtext{
+	color:var(--whatif-text-secondary);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day{
+	border-color:var(--whatif-card-border);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-count .weather-day-count{
+	width:36px;
+	height:36px;
+	min-height:36px;
+	padding:0;
+	border-radius:8px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-legend{
+	gap:8px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-legend .weather-barangay-legend-item{
+	gap:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlights-rows{
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	gap:var(--space-4);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-card{
+	padding:var(--space-4);
+	gap:var(--space-2);
+	border:1px solid var(--whatif-card-border);
+	border-radius:12px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-heading .ranking-name{
+	font-weight:var(--ui-weight-semibold);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-value{
+	font-size:clamp(20px,2vw,24px);
+	font-weight:var(--ui-weight-bold);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status.is-met{
+	background:var(--whatif-badge-met);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status.is-partial{
+	background:var(--whatif-badge-partial);
+	color:var(--color-status-warning);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status.is-partial>i{
+	background:var(--color-risk-moderate);
+}
+@media(max-width:599px){
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-days{
+		width:max(100%,700px);
+		grid-template-columns:repeat(7,minmax(0,1fr));
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-week-outlook .whatif-card-date{
+		align-self:flex-end;
+		text-align:right;
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-card{
+		position:relative;
+		padding-top:40px;
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-heading{
+		display:block;
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-heading .ranking-subtext{
+		white-space:normal;
+		overflow-wrap:anywhere;
+	}
+	body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status{
+		position:absolute;
+		top:16px;
+		right:16px;
+	}
+}
+
+/* Scoped Dashboard/Risk Map controls for the Barangay and Saved Planning cards */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-top-row{
+	align-items:stretch;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-card{
+	align-self:stretch;
+	height:100%;
+	padding:var(--ui-card-padding);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-card-radius);
+	background:var(--color-bg-surface);
+	box-shadow:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field>span:first-child,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-name>span{
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-form);
+	font-weight:var(--ui-weight-semibold);
+	letter-spacing:.04em;
+	text-transform:uppercase;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field .ui-form-control,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-name input{
+	height:44px;
+	min-height:44px;
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--color-bg-surface);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control{
+	padding-inline:var(--space-3);
+	gap:var(--space-2);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field::after{
+	border-right-color:var(--color-text-muted);
+	border-bottom-color:var(--color-text-muted);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control:focus-within,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field:focus-within,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-name:focus-within{
+	border-color:var(--color-brand-accent);
+	outline:2px solid var(--color-brand-accent);
+	outline-offset:2px;
+	box-shadow:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-meta{
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-2);
+	margin:var(--space-3) 0 0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta{
+	min-height:0;
+	margin-top:var(--space-2);
+	gap:var(--space-2);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-index-pill{
+	min-height:24px;
+	padding:3px 9px;
+	display:inline-flex;
+	align-items:center;
+	gap:5px;
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:999px;
+	background:var(--ui-risk-neutral-bg);
+	color:var(--ui-risk-neutral-text);
+	font-size:var(--ui-text-chip);
+	font-weight:var(--ui-weight-bold);
+	letter-spacing:.03em;
+	text-transform:uppercase;
+	white-space:nowrap;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-button{
+	height:44px;
+	min-height:44px;
+	border-radius:var(--ui-control-radius);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-button:disabled{
+	opacity:.55;
+	box-shadow:none;
+	cursor:not-allowed;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-row{
+	padding:var(--space-3);
+	border-radius:var(--ui-control-radius);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-row.is-active{
+	background:var(--color-bg-tint);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions{
+	gap:var(--space-2);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button{
+	height:40px;
+	min-height:40px;
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--color-bg-surface);
+	color:var(--color-brand-primary);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button:hover:not(:disabled){
+	border-color:var(--color-brand-accent);
+	color:var(--color-brand-accent);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button-danger{
+	border-color:var(--color-status-danger);
+	color:var(--color-status-danger);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-unsaved-indicator{
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-caption);
+}
+
+/* One Dashboard-style status pill family for What-If cards */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page :is(.whatif-condition-pill,.whatif-index-pill,.whatif-model-experimental-pill){
+	min-height:26px;
+	padding:3px 9px;
+	display:inline-flex;
+	align-items:center;
+	justify-content:flex-start;
+	gap:5px;
+	border:0;
+	border-radius:999px;
+	font-size:var(--ui-text-chip);
+	font-weight:var(--ui-weight-bold);
+	letter-spacing:.03em;
+	line-height:1;
+	text-transform:uppercase;
+	white-space:nowrap;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page :is(.whatif-condition-pill,.whatif-index-pill,.whatif-model-experimental-pill,.whatif-highlight-status)::before{
+	display:none;
+	content:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill.is-met,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status.is-met{
+	background:#E8F7EE;
+	color:#1F653D;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status.is-met>i,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill.is-met>i{
+	background:var(--color-risk-low);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill.is-partial,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status.is-partial{
+	background:#FFF5D6;
+	color:#775A00;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status.is-partial>i,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill.is-partial>i{
+	background:var(--color-risk-moderate);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-pill:not(.is-met):not(.is-partial),
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-index-pill,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-experimental-pill,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status:not(.is-met):not(.is-partial){
+	background:var(--ui-risk-neutral-bg);
+	color:var(--ui-risk-neutral-text);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status:not(.is-met):not(.is-partial)>i{
+	background:var(--color-text-muted);
+}
+/* Pills use their existing markup dot only; the pseudo-dot is disabled. */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page :is(.whatif-condition-pill,.whatif-index-pill,.whatif-model-experimental-pill,.whatif-highlight-status)::before{
+	display:none;
+	content:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page :is(.whatif-condition-pill,.whatif-index-pill,.whatif-model-experimental-pill,.whatif-highlight-status)>i{
+	width:6px;
+	height:6px;
+	flex:0 0 6px;
+	border-radius:50%;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-experimental-pill{
+	background:var(--ui-risk-moderate-bg);
+	color:var(--ui-risk-moderate-text);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-status,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-experimental-pill{
+	position:absolute;
+	top:12px;
+	right:12px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-tile,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlight-card,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-basis{
+	position:relative;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-index-pill{
+	position:absolute;
+	top:12px;
+	right:12px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-basis .whatif-risk-summary>.ui-neutral-pill{
+	position:absolute;
+	top:12px;
+	right:12px;
+}
+
+/* Dashboard/Risk Map content alignment */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker{
+	padding:var(--ui-card-padding);
+	height:auto;
+	align-self:stretch;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-header{
+	align-items:flex-start;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-title{
+	width:100%;
+	flex:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-title>.eyebrow{
+	margin:0;
+	text-align:left;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-title h2{
+	margin:var(--space-1) 0 0;
+	color:var(--color-text-primary);
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-bold);
+	line-height:1.1;
+	text-align:left;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta{
+	position:static;
+	min-height:0;
+	margin:var(--space-2) 0 0;
+	display:flex;
+	flex-direction:row;
+	align-items:center;
+	justify-content:flex-start;
+	flex-wrap:nowrap;
+	gap:var(--space-2);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta>span{
+	margin:0;
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-caption);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta #whatif-risk-index{
+	position:static;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta .whatif-index-pill{
+	position:static;
+	top:auto;
+	right:auto;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-controls{
+	margin:var(--space-4) 0 0;
+	padding-top:0;
+	border-top:var(--ui-border-width) solid var(--color-border);
+	padding-top:var(--space-4);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-meta{
+	display:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-condition-value{
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-semibold);
+	line-height:1.1;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-conditions-summary{
+	margin:var(--space-4) 0 0;
+	padding-left:0;
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-caption);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-caption{
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-1);
+	margin:0 0 var(--space-3);
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-caption);
+	line-height:1.4;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-caption p{
+	margin:0;
+}
+
+/* Week Outlook count colors and legend */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day{
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-count{
+	background:transparent;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-0{
+	background:var(--heat-0);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-1{
+	background:var(--heat-1);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-2{
+	background:var(--heat-2);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-3{
+	background:var(--heat-3);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-4{
+	background:var(--heat-4);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-count-value{
+	width:100%;
+	min-height:0;
+	padding:0;
+	display:block;
+	border:0;
+	border-radius:0;
+	background:transparent;
+	box-shadow:none;
+	color:var(--color-text-primary);
+	font-family:var(--ui-font-family-heading);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-bold);
+	text-align:center;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-count-0,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-count.is-unavailable{
+	background:var(--color-bg-surface);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-3,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-4{
+	color:var(--color-bg-surface);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-3 .whatif-outlook-count-value,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-day.weather-day-count-4 .whatif-outlook-count-value{
+	color:var(--color-bg-surface);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-legend{
+	display:flex;
+	align-items:center;
+	justify-content:flex-end;
+	gap:var(--space-2);
+	margin-left:auto;
+	color:var(--color-text-muted);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-legend .weather-barangay-legend-item{
+	width:28px;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-outlook-legend .weather-day-count{
+	width:28px;
+	min-height:28px;
+	height:28px;
+	border-radius:var(--ui-control-radius);
+	font-size:var(--ui-text-caption);
+	font-weight:var(--ui-weight-bold);
+}
+
+/* Scenario Highlights subtitle spacing */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-card-subtitle{
+	margin-top:var(--space-1);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-highlights-rows{
+	gap:var(--space-4);
+}
+
+/* Model output: Risk Map notice and score rows */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-heading{
+	align-items:flex-start;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-heading h2{
+	margin:0;
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-card-title);
+	font-weight:var(--ui-weight-bold);
+	letter-spacing:var(--ui-eyebrow-letter-spacing);
+	text-transform:uppercase;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-window{
+	margin:var(--space-1) 0 var(--space-3);
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-caption);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-notice{
+	margin:0 0 var(--space-3);
+	padding:var(--space-3);
+	display:flex;
+	align-items:flex-start;
+	gap:var(--space-2);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--color-bg-tint);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-notice .ui-notice__icon{
+	flex:none;
+	color:var(--color-text-muted);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-notice .ui-notice__content{
+	display:flex;
+	flex-direction:column;
+	gap:var(--space-1);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-notice b{
+	color:var(--color-text-primary);
+	font-weight:var(--ui-weight-bold);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-notice p{
+	margin:0;
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-caption);
+	line-height:1.4;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-list{
+	margin:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-list>div{
+	min-height:48px;
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:var(--space-3);
+	border-bottom:var(--ui-border-width) solid var(--color-border);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-list>div:last-child{
+	border-bottom:0;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-list dt{
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-caption);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-model-output-list dd{
+	margin:0;
+	color:var(--color-text-primary);
+	font-size:var(--ui-text-stat-number);
+	font-weight:var(--ui-weight-bold);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .ml-model-card-button{
+	width:100%;
+	height:40px;
+	min-height:40px;
+	margin-top:var(--space-3);
+	padding-inline:var(--space-3);
+	border:var(--ui-border-width) solid var(--color-border);
+	border-radius:var(--ui-control-radius);
+	background:var(--color-bg-surface);
+	color:var(--color-brand-primary);
+}
+
+/* Final What-If border restoration (scoped to Barangay/Saved cards) */
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-select-field .ui-form-control,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-name input{
+	border:var(--ui-border-width) solid var(--color-border) !important;
+	border-radius:var(--ui-control-radius);
+	background:var(--color-bg-surface);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-field .ui-search-control>input{
+	min-width:0;
+	border:0;
+	background:transparent;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button-secondary,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button-danger{
+	height:40px;
+	min-height:40px;
+	padding-inline:var(--space-3);
+	border:var(--ui-border-width) solid var(--color-border) !important;
+	border-radius:var(--ui-control-radius);
+	background:var(--color-bg-surface);
+	color:var(--color-brand-primary);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-actions .button-danger{
+	border-color:var(--color-status-danger) !important;
+	color:var(--color-status-danger);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-button{
+	height:44px;
+	min-height:44px;
+	border:var(--ui-border-width) solid var(--color-sidebar-active) !important;
+	border-radius:var(--ui-control-radius);
+	background:var(--color-sidebar-active) !important;
+	color:#fff;
+	box-shadow:none;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-button:disabled{
+	opacity:.55;
+	background:var(--color-sidebar-active) !important;
+	color:#fff;
+	cursor:not-allowed;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-controls,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-save-row{
+	margin-top:var(--space-4);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta{
+	display:flex;
+	flex-direction:row;
+	align-items:center;
+	justify-content:flex-start;
+	flex-wrap:nowrap;
+	gap:var(--space-2);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta>span{
+	margin:0;
+	color:var(--color-text-muted);
+	font-size:var(--ui-text-caption);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta #whatif-risk-index{
+	position:static;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-risk-meta .whatif-index-pill{
+	position:static;
+	top:auto;
+	right:auto;
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker,
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-saved-card{
+	padding:var(--space-4);
+}
+body[data-page="what-if"] #app-shell .app-frame .whatif-page .whatif-picker-controls{
+	margin:var(--space-4) 0 0;
+	padding:var(--space-4) 0 0;
+	border-top:var(--ui-border-width) solid var(--color-border);
+}

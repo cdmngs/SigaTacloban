@@ -1,0 +1,11 @@
+{
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "version-assets": "node scripts/version-assets.mjs",
+    "check:asset-versions": "node scripts/version-assets.mjs --check"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}
